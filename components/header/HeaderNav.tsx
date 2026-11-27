@@ -1,0 +1,288 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import {
+  AUTH_NAV_ITEMS,
+  BRAND_NAV_WORDMARK,
+  LANGUAGE_OPTIONS,
+  PRIMARY_NAV_ITEMS,
+  type LanguageOption,
+} from "@/lib/navigation";
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 11 6" width="11" height="6" fill="none" aria-hidden="true">
+      <path
+        d="M1 1l4.5 4L10 1"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckMark() {
+  return (
+    <svg viewBox="0 0 12 10" width="12" height="10" fill="none" aria-hidden="true">
+      <path
+        d="M1.5 5.2L4.5 8.2L10.5 1.8"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default function HeaderNav() {
+  const pathname = usePathname();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [language, setLanguage] = useState<LanguageOption>(LANGUAGE_OPTIONS[0]);
+
+  const langWrapRef = useRef<HTMLDivElement>(null);
+  const langBtnRef = useRef<HTMLButtonElement>(null);
+  const langMenuId = useId();
+
+  useEffect(() => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const onScroll = () => {
+      header.toggleAttribute("data-scrolled", window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", drawerOpen);
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (langWrapRef.current && !langWrapRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLangOpen(false);
+        langBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [langOpen]);
+
+  useEffect(() => {
+    document.documentElement.lang = language.htmlLang;
+  }, [language]);
+
+  const selectLanguage = (option: LanguageOption) => {
+    setLanguage(option);
+    setLangOpen(false);
+  };
+
+  const closeDrawer = () => setDrawerOpen(false);
+
+  const isRouteActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+
+  return (
+    <div className="hdr-nav-row">
+      <div className="hdr-inner">
+        <Link className="logo" href="/" prefetch={false}>
+          {BRAND_NAV_WORDMARK}
+        </Link>
+
+        <nav className="hdr-nav" aria-label="Primary">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const active = isRouteActive(item.href);
+            return (
+              <Link
+                key={item.id}
+                className="nav-link"
+                href={item.href}
+                prefetch={item.implemented ? undefined : false}
+                aria-current={active ? "page" : undefined}
+                data-active={active}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hdr-right">
+          <div className="lang-wrap" ref={langWrapRef}>
+            <button
+              ref={langBtnRef}
+              type="button"
+              className="lang"
+              aria-haspopup="listbox"
+              aria-expanded={langOpen}
+              aria-controls={langMenuId}
+              aria-label={`Language: ${language.label}`}
+              onClick={() => setLangOpen((v) => !v)}
+            >
+              <span>{language.code}</span>
+              <Chevron />
+            </button>
+
+            <div
+              id={langMenuId}
+              className="lang-menu"
+              role="listbox"
+              aria-label="Select language"
+              data-open={langOpen}
+              hidden={!langOpen}
+            >
+              {LANGUAGE_OPTIONS.map((option) => {
+                const selected = option.code === language.code;
+                return (
+                  <button
+                    key={option.code}
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    className="lang-option"
+                    data-selected={selected}
+                    onClick={() => selectLanguage(option)}
+                  >
+                    <span className="lang-option-code">{option.code}</span>
+                    <span className="lang-option-label">{option.label}</span>
+                    {selected ? <CheckMark /> : null}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <Link
+            className="nav-login"
+            href={AUTH_NAV_ITEMS.login.href}
+            prefetch={AUTH_NAV_ITEMS.login.implemented ? undefined : false}
+            aria-current={isRouteActive(AUTH_NAV_ITEMS.login.href) ? "page" : undefined}
+          >
+            {AUTH_NAV_ITEMS.login.label}
+          </Link>
+
+          <Link
+            className="btn btn-sm hdr-cta"
+            href={AUTH_NAV_ITEMS.openAccount.href}
+            prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
+            aria-current={isRouteActive(AUTH_NAV_ITEMS.openAccount.href) ? "page" : undefined}
+          >
+            <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="burger"
+          aria-expanded={drawerOpen}
+          aria-controls="mobile-drawer"
+          aria-label={drawerOpen ? "Close menu" : "Open menu"}
+          onClick={() => setDrawerOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+
+      <div id="mobile-drawer" className="drawer" data-open={drawerOpen} inert={!drawerOpen}>
+        <nav aria-label="Mobile" className="drawer-links">
+          {PRIMARY_NAV_ITEMS.map((item, i) => {
+            const active = isRouteActive(item.href);
+            return (
+              <div
+                key={item.id}
+                className="drawer-item"
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                <Link
+                  className="drawer-link"
+                  href={item.href}
+                  prefetch={item.implemented ? undefined : false}
+                  aria-current={active ? "page" : undefined}
+                  onClick={closeDrawer}
+                >
+                  {item.label}
+                </Link>
+              </div>
+            );
+          })}
+        </nav>
+
+        <div className="drawer-foot">
+          <div
+            className="drawer-item drawer-lang-row"
+            style={{ "--i": PRIMARY_NAV_ITEMS.length } as React.CSSProperties}
+          >
+            <span className="drawer-lang-label">Language</span>
+            <div className="drawer-lang-group" role="group" aria-label="Choose language">
+              {LANGUAGE_OPTIONS.map((option) => (
+                <button
+                  key={option.code}
+                  type="button"
+                  className="drawer-lang-btn"
+                  aria-pressed={option.code === language.code}
+                  onClick={() => selectLanguage(option)}
+                >
+                  {option.code}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className="drawer-item drawer-actions"
+            style={{ "--i": PRIMARY_NAV_ITEMS.length + 1 } as React.CSSProperties}
+          >
+            <Link
+              className="drawer-login"
+              href={AUTH_NAV_ITEMS.login.href}
+              prefetch={AUTH_NAV_ITEMS.login.implemented ? undefined : false}
+              onClick={closeDrawer}
+            >
+              {AUTH_NAV_ITEMS.login.label}
+            </Link>
+            <Link
+              className="btn"
+              href={AUTH_NAV_ITEMS.openAccount.href}
+              prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
+              onClick={closeDrawer}
+            >
+              <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
