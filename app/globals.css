@@ -61,7 +61,7 @@
   --brown: #513a2e;
   --black: #070707;
   --white: #ffffff;
-  --bar: #070707;
+  --bar: #000000; /* sampled from hero video background */
   --shade: 30 20 10; /* sampled overlay brown */
   --gold: #d9a441;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -902,14 +902,8 @@ body.menu-open {
   max-width: none;
   aspect-ratio: 16 / 9;
   flex-shrink: 0;
-  -webkit-mask-image:
-    linear-gradient(180deg, transparent 0%, #000000 18%),
-    linear-gradient(90deg, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(180deg, transparent 0%, #000000 18%),
-    linear-gradient(90deg, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 18%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000000 18%);
 }
 
 .hero-poster-picture,
