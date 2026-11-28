@@ -18,16 +18,34 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#130F0D",
+  themeColor: "#070707",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  // Slide 1 poster is the LCP element: fetch the right size from <head>, before anything else.
-  preload("/videos/hero-1-m.webp", { as: "image", fetchPriority: "high", media: "(max-width: 767px)" });
-  preload("/videos/hero-1.webp", { as: "image", fetchPriority: "high", media: "(min-width: 768px)" });
+  // Hero poster is the LCP element: fetch the right size from <head>, before anything else.
+  preload("/videos/hero-final-poster-m.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "(max-width: 767px)",
+  });
+  preload("/videos/hero-final-poster.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "(min-width: 768px)",
+  });
   preload("/fonts/ArianeCoachella-Bold.woff2", {
     as: "font",
     type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+  preload("/fonts/crimson-text/CrimsonText-Regular.ttf", {
+    as: "font",
+    type: "font/ttf",
+    crossOrigin: "anonymous",
+  });
+  preload("/fonts/crimson-text/CrimsonText-SemiBold.ttf", {
+    as: "font",
+    type: "font/ttf",
     crossOrigin: "anonymous",
   });
 
