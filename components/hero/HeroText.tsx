@@ -8,43 +8,40 @@ export type HeroStoryState = {
 };
 
 type Props = {
-  activeState: HeroStoryState;
-  exitingState: HeroStoryState | null;
+  states: readonly HeroStoryState[];
+  activeIdx: number;
+  exitingIdx: number | null;
   hasTransitioned: boolean;
-  transitionCycle: number;
 };
 
 export default function HeroText({
-  activeState,
-  exitingState,
+  states,
+  activeIdx,
+  exitingIdx,
   hasTransitioned,
-  transitionCycle,
 }: Props) {
   return (
     <div className="hero-text">
       <div className="hero-copy-stage">
-        {exitingState ? (
-          <div
-            key={`out-${transitionCycle}-${exitingState.id}`}
-            className="hero-copy-layer"
-            data-transition="out"
-            aria-hidden="true"
-          >
-            <p className="hero-eyebrow">{exitingState.eyebrow}</p>
-            <p className="hero-title">{exitingState.headline}</p>
-            <p className="hero-desc">{exitingState.description}</p>
-          </div>
-        ) : null}
+        {states.map((state, idx) => {
+          const isActive = idx === activeIdx;
+          const isExiting = idx === exitingIdx && !isActive;
+          const layerState = isActive ? "active" : isExiting ? "exiting" : "idle";
 
-        <div
-          key={`in-${hasTransitioned ? transitionCycle : 0}-${activeState.id}`}
-          className="hero-copy-layer"
-          data-transition={hasTransitioned ? "in" : "none"}
-        >
-          <p className="hero-eyebrow">{activeState.eyebrow}</p>
-          <h1 className="hero-title">{activeState.headline}</h1>
-          <p className="hero-desc">{activeState.description}</p>
-        </div>
+          return (
+            <div
+              key={state.id}
+              className="hero-copy-layer"
+              data-state={layerState}
+              data-animate={hasTransitioned ? "true" : "false"}
+              aria-hidden={!isActive}
+            >
+              <p className="hero-eyebrow">{state.eyebrow}</p>
+              <h1 className="hero-title">{state.headline}</h1>
+              <p className="hero-desc">{state.description}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

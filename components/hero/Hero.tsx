@@ -30,21 +30,23 @@ export const HERO_STATES: HeroStoryState[] = [
 ];
 
 /**
- * Non-uniform stage thresholds matched to Final Preview1.mp4 (10.61s):
- * - 0.00s..3.40s (~3.4s): Empty tray into early small drops (State 01: Starting Small)
- * - 3.40s..7.75s (~4.35s): Pieces accumulate and mound across the tray (State 02: Buying & Accumulating)
- * - 7.75s..10.61s + 4.2s hold (~7.06s): Mound transforms into rising 1000g bullion bars & settles (State 03: Building Ownership)
+ * Non-uniform stage thresholds matched to the 10.60s video timeline:
+ * - 0.00s..3.40s: Empty tray into early small drops (State 01: Starting Small)
+ * - 3.40s..7.75s: Pieces accumulate and mound across tray (State 02: Buying & Accumulating)
+ * - 7.75s..10.60s + 4.2s settled hold: Bullion bars rise & settle (State 03: Building Ownership)
  */
 const STAGE_THRESHOLDS_SEC = [0, 3.4, 7.75] as const;
 
-const COPY_EXIT_CLEANUP_MS = 820;
+const COPY_EXIT_CLEANUP_MS = 740;
 const END_HOLD_MS = 4200;
-const VIDEO_FADE_MS = 750;
+const VIDEO_FADE_MS = 700;
+const SEEK_WATCHDOG_MS = 450;
 
-type MediaMode = "init" | "video" | "poster" | "reduced";
+type MediaMode = "video" | "poster" | "reduced";
+type LoopPhase = "idle" | "holding" | "fading" | "seeking";
 type NetworkInformationLike = { saveData?: boolean; effectiveType?: string };
 
-function detectMediaMode(): Exclude<MediaMode, "init"> {
+function detectMediaMode(): MediaMode {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "reduced";
   const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
   if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType ?? ""))) return "poster";
@@ -62,36 +64,47 @@ export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const [mode, setMode] = useState<MediaMode>("init");
+  const [mode, setMode] = useState<MediaMode>("video");
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [videoFading, setVideoFading] = useState(false);
   const [stateIdx, setStateIdx] = useState(0);
   const [exitingIdx, setExitingIdx] = useState<number | null>(null);
   const [hasTransitioned, setHasTransitioned] = useState(false);
-  const [transitionCycle, setTransitionCycle] = useState(0);
 
-  const modeRef = useRef<MediaMode>("init");
+  const modeRef = useRef<MediaMode>("video");
   const currentIdxRef = useRef(0);
   const inViewRef = useRef(true);
   const pageVisibleRef = useRef(true);
-  const loopingRef = useRef(false);
+  const bufferingRef = useRef(false);
+  const loopPhaseRef = useRef<LoopPhase>("idle");
+
+  const syncTimerRef = useRef<number | undefined>(undefined);
   const exitTimerRef = useRef<number | undefined>(undefined);
-  const loopTimersRef = useRef<number[]>([]);
-  const rafRef = useRef<number>(0);
+  const holdTimerRef = useRef<number | undefined>(undefined);
+  const fadeTimerRef = useRef<number | undefined>(undefined);
+  const seekWatchdogRef = useRef<number | undefined>(undefined);
+
+  const clearSyncTimer = useCallback(() => {
+    window.clearTimeout(syncTimerRef.current);
+    syncTimerRef.current = undefined;
+  }, []);
 
   const clearLoopTimers = useCallback(() => {
-    loopTimersRef.current.forEach(clearTimeout);
-    loopTimersRef.current = [];
+    window.clearTimeout(holdTimerRef.current);
+    window.clearTimeout(fadeTimerRef.current);
+    window.clearTimeout(seekWatchdogRef.current);
+    holdTimerRef.current = undefined;
+    fadeTimerRef.current = undefined;
+    seekWatchdogRef.current = undefined;
   }, []);
 
   const transitionToState = useCallback((nextIdx: number) => {
     const prevIdx = currentIdxRef.current;
     if (nextIdx === prevIdx) return;
     currentIdxRef.current = nextIdx;
-    clearTimeout(exitTimerRef.current);
+    window.clearTimeout(exitTimerRef.current);
     setHasTransitioned(true);
-    setTransitionCycle((c) => c + 1);
     setExitingIdx(prevIdx);
     setStateIdx(nextIdx);
     exitTimerRef.current = window.setTimeout(() => {
@@ -99,46 +112,205 @@ export default function Hero() {
     }, COPY_EXIT_CLEANUP_MS);
   }, []);
 
+  const canPlaybackRun = useCallback(() => {
+    return modeRef.current === "video" && inViewRef.current && pageVisibleRef.current;
+  }, []);
+
   const tryPlay = useCallback(() => {
     const v = videoRef.current;
-    if (!v || modeRef.current !== "video" || loopingRef.current || v.ended) return;
-    if (!inViewRef.current || !pageVisibleRef.current) return;
+    if (!v || !canPlaybackRun() || loopPhaseRef.current !== "idle" || v.ended) return;
     v.muted = true;
     v.play().catch(() => {
-      // Autoplay blocked or interrupted by pause/unmount: poster fallback remains visible.
+      // Autoplay blocked or interrupted: poster fallback stays visible cleanly.
     });
-  }, []);
+  }, [canPlaybackRun]);
 
   useEffect(() => {
     const m = detectMediaMode();
-    modeRef.current = m;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMode(m);
+    if (m !== modeRef.current) {
+      modeRef.current = m;
+      setMode(m);
+    }
   }, []);
 
-  // Track hero visibility & tab visibility so playback pauses cleanly off-screen.
+  // Synchronise text stages directly to video playback clock and handle resilient looping.
   useEffect(() => {
     const el = heroRef.current;
-    if (!el) return;
+    if (mode !== "video" || videoFailed) return;
+    const v = videoRef.current;
+    if (!v) return;
 
-    const syncVisibilityPlayback = () => {
-      const v = videoRef.current;
-      if (!v || modeRef.current !== "video") return;
-      if (inViewRef.current && pageVisibleRef.current) {
-        tryPlay();
-      } else if (!v.paused) {
-        v.pause();
+    v.muted = true;
+
+    const scheduleNextSync = () => {
+      clearSyncTimer();
+      if (loopPhaseRef.current !== "idle") return;
+
+      const t = v.currentTime;
+      const stage = resolveStageForTime(t);
+      if (stage !== currentIdxRef.current) {
+        transitionToState(stage);
+      }
+
+      if (v.paused || v.ended || bufferingRef.current || v.readyState < 2) return;
+      const nextStage = stage + 1;
+      if (nextStage < STAGE_THRESHOLDS_SEC.length) {
+        const rate = v.playbackRate > 0 ? v.playbackRate : 1;
+        const delayMs = Math.max(16, ((STAGE_THRESHOLDS_SEC[nextStage] - t) / rate) * 1000);
+        syncTimerRef.current = window.setTimeout(scheduleNextSync, delayMs);
       }
     };
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inViewRef.current = entry.isIntersecting;
-        syncVisibilityPlayback();
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
+    const restartAtStart = () => {
+      if (loopPhaseRef.current !== "seeking" && loopPhaseRef.current !== "fading") return;
+      clearLoopTimers();
+      loopPhaseRef.current = "idle";
+      bufferingRef.current = false;
+      setVideoFading(false);
+      scheduleNextSync();
+      tryPlay();
+    };
+
+    const beginSeekReset = () => {
+      if (loopPhaseRef.current !== "fading") return;
+      loopPhaseRef.current = "seeking";
+
+      const handleSeeked = () => {
+        v.removeEventListener("seeked", handleSeeked);
+        restartAtStart();
+      };
+
+      v.addEventListener("seeked", handleSeeked, { once: true });
+      seekWatchdogRef.current = window.setTimeout(() => {
+        v.removeEventListener("seeked", handleSeeked);
+        restartAtStart();
+      }, SEEK_WATCHDOG_MS);
+
+      try {
+        v.currentTime = 0;
+        if (!v.seeking && v.currentTime < 0.05) {
+          v.removeEventListener("seeked", handleSeeked);
+          restartAtStart();
+        }
+      } catch {
+        v.removeEventListener("seeked", handleSeeked);
+        restartAtStart();
+      }
+    };
+
+    const startLoopSequence = () => {
+      clearSyncTimer();
+      clearLoopTimers();
+      transitionToState(HERO_STATES.length - 1);
+      if (!canPlaybackRun()) {
+        // Offscreen at cycle end: reset quietly to frame 0 so return is immediate.
+        loopPhaseRef.current = "idle";
+        try {
+          v.currentTime = 0;
+        } catch {
+          // Ignore seek errors on unbuffered elements.
+        }
+        transitionToState(0);
+        setVideoFading(false);
+        return;
+      }
+
+      loopPhaseRef.current = "holding";
+      holdTimerRef.current = window.setTimeout(() => {
+        if (!canPlaybackRun()) {
+          loopPhaseRef.current = "idle";
+          return;
+        }
+        loopPhaseRef.current = "fading";
+        setVideoFading(true);
+        transitionToState(0);
+        fadeTimerRef.current = window.setTimeout(beginSeekReset, VIDEO_FADE_MS);
+      }, END_HOLD_MS);
+    };
+
+    const onPlaying = () => {
+      bufferingRef.current = false;
+      setVideoReady(true);
+      setVideoFading(false);
+      scheduleNextSync();
+    };
+
+    const onWaiting = () => {
+      bufferingRef.current = true;
+      clearSyncTimer();
+    };
+
+    const onPause = () => {
+      clearSyncTimer();
+    };
+
+    const onTimeUpdate = () => {
+      if (loopPhaseRef.current !== "idle") return;
+      const stage = resolveStageForTime(v.currentTime);
+      if (stage !== currentIdxRef.current) {
+        transitionToState(stage);
+        scheduleNextSync();
+      }
+    };
+
+    const onEnded = () => {
+      if (loopPhaseRef.current !== "idle") return;
+      startLoopSequence();
+    };
+
+    const onCanPlay = () => {
+      tryPlay();
+    };
+
+    const onSeeked = () => {
+      if (loopPhaseRef.current === "idle") scheduleNextSync();
+    };
+
+    const onRateChange = () => {
+      if (loopPhaseRef.current === "idle") scheduleNextSync();
+    };
+
+    const onError = () => {
+      if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        clearSyncTimer();
+        clearLoopTimers();
+        setVideoFailed(true);
+      }
+    };
+
+    const syncVisibilityPlayback = () => {
+      if (canPlaybackRun()) {
+        if (loopPhaseRef.current === "idle") {
+          if (v.ended) startLoopSequence();
+          else tryPlay();
+        }
+      } else {
+        clearSyncTimer();
+        if (loopPhaseRef.current === "holding" || loopPhaseRef.current === "fading") {
+          clearLoopTimers();
+          loopPhaseRef.current = "idle";
+          setVideoFading(false);
+          try {
+            v.currentTime = 0;
+          } catch {
+            // Ignore seek errors when resetting offscreen.
+          }
+          transitionToState(0);
+        }
+        if (!v.paused) v.pause();
+      }
+    };
+
+    const io = el
+      ? new IntersectionObserver(
+          ([entry]) => {
+            inViewRef.current = entry.isIntersecting;
+            syncVisibilityPlayback();
+          },
+          { threshold: 0.2 },
+        )
+      : null;
+    if (io && el) io.observe(el);
 
     const onVisibility = () => {
       pageVisibleRef.current = document.visibilityState === "visible";
@@ -146,125 +318,46 @@ export default function Hero() {
     };
     document.addEventListener("visibilitychange", onVisibility);
 
-    return () => {
-      io.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [tryPlay]);
-
-  // Synchronise text state directly with video currentTime & handle seamless controlled loop.
-  useEffect(() => {
-    if (mode !== "video" || videoFailed) return;
-    const v = videoRef.current;
-    if (!v) return;
-
-    v.muted = true;
-
-    const syncTime = () => {
-      if (loopingRef.current) return;
-      const next = resolveStageForTime(v.currentTime);
-      transitionToState(next);
-    };
-
-    const tick = () => {
-      if (!v.paused && !v.ended && !loopingRef.current) {
-        syncTime();
-        rafRef.current = window.requestAnimationFrame(tick);
-      } else {
-        rafRef.current = 0;
-      }
-    };
-
-    const stopTick = () => {
-      if (rafRef.current) {
-        window.cancelAnimationFrame(rafRef.current);
-        rafRef.current = 0;
-      }
-    };
-
-    const onPlaying = () => {
-      setVideoReady(true);
-      setVideoFading(false);
-      syncTime();
-      if (!rafRef.current) rafRef.current = window.requestAnimationFrame(tick);
-    };
-
-    const onPause = () => {
-      stopTick();
-    };
-
-    const onEnded = () => {
-      stopTick();
-      transitionToState(HERO_STATES.length - 1);
-      if (loopingRef.current) return;
-      loopingRef.current = true;
-      clearLoopTimers();
-
-      // Hold the final settled bullion composition, fade softly to #070707, then restart cleanly at frame 0.
-      const holdTimer = window.setTimeout(() => {
-        setVideoFading(true);
-        transitionToState(0);
-
-        const resetTimer = window.setTimeout(() => {
-          const handleSeeked = () => {
-            v.removeEventListener("seeked", handleSeeked);
-            loopingRef.current = false;
-            setVideoFading(false);
-            if (inViewRef.current && pageVisibleRef.current && modeRef.current === "video") {
-              v.muted = true;
-              v.play().catch(() => {});
-            }
-          };
-
-          v.addEventListener("seeked", handleSeeked, { once: true });
-          try {
-            v.currentTime = 0;
-          } catch {
-            v.removeEventListener("seeked", handleSeeked);
-            loopingRef.current = false;
-            setVideoFading(false);
-          }
-        }, VIDEO_FADE_MS);
-
-        loopTimersRef.current.push(resetTimer);
-      }, END_HOLD_MS);
-
-      loopTimersRef.current.push(holdTimer);
-    };
-
-    const onError = () => {
-      if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-        stopTick();
-        setVideoFailed(true);
-      }
-    };
-
-    const onCanPlay = () => {
-      tryPlay();
-    };
-
     v.addEventListener("playing", onPlaying);
+    v.addEventListener("waiting", onWaiting);
+    v.addEventListener("stalled", onWaiting);
     v.addEventListener("pause", onPause);
-    v.addEventListener("timeupdate", syncTime);
+    v.addEventListener("timeupdate", onTimeUpdate);
     v.addEventListener("ended", onEnded);
     v.addEventListener("canplay", onCanPlay);
+    v.addEventListener("seeked", onSeeked);
+    v.addEventListener("ratechange", onRateChange);
     v.addEventListener("error", onError, true);
 
     tryPlay();
 
     return () => {
-      stopTick();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      clearSyncTimer();
       clearLoopTimers();
-      clearTimeout(exitTimerRef.current);
+      window.clearTimeout(exitTimerRef.current);
       v.removeEventListener("playing", onPlaying);
+      v.removeEventListener("waiting", onWaiting);
+      v.removeEventListener("stalled", onWaiting);
       v.removeEventListener("pause", onPause);
-      v.removeEventListener("timeupdate", syncTime);
+      v.removeEventListener("timeupdate", onTimeUpdate);
       v.removeEventListener("ended", onEnded);
       v.removeEventListener("canplay", onCanPlay);
+      v.removeEventListener("seeked", onSeeked);
+      v.removeEventListener("ratechange", onRateChange);
       v.removeEventListener("error", onError, true);
       v.pause();
     };
-  }, [mode, videoFailed, transitionToState, tryPlay, clearLoopTimers]);
+  }, [
+    mode,
+    videoFailed,
+    transitionToState,
+    tryPlay,
+    canPlaybackRun,
+    clearSyncTimer,
+    clearLoopTimers,
+  ]);
 
   const showVideo = mode === "video" && !videoFailed;
 
@@ -304,7 +397,8 @@ export default function Hero() {
               aria-hidden="true"
               tabIndex={-1}
             >
-              <source src="/videos/hero-final-preview.mp4" type="video/mp4" />
+              <source src="/videos/hero-final-opt.mp4" type="video/mp4" />
+              <source src="/videos/hero-final-opt.webm" type="video/webm" />
             </video>
           ) : null}
         </div>
@@ -312,10 +406,10 @@ export default function Hero() {
 
       <div className="hero-content">
         <HeroText
-          activeState={HERO_STATES[stateIdx]}
-          exitingState={exitingIdx !== null ? HERO_STATES[exitingIdx] : null}
+          states={HERO_STATES}
+          activeIdx={stateIdx}
+          exitingIdx={exitingIdx}
           hasTransitioned={hasTransitioned}
-          transitionCycle={transitionCycle}
         />
       </div>
     </section>
