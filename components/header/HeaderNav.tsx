@@ -9,6 +9,7 @@ import {
   LANGUAGE_OPTIONS,
   PRIMARY_NAV_ITEMS,
   type LanguageOption,
+  type NavItem,
 } from "@/lib/navigation";
 
 function Chevron() {
@@ -109,8 +110,19 @@ export default function HeaderNav() {
 
   const closeDrawer = () => setDrawerOpen(false);
 
-  const isRouteActive = (href: string) =>
-    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  const isRouteActive = (href: string | null) =>
+    Boolean(href && (pathname === href || (href !== "/" && pathname.startsWith(`${href}/`))));
+
+  const isNavItemActive = (item: NavItem) => {
+    if (!item.href) return false;
+    if (item.id === "personal") {
+      return pathname === "/" || !pathname.startsWith("/business");
+    }
+    return isRouteActive(item.href);
+  };
+
+  const segmentItems = PRIMARY_NAV_ITEMS.filter((item) => item.group === "segment");
+  const mainNavLinks = PRIMARY_NAV_ITEMS.filter((item) => item.group !== "segment");
 
   return (
     <div className="hdr-nav-row">
@@ -121,7 +133,24 @@ export default function HeaderNav() {
 
         <nav className="hdr-nav" aria-label="Primary">
           {PRIMARY_NAV_ITEMS.map((item) => {
-            const active = isRouteActive(item.href);
+            const active = isNavItemActive(item);
+            const isSegmentEnd = item.id === "business";
+            if (!item.href) {
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="nav-link nav-link-pending"
+                  aria-disabled="true"
+                  data-group={item.group}
+                  data-segment-end={isSegmentEnd ? "true" : undefined}
+                  data-active="false"
+                  title="Business experience coming soon"
+                >
+                  {item.label}
+                </button>
+              );
+            }
             return (
               <Link
                 key={item.id}
@@ -129,6 +158,8 @@ export default function HeaderNav() {
                 href={item.href}
                 prefetch={item.implemented ? undefined : false}
                 aria-current={active ? "page" : undefined}
+                data-group={item.group}
+                data-segment-end={isSegmentEnd ? "true" : undefined}
                 data-active={active}
               >
                 {item.label}
@@ -216,33 +247,73 @@ export default function HeaderNav() {
       </div>
 
       <div id="mobile-drawer" className="drawer" data-open={drawerOpen} inert={!drawerOpen}>
-        <nav aria-label="Mobile" className="drawer-links">
-          {PRIMARY_NAV_ITEMS.map((item, i) => {
-            const active = isRouteActive(item.href);
-            return (
-              <div
-                key={item.id}
-                className="drawer-item"
-                style={{ "--i": i } as React.CSSProperties}
-              >
+        <nav aria-label="Mobile" className="drawer-nav">
+          <div
+            className="drawer-item drawer-segments"
+            style={{ "--i": 0 } as React.CSSProperties}
+            role="group"
+            aria-label="Customer experience"
+          >
+            {segmentItems.map((item) => {
+              const active = isNavItemActive(item);
+              if (!item.href) {
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="drawer-segment-link drawer-segment-pending"
+                    aria-disabled="true"
+                    data-active="false"
+                    title="Business experience coming soon"
+                  >
+                    {item.label}
+                  </button>
+                );
+              }
+              return (
                 <Link
-                  className="drawer-link"
+                  key={item.id}
+                  className="drawer-segment-link"
                   href={item.href}
                   prefetch={item.implemented ? undefined : false}
                   aria-current={active ? "page" : undefined}
+                  data-active={active}
                   onClick={closeDrawer}
                 >
                   {item.label}
                 </Link>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          <div className="drawer-links">
+            {mainNavLinks.map((item, i) => {
+              const active = isNavItemActive(item);
+              return (
+                <div
+                  key={item.id}
+                  className="drawer-item"
+                  style={{ "--i": i + 1 } as React.CSSProperties}
+                >
+                  <Link
+                    className="drawer-link"
+                    href={item.href ?? "/"}
+                    prefetch={item.implemented ? undefined : false}
+                    aria-current={active ? "page" : undefined}
+                    onClick={closeDrawer}
+                  >
+                    {item.label}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
         </nav>
 
         <div className="drawer-foot">
           <div
             className="drawer-item drawer-lang-row"
-            style={{ "--i": PRIMARY_NAV_ITEMS.length } as React.CSSProperties}
+            style={{ "--i": mainNavLinks.length + 1 } as React.CSSProperties}
           >
             <span className="drawer-lang-label">Language</span>
             <div className="drawer-lang-group" role="group" aria-label="Choose language">
@@ -262,7 +333,7 @@ export default function HeaderNav() {
 
           <div
             className="drawer-item drawer-actions"
-            style={{ "--i": PRIMARY_NAV_ITEMS.length + 1 } as React.CSSProperties}
+            style={{ "--i": mainNavLinks.length + 2 } as React.CSSProperties}
           >
             <Link
               className="drawer-login"
