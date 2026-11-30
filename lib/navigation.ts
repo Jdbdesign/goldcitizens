@@ -1,12 +1,18 @@
-export type NavGroup = "segment" | "metals" | "company";
+export type NavGroup = "metals" | "company";
 
 export type NavItem = {
   id: string;
   label: string;
-  href: string | null;
+  href: string;
   group: NavGroup;
   /** Set true once the destination route exists so Next.js can prefetch safely. */
   implemented?: boolean;
+};
+
+export type AccountMenuOption = {
+  id: "personal" | "business";
+  label: string;
+  href: string;
 };
 
 export type LanguageOption = {
@@ -17,37 +23,16 @@ export type LanguageOption = {
 
 export const BRAND_NAV_WORDMARK = "GoldCitizens";
 
-/**
- * Destination route for the Business customer experience.
- */
-export const BUSINESS_EXPERIENCE_HREF = "/business";
-
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
-  {
-    id: "personal",
-    label: "Personal",
-    href: "/",
-    group: "segment",
-    implemented: true,
-  },
-  {
-    id: "business",
-    label: "Business",
-    href: BUSINESS_EXPERIENCE_HREF,
-    group: "segment",
-    implemented: true,
-  },
   { id: "gold", label: "Buy Gold", href: "/gold", group: "metals", implemented: false },
   { id: "silver", label: "Buy Silver", href: "/silver", group: "metals", implemented: false },
-  {
-    id: "platinum",
-    label: "Buy Platinum",
-    href: "/platinum",
-    group: "metals",
-    implemented: false,
-  },
-  { id: "about", label: "About", href: "/about", group: "company", implemented: false },
+  { id: "about", label: "About Us", href: "/about", group: "company", implemented: false },
   { id: "news", label: "News", href: "/news", group: "company", implemented: false },
+];
+
+export const ACCOUNT_DROPDOWN_ITEMS: ReadonlyArray<AccountMenuOption> = [
+  { id: "personal", label: "Personal Account", href: "/" },
+  { id: "business", label: "Business Account", href: "/business" },
 ];
 
 export const AUTH_NAV_ITEMS = {
@@ -66,6 +51,14 @@ export const AUTH_NAV_ITEMS = {
     implemented: false,
   } satisfies NavItem,
 };
+
+/**
+ * Existing registration route destinations per customer account type.
+ */
+export const ACCOUNT_REGISTRATION_HREFS = {
+  personal: `${AUTH_NAV_ITEMS.openAccount.href}?type=personal`,
+  business: `${AUTH_NAV_ITEMS.openAccount.href}?type=business`,
+} as const;
 
 export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { code: "EN", label: "English", htmlLang: "en" },

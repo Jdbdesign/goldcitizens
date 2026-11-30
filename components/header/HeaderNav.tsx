@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import {
+  ACCOUNT_DROPDOWN_ITEMS,
   AUTH_NAV_ITEMS,
   BRAND_NAV_WORDMARK,
   LANGUAGE_OPTIONS,
@@ -32,7 +33,7 @@ function CheckMark() {
       <path
         d="M1.5 5.2L4.5 8.2L10.5 1.8"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -44,11 +45,20 @@ export default function HeaderNav() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [acctOpen, setAcctOpen] = useState(false);
+  const [drawerAcctOpen, setDrawerAcctOpen] = useState(false);
   const [language, setLanguage] = useState<LanguageOption>(LANGUAGE_OPTIONS[0]);
 
   const langWrapRef = useRef<HTMLDivElement>(null);
   const langBtnRef = useRef<HTMLButtonElement>(null);
   const langMenuId = useId();
+
+  const acctWrapRef = useRef<HTMLDivElement>(null);
+  const acctBtnRef = useRef<HTMLButtonElement>(null);
+  const acctMenuId = useId();
+  const drawerAcctPanelId = useId();
+
+  const isBusinessPage = Boolean(pathname?.startsWith("/business"));
 
   useEffect(() => {
     const header = document.querySelector(".site-header");
@@ -100,6 +110,27 @@ export default function HeaderNav() {
   }, [langOpen]);
 
   useEffect(() => {
+    if (!acctOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (acctWrapRef.current && !acctWrapRef.current.contains(e.target as Node)) {
+        setAcctOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setAcctOpen(false);
+        acctBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [acctOpen]);
+
+  useEffect(() => {
     document.documentElement.lang = language.htmlLang;
   }, [language]);
 
@@ -108,100 +139,70 @@ export default function HeaderNav() {
     setLangOpen(false);
   };
 
-  const closeDrawer = () => setDrawerOpen(false);
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    setDrawerAcctOpen(false);
+  };
 
-  const isBusinessPage = Boolean(pathname?.startsWith("/business"));
-
-  const getItemHref = (item: NavItem): string | null => {
+  const getItemHref = (item: NavItem): string => {
     if (!isBusinessPage) return item.href;
-    if (item.id === "business") return "/business";
-    if (item.id === "gold" || item.id === "silver" || item.id === "platinum") {
+    if (item.id === "gold" || item.id === "silver") {
       return "#business-treasury";
     }
     if (item.id === "about") return "#strategic-advantage";
     return item.href;
   };
 
-  const isRouteActive = (href: string | null) =>
-    Boolean(href && (pathname === href || (href !== "/" && pathname.startsWith(`${href}/`))));
+  const isRouteActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
-  const isNavItemActive = (item: NavItem) => {
-    if (isBusinessPage) {
-      return item.id === "business";
-    }
-    if (!item.href) return false;
-    if (item.id === "personal") {
-      return pathname === "/" || !pathname.startsWith("/business");
-    }
-    return isRouteActive(item.href);
-  };
-
-  const segmentItems = PRIMARY_NAV_ITEMS.filter((item) => item.group === "segment");
-  const mainNavLinks = PRIMARY_NAV_ITEMS.filter((item) => item.group !== "segment");
+  const isAccountOptionActive = (optionId: "personal" | "business") =>
+    optionId === "business" ? isBusinessPage : !isBusinessPage;
 
   return (
     <div className="hdr-nav-row">
       <div className="hdr-inner">
-        <Link className="logo" href="/" prefetch={false}>
-          {BRAND_NAV_WORDMARK}
-        </Link>
+        <div className="hdr-left">
+          <Link className="logo" href="/" prefetch={false}>
+            {BRAND_NAV_WORDMARK}
+          </Link>
 
-        <nav className="hdr-nav" aria-label="Primary">
-          {PRIMARY_NAV_ITEMS.map((item) => {
-            const active = isNavItemActive(item);
-            const isSegmentEnd = item.id === "business";
-            const resolvedHref = getItemHref(item);
-            if (!resolvedHref) {
+          <nav className="hdr-nav" aria-label="Primary">
+            {PRIMARY_NAV_ITEMS.map((item) => {
+              const resolvedHref = getItemHref(item);
+              const isSectionAnchor = resolvedHref.startsWith("#");
+              const active = !isSectionAnchor && isRouteActive(resolvedHref);
+
+              if (isSectionAnchor) {
+                return (
+                  <a
+                    key={item.id}
+                    className="nav-link"
+                    href={resolvedHref}
+                    data-group={item.group}
+                    data-active="false"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="nav-link nav-link-pending"
-                  aria-disabled="true"
-                  data-group={item.group}
-                  data-segment-end={isSegmentEnd ? "true" : undefined}
-                  data-active="false"
-                  title="Coming soon"
-                >
-                  {item.label}
-                </button>
-              );
-            }
-            const isSectionAnchor = resolvedHref.startsWith("#");
-            if (isSectionAnchor) {
-              return (
-                <a
+                <Link
                   key={item.id}
                   className="nav-link"
                   href={resolvedHref}
+                  prefetch={item.implemented ? undefined : false}
+                  aria-current={active ? "page" : undefined}
                   data-group={item.group}
-                  data-segment-end={isSegmentEnd ? "true" : undefined}
-                  data-active="false"
+                  data-active={active}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
-            }
-            return (
-              <Link
-                key={item.id}
-                className="nav-link"
-                href={resolvedHref}
-                prefetch={
-                  item.implemented || (isBusinessPage && item.id === "business")
-                    ? undefined
-                    : false
-                }
-                aria-current={active ? "page" : undefined}
-                data-group={item.group}
-                data-segment-end={isSegmentEnd ? "true" : undefined}
-                data-active={active}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+            })}
+          </nav>
+        </div>
 
         <div className="hdr-right">
           <div className="lang-wrap" ref={langWrapRef}>
@@ -213,7 +214,10 @@ export default function HeaderNav() {
               aria-expanded={langOpen}
               aria-controls={langMenuId}
               aria-label={`Language: ${language.label}`}
-              onClick={() => setLangOpen((v) => !v)}
+              onClick={() => {
+                setLangOpen((v) => !v);
+                setAcctOpen(false);
+              }}
             >
               <span>{language.code}</span>
               <Chevron />
@@ -257,14 +261,54 @@ export default function HeaderNav() {
             {AUTH_NAV_ITEMS.login.label}
           </Link>
 
-          <Link
-            className="btn btn-sm hdr-cta"
-            href={AUTH_NAV_ITEMS.openAccount.href}
-            prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
-            aria-current={isRouteActive(AUTH_NAV_ITEMS.openAccount.href) ? "page" : undefined}
-          >
-            <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
-          </Link>
+          <div className="acct-wrap" ref={acctWrapRef}>
+            <button
+              ref={acctBtnRef}
+              type="button"
+              className="btn btn-sm hdr-cta hdr-acct-trigger"
+              aria-haspopup="menu"
+              aria-expanded={acctOpen}
+              aria-controls={acctMenuId}
+              onClick={() => {
+                setAcctOpen((v) => !v);
+                setLangOpen(false);
+              }}
+            >
+              <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
+              <span className="btn-arrow hdr-acct-chevron" aria-hidden="true">
+                <Chevron />
+              </span>
+            </button>
+
+            <div
+              id={acctMenuId}
+              className="hdr-acct-menu"
+              role="menu"
+              aria-label="Account types"
+              data-open={acctOpen}
+              hidden={!acctOpen}
+            >
+              {ACCOUNT_DROPDOWN_ITEMS.map((option) => {
+                const selected = isAccountOptionActive(option.id);
+                return (
+                  <Link
+                    key={option.id}
+                    role="menuitem"
+                    href={option.href}
+                    className="hdr-acct-option"
+                    data-selected={selected}
+                    aria-current={selected ? "page" : undefined}
+                    onClick={() => setAcctOpen(false)}
+                  >
+                    <span className="hdr-acct-check" aria-hidden="true">
+                      {selected ? <CheckMark /> : null}
+                    </span>
+                    <span className="hdr-acct-label">{option.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         <button
@@ -283,65 +327,19 @@ export default function HeaderNav() {
 
       <div id="mobile-drawer" className="drawer" data-open={drawerOpen} inert={!drawerOpen}>
         <nav aria-label="Mobile" className="drawer-nav">
-          <div
-            className="drawer-item drawer-segments"
-            style={{ "--i": 0 } as React.CSSProperties}
-            role="group"
-            aria-label="Customer experience"
-          >
-            {segmentItems.map((item) => {
-              const active = isNavItemActive(item);
-              const resolvedHref = getItemHref(item);
-              if (!resolvedHref) {
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="drawer-segment-link drawer-segment-pending"
-                    aria-disabled="true"
-                    data-active="false"
-                    title="Business experience coming soon"
-                  >
-                    {item.label}
-                  </button>
-                );
-              }
-              return (
-                <Link
-                  key={item.id}
-                  className="drawer-segment-link"
-                  href={resolvedHref}
-                  prefetch={
-                    item.implemented || (isBusinessPage && item.id === "business")
-                      ? undefined
-                      : false
-                  }
-                  aria-current={active ? "page" : undefined}
-                  data-active={active}
-                  onClick={closeDrawer}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-
           <div className="drawer-links">
-            {mainNavLinks.map((item, i) => {
-              const active = isNavItemActive(item);
-              const resolvedHref = getItemHref(item) ?? "/";
+            {PRIMARY_NAV_ITEMS.map((item, i) => {
+              const resolvedHref = getItemHref(item);
+              const isSectionAnchor = resolvedHref.startsWith("#");
+              const active = !isSectionAnchor && isRouteActive(resolvedHref);
               return (
                 <div
                   key={item.id}
                   className="drawer-item"
-                  style={{ "--i": i + 1 } as React.CSSProperties}
+                  style={{ "--i": i } as React.CSSProperties}
                 >
-                  {resolvedHref.startsWith("#") ? (
-                    <a
-                      className="drawer-link"
-                      href={resolvedHref}
-                      onClick={closeDrawer}
-                    >
+                  {isSectionAnchor ? (
+                    <a className="drawer-link" href={resolvedHref} onClick={closeDrawer}>
                       {item.label}
                     </a>
                   ) : (
@@ -364,7 +362,7 @@ export default function HeaderNav() {
         <div className="drawer-foot">
           <div
             className="drawer-item drawer-lang-row"
-            style={{ "--i": mainNavLinks.length + 1 } as React.CSSProperties}
+            style={{ "--i": PRIMARY_NAV_ITEMS.length } as React.CSSProperties}
           >
             <span className="drawer-lang-label">Language</span>
             <div className="drawer-lang-group" role="group" aria-label="Choose language">
@@ -384,7 +382,7 @@ export default function HeaderNav() {
 
           <div
             className="drawer-item drawer-actions"
-            style={{ "--i": mainNavLinks.length + 2 } as React.CSSProperties}
+            style={{ "--i": PRIMARY_NAV_ITEMS.length + 1 } as React.CSSProperties}
           >
             <Link
               className="drawer-login"
@@ -394,14 +392,47 @@ export default function HeaderNav() {
             >
               {AUTH_NAV_ITEMS.login.label}
             </Link>
-            <Link
-              className="btn"
-              href={AUTH_NAV_ITEMS.openAccount.href}
-              prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
-              onClick={closeDrawer}
-            >
-              <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
-            </Link>
+
+            <div className="drawer-acct-wrap">
+              <button
+                type="button"
+                className="btn drawer-acct-trigger"
+                aria-expanded={drawerAcctOpen}
+                aria-controls={drawerAcctPanelId}
+                onClick={() => setDrawerAcctOpen((v) => !v)}
+              >
+                <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
+                <span className="btn-arrow drawer-acct-chevron" aria-hidden="true">
+                  <Chevron />
+                </span>
+              </button>
+
+              <div
+                id={drawerAcctPanelId}
+                className="drawer-acct-menu"
+                data-open={drawerAcctOpen}
+                hidden={!drawerAcctOpen}
+              >
+                {ACCOUNT_DROPDOWN_ITEMS.map((option) => {
+                  const selected = isAccountOptionActive(option.id);
+                  return (
+                    <Link
+                      key={option.id}
+                      href={option.href}
+                      className="drawer-acct-option"
+                      data-selected={selected}
+                      aria-current={selected ? "page" : undefined}
+                      onClick={closeDrawer}
+                    >
+                      <span className="drawer-acct-check" aria-hidden="true">
+                        {selected ? <CheckMark /> : null}
+                      </span>
+                      <span>{option.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ACCOUNT_REGISTRATION_HREFS } from "@/lib/navigation";
 import HeroText, { type HeroStoryState } from "./HeroText";
 
 /* -------------------------------------------------------------------- */
@@ -412,6 +414,15 @@ export default function BusinessHero() {
           exitingIdx={exitingIdx}
           hasTransitioned={hasTransitioned}
         />
+        <div className="hero-cta-wrap biz-hero-cta-wrap">
+          <Link
+            href={ACCOUNT_REGISTRATION_HREFS.business}
+            prefetch={false}
+            className="btn btn-sm hero-cta"
+          >
+            <span className="btn-label">Create a Business Account</span>
+          </Link>
+        </div>
       </div>
     </section>
   );
