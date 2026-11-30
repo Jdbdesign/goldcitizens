@@ -369,6 +369,24 @@ export default function Hero() {
       className="hero"
       aria-label="Gold Citizens — Precious Metals, Reimagined"
     >
+      <div className="hero-content">
+        <HeroText
+          states={HERO_STATES}
+          activeIdx={stateIdx}
+          exitingIdx={exitingIdx}
+          hasTransitioned={hasTransitioned}
+        />
+        <div className="hero-cta-wrap">
+          <Link
+            href={ACCOUNT_REGISTRATION_HREFS.personal}
+            prefetch={false}
+            className="btn btn-sm hero-cta"
+          >
+            <span className="btn-label">Create a Personal Account</span>
+          </Link>
+        </div>
+      </div>
+
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-media">
           <picture className="hero-poster-picture" data-hidden={videoReady}>
@@ -403,24 +421,6 @@ export default function Hero() {
               <source src="/videos/hero-final-opt.webm" type="video/webm" />
             </video>
           ) : null}
-        </div>
-      </div>
-
-      <div className="hero-content">
-        <HeroText
-          states={HERO_STATES}
-          activeIdx={stateIdx}
-          exitingIdx={exitingIdx}
-          hasTransitioned={hasTransitioned}
-        />
-        <div className="hero-cta-wrap">
-          <Link
-            href={ACCOUNT_REGISTRATION_HREFS.personal}
-            prefetch={false}
-            className="btn btn-sm hero-cta"
-          >
-            <span className="btn-label">Create a Personal Account</span>
-          </Link>
         </div>
       </div>
     </section>

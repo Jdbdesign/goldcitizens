@@ -371,6 +371,24 @@ export default function BusinessHero() {
       className="hero biz-hero"
       aria-label="Gold Citizens Business — Global Treasury Reserves"
     >
+      <div className="hero-content">
+        <HeroText
+          states={BUSINESS_HERO_STATES}
+          activeIdx={stateIdx}
+          exitingIdx={exitingIdx}
+          hasTransitioned={hasTransitioned}
+        />
+        <div className="hero-cta-wrap biz-hero-cta-wrap">
+          <Link
+            href={ACCOUNT_REGISTRATION_HREFS.business}
+            prefetch={false}
+            className="btn btn-sm hero-cta"
+          >
+            <span className="btn-label">Create a Business Account</span>
+          </Link>
+        </div>
+      </div>
+
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-media">
           <picture className="hero-poster-picture" data-hidden={videoReady}>
@@ -404,24 +422,6 @@ export default function BusinessHero() {
               <source src="/videos/business-hero-opt.mp4" type="video/mp4" />
             </video>
           ) : null}
-        </div>
-      </div>
-
-      <div className="hero-content">
-        <HeroText
-          states={BUSINESS_HERO_STATES}
-          activeIdx={stateIdx}
-          exitingIdx={exitingIdx}
-          hasTransitioned={hasTransitioned}
-        />
-        <div className="hero-cta-wrap biz-hero-cta-wrap">
-          <Link
-            href={ACCOUNT_REGISTRATION_HREFS.business}
-            prefetch={false}
-            className="btn btn-sm hero-cta"
-          >
-            <span className="btn-label">Create a Business Account</span>
-          </Link>
         </div>
       </div>
     </section>
