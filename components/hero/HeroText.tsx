@@ -1,11 +1,24 @@
 "use client";
 
+import { Fragment } from "react";
+
 export type HeroStoryState = {
   id: string;
   eyebrow: string;
   headline: string;
   description: string;
 };
+
+function renderHeadline(text: string) {
+  const lines = text.split("\n");
+  if (lines.length === 1) return text;
+  return lines.map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 ? <br /> : null}
+      {line}
+    </Fragment>
+  ));
+}
 
 type Props = {
   states: readonly HeroStoryState[];
@@ -37,7 +50,7 @@ export default function HeroText({
               aria-hidden={!isActive}
             >
               <p className="hero-eyebrow">{state.eyebrow}</p>
-              <h1 className="hero-title">{state.headline}</h1>
+              <h1 className="hero-title">{renderHeadline(state.headline)}</h1>
               <p className="hero-desc">{state.description}</p>
             </div>
           );

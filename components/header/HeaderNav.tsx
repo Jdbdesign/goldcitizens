@@ -110,10 +110,25 @@ export default function HeaderNav() {
 
   const closeDrawer = () => setDrawerOpen(false);
 
+  const isBusinessPage = Boolean(pathname?.startsWith("/business"));
+
+  const getItemHref = (item: NavItem): string | null => {
+    if (!isBusinessPage) return item.href;
+    if (item.id === "business") return "/business";
+    if (item.id === "gold" || item.id === "silver" || item.id === "platinum") {
+      return "#business-treasury";
+    }
+    if (item.id === "about") return "#strategic-advantage";
+    return item.href;
+  };
+
   const isRouteActive = (href: string | null) =>
     Boolean(href && (pathname === href || (href !== "/" && pathname.startsWith(`${href}/`))));
 
   const isNavItemActive = (item: NavItem) => {
+    if (isBusinessPage) {
+      return item.id === "business";
+    }
     if (!item.href) return false;
     if (item.id === "personal") {
       return pathname === "/" || !pathname.startsWith("/business");
@@ -135,7 +150,8 @@ export default function HeaderNav() {
           {PRIMARY_NAV_ITEMS.map((item) => {
             const active = isNavItemActive(item);
             const isSegmentEnd = item.id === "business";
-            if (!item.href) {
+            const resolvedHref = getItemHref(item);
+            if (!resolvedHref) {
               return (
                 <button
                   key={item.id}
@@ -145,18 +161,37 @@ export default function HeaderNav() {
                   data-group={item.group}
                   data-segment-end={isSegmentEnd ? "true" : undefined}
                   data-active="false"
-                  title="Business experience coming soon"
+                  title="Coming soon"
                 >
                   {item.label}
                 </button>
+              );
+            }
+            const isSectionAnchor = resolvedHref.startsWith("#");
+            if (isSectionAnchor) {
+              return (
+                <a
+                  key={item.id}
+                  className="nav-link"
+                  href={resolvedHref}
+                  data-group={item.group}
+                  data-segment-end={isSegmentEnd ? "true" : undefined}
+                  data-active="false"
+                >
+                  {item.label}
+                </a>
               );
             }
             return (
               <Link
                 key={item.id}
                 className="nav-link"
-                href={item.href}
-                prefetch={item.implemented ? undefined : false}
+                href={resolvedHref}
+                prefetch={
+                  item.implemented || (isBusinessPage && item.id === "business")
+                    ? undefined
+                    : false
+                }
                 aria-current={active ? "page" : undefined}
                 data-group={item.group}
                 data-segment-end={isSegmentEnd ? "true" : undefined}
@@ -256,7 +291,8 @@ export default function HeaderNav() {
           >
             {segmentItems.map((item) => {
               const active = isNavItemActive(item);
-              if (!item.href) {
+              const resolvedHref = getItemHref(item);
+              if (!resolvedHref) {
                 return (
                   <button
                     key={item.id}
@@ -274,8 +310,12 @@ export default function HeaderNav() {
                 <Link
                   key={item.id}
                   className="drawer-segment-link"
-                  href={item.href}
-                  prefetch={item.implemented ? undefined : false}
+                  href={resolvedHref}
+                  prefetch={
+                    item.implemented || (isBusinessPage && item.id === "business")
+                      ? undefined
+                      : false
+                  }
                   aria-current={active ? "page" : undefined}
                   data-active={active}
                   onClick={closeDrawer}
@@ -289,21 +329,32 @@ export default function HeaderNav() {
           <div className="drawer-links">
             {mainNavLinks.map((item, i) => {
               const active = isNavItemActive(item);
+              const resolvedHref = getItemHref(item) ?? "/";
               return (
                 <div
                   key={item.id}
                   className="drawer-item"
                   style={{ "--i": i + 1 } as React.CSSProperties}
                 >
-                  <Link
-                    className="drawer-link"
-                    href={item.href ?? "/"}
-                    prefetch={item.implemented ? undefined : false}
-                    aria-current={active ? "page" : undefined}
-                    onClick={closeDrawer}
-                  >
-                    {item.label}
-                  </Link>
+                  {resolvedHref.startsWith("#") ? (
+                    <a
+                      className="drawer-link"
+                      href={resolvedHref}
+                      onClick={closeDrawer}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      className="drawer-link"
+                      href={resolvedHref}
+                      prefetch={item.implemented ? undefined : false}
+                      aria-current={active ? "page" : undefined}
+                      onClick={closeDrawer}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </div>
               );
             })}

@@ -18,11 +18,9 @@ export type LanguageOption = {
 export const BRAND_NAV_WORDMARK = "GoldCitizens";
 
 /**
- * Future destination for the Business customer experience.
- * Keep null until a dedicated Business route is built so navigation never points
- * to a 404 or fabricated destination.
+ * Destination route for the Business customer experience.
  */
-export const BUSINESS_EXPERIENCE_HREF: string | null = null;
+export const BUSINESS_EXPERIENCE_HREF = "/business";
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   {
@@ -37,7 +35,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     label: "Business",
     href: BUSINESS_EXPERIENCE_HREF,
     group: "segment",
-    implemented: false,
+    implemented: true,
   },
   { id: "gold", label: "Buy Gold", href: "/gold", group: "metals", implemented: false },
   { id: "silver", label: "Buy Silver", href: "/silver", group: "metals", implemented: false },

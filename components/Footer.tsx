@@ -1,12 +1,35 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 interface FooterLinkItem {
   label: string;
   href: string;
 }
+
+const BUSINESS_FOOTER_LINK_OVERRIDES: Readonly<Record<string, string>> = {
+  "Buy Gold": "#business-treasury",
+  "Buy Silver": "#business-treasury",
+  "Buy Platinum": "#business-treasury",
+  "How to Buy": "#business-how-it-works",
+  "Pricing & Live Rates": "/#market-comparison",
+  "Sell Gold": "#business-how-it-works",
+  "Sell Silver": "#business-how-it-works",
+  "Sell Platinum": "#business-how-it-works",
+  "How to Sell": "#business-how-it-works",
+  "Request a Valuation": "#business-value-banner",
+  "Our Story": "/#why-invest",
+  "Why GoldCitizens": "#strategic-advantage",
+  "Security & Storage": "#strategic-advantage",
+  "News & Insights": "/#market-comparison",
+  "Help Centre": "#business-how-it-works",
+  FAQs: "/#why-invest",
+  "Account Support": "#business-value-banner",
+  "Delivery & Collection": "/#how-it-works",
+  Disclaimer: "/#market-comparison",
+};
 
 interface FooterGroup {
   id: string;
@@ -204,8 +227,15 @@ function SocialIcon({ id }: { id: SocialId }) {
 }
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isBusinessPage = Boolean(pathname?.startsWith("/business"));
   const footerRef = useRef<HTMLElement>(null);
   const [entered, setEntered] = useState(false);
+
+  const resolveFooterHref = (link: FooterLinkItem) => {
+    if (!isBusinessPage) return link.href;
+    return BUSINESS_FOOTER_LINK_OVERRIDES[link.label] ?? link.href;
+  };
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     buying: true,
     selling: false,
@@ -367,14 +397,24 @@ export default function Footer() {
 
                 <div id={listId} className="ftr-col-collapse">
                   <ul className="ftr-link-list">
-                    {group.links.map((link) => (
-                      <li key={link.label}>
-                        <a href={link.href} className="ftr-link">
-                          <span>{link.label}</span>
-                          <ChevronRight />
-                        </a>
-                      </li>
-                    ))}
+                    {group.links.map((link) => {
+                      const resolvedHref = resolveFooterHref(link);
+                      return (
+                        <li key={link.label}>
+                          {resolvedHref.startsWith("/#") ? (
+                            <Link href={resolvedHref} prefetch={false} className="ftr-link">
+                              <span>{link.label}</span>
+                              <ChevronRight />
+                            </Link>
+                          ) : (
+                            <a href={resolvedHref} className="ftr-link">
+                              <span>{link.label}</span>
+                              <ChevronRight />
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -385,11 +425,23 @@ export default function Footer() {
         {/* Policy Navigation */}
         <div className="ftr-policy-bar">
           <nav aria-label="Legal and policies" className="ftr-policy-nav">
-            {POLICY_LINKS.map((item) => (
-              <a key={item.label} href={item.href} className="ftr-policy-link">
-                {item.label}
-              </a>
-            ))}
+            {POLICY_LINKS.map((item) => {
+              const resolvedHref = resolveFooterHref(item);
+              return resolvedHref.startsWith("/#") ? (
+                <Link
+                  key={item.label}
+                  href={resolvedHref}
+                  prefetch={false}
+                  className="ftr-policy-link"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={resolvedHref} className="ftr-policy-link">
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
         </div>
 
