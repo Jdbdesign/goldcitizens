@@ -191,6 +191,10 @@ export default function HeaderNav() {
   const isAccountOptionActive = (optionId: "personal" | "business") =>
     optionId === "business" ? isBusinessPage : !isBusinessPage;
 
+  const activeAccountLabel = isBusinessPage
+    ? t.nav.accountOptions.business
+    : t.nav.accountOptions.personal;
+
   return (
     <div className="hdr-nav-row">
       <div className="hdr-inner">
@@ -299,6 +303,15 @@ export default function HeaderNav() {
             {t.nav.login}
           </Link>
 
+          <Link
+            className="nav-create-acct"
+            href={AUTH_NAV_ITEMS.openAccount.href}
+            prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
+            aria-current={isRouteActive(AUTH_NAV_ITEMS.openAccount.href) ? "page" : undefined}
+          >
+            {t.nav.createAccount}
+          </Link>
+
           <div className="acct-wrap" ref={acctWrapRef}>
             <button
               ref={acctBtnRef}
@@ -307,12 +320,13 @@ export default function HeaderNav() {
               aria-haspopup="menu"
               aria-expanded={acctOpen}
               aria-controls={acctMenuId}
+              aria-label={`${t.nav.accountTypesAria}: ${activeAccountLabel}`}
               onClick={() => {
                 setAcctOpen((v) => !v);
                 setLangOpen(false);
               }}
             >
-              <span className="btn-label">{t.nav.openAccount}</span>
+              <span className="btn-label">{activeAccountLabel}</span>
               <span className="btn-arrow hdr-acct-chevron" aria-hidden="true">
                 <Chevron />
               </span>
@@ -435,15 +449,25 @@ export default function HeaderNav() {
               {t.nav.login}
             </Link>
 
+            <Link
+              className="drawer-create-acct"
+              href={AUTH_NAV_ITEMS.openAccount.href}
+              prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
+              onClick={closeDrawer}
+            >
+              {t.nav.createAccount}
+            </Link>
+
             <div className="drawer-acct-wrap">
               <button
                 type="button"
                 className="btn drawer-acct-trigger"
                 aria-expanded={drawerAcctOpen}
                 aria-controls={drawerAcctPanelId}
+                aria-label={`${t.nav.accountTypesAria}: ${activeAccountLabel}`}
                 onClick={() => setDrawerAcctOpen((v) => !v)}
               >
-                <span className="btn-label">{t.nav.openAccount}</span>
+                <span className="btn-label">{activeAccountLabel}</span>
                 <span className="btn-arrow drawer-acct-chevron" aria-hidden="true">
                   <Chevron />
                 </span>

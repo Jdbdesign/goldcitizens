@@ -39,6 +39,7 @@ export interface Translations {
       news: string;
     };
     login: string;
+    createAccount: string;
     openAccount: string;
     accountTypesAria: string;
     accountOptions: {

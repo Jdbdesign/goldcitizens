@@ -25,6 +25,7 @@ export const de: Translations = {
       news: "Nachrichten",
     },
     login: "Anmelden",
+    createAccount: "Konto erstellen",
     openAccount: "Konto eröffnen",
     accountTypesAria: "Kontotypen",
     accountOptions: {

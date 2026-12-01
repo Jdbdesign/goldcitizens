@@ -25,6 +25,7 @@ export const ar: Translations = {
       news: "الأخبار",
     },
     login: "تسجيل الدخول",
+    createAccount: "إنشاء حساب",
     openAccount: "افتح حساباً",
     accountTypesAria: "أنواع الحسابات",
     accountOptions: {
