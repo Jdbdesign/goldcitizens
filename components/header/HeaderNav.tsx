@@ -181,9 +181,6 @@ export default function HeaderNav() {
 
   const getItemHref = (item: NavItem): string => {
     if (!isBusinessPage) return item.href;
-    if (item.id === "silver") {
-      return "#business-treasury";
-    }
     if (item.id === "about") return "#strategic-advantage";
     return item.href;
   };

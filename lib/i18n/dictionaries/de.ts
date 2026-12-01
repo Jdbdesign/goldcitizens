@@ -11,6 +11,9 @@ export const de: Translations = {
     goldTitle: "Physisches Gold kaufen | GoldCitizens",
     goldDescription:
       "Entdecken Sie physisches Gold mit GoldCitizens. Bauen Sie Ihre persönliche Sammlung auf oder nutzen Sie Gold für Ihre Unternehmensreserven.",
+    silverTitle: "Physisches Silber kaufen | GoldCitizens",
+    silverDescription:
+      "Besitzen Sie hochreines Silberbullion für privates Vermögen oder geschäftliche Rücklagen. Sicher, transparent und gestützt auf vertrauenswürdige globale Standards.",
   },
   nav: {
     primaryAria: "Hauptnavigation",
@@ -689,6 +692,17 @@ export const de: Translations = {
             "Alle anfallenden Preis-, Produkt- oder Lagergebühren werden klar angezeigt, bevor Sie einen Kauf abschließen oder Ihre Bestände in Ihrem GoldCitizens-Konto verwalten.",
         },
       ],
+    },
+  },
+  buySilver: {
+    hero: {
+      eyebrow: "IN SILBER INVESTIEREN",
+      heading: "Physisches Silber mit Vertrauen kaufen.",
+      description:
+        "Besitzen Sie hochreines Silberbullion für privates Vermögen oder geschäftliche Rücklagen. Sicher, transparent und gestützt auf vertrauenswürdige globale Standards.",
+      actionsAria: "Aktionen für den Silberkauf",
+      primaryCta: "Jetzt Silber kaufen",
+      secondaryCta: "Lösungen entdecken",
     },
   },
 };

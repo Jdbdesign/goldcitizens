@@ -114,11 +114,14 @@ function applyDocumentLocale(config: LanguageConfig, t: Translations, pathname: 
 
   const isBusiness = Boolean(pathname?.startsWith("/business"));
   const isGold = Boolean(pathname?.startsWith("/gold"));
+  const isSilver = Boolean(pathname?.startsWith("/silver"));
   document.title = isBusiness
     ? t.meta.businessTitle
     : isGold
       ? t.meta.goldTitle
-      : t.meta.personalTitle;
+      : isSilver
+        ? t.meta.silverTitle
+        : t.meta.personalTitle;
 
   const descMeta = document.querySelector('meta[name="description"]');
   if (descMeta) {
@@ -128,7 +131,9 @@ function applyDocumentLocale(config: LanguageConfig, t: Translations, pathname: 
         ? t.meta.businessDescription
         : isGold
           ? t.meta.goldDescription
-          : t.meta.personalDescription,
+          : isSilver
+            ? t.meta.silverDescription
+            : t.meta.personalDescription,
     );
   }
 }

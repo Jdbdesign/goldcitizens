@@ -26,7 +26,7 @@ export const BRAND_NAV_WORDMARK = "GoldCitizens";
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: "gold", label: "Buy Gold", href: "/gold", group: "metals", implemented: true },
-  { id: "silver", label: "Buy Silver", href: "/silver", group: "metals", implemented: false },
+  { id: "silver", label: "Buy Silver", href: "/silver", group: "metals", implemented: true },
   { id: "about", label: "About Us", href: "/about", group: "company", implemented: false },
   { id: "news", label: "News", href: "/news", group: "company", implemented: false },
 ];
