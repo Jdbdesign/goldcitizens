@@ -20,7 +20,6 @@ interface FooterLinkItem {
 }
 
 const BUSINESS_FOOTER_LINK_OVERRIDES: Readonly<Partial<Record<FooterLinkId | PolicyId, string>>> = {
-  "buy-silver": "#business-treasury",
   "buy-platinum": "#business-treasury",
   "how-to-buy": "#business-how-it-works",
   "pricing-rates": "/#market-comparison",
@@ -50,7 +49,7 @@ const FOOTER_GROUPS: ReadonlyArray<{
     id: "buying",
     links: [
       { id: "buy-gold", href: "/gold" },
-      { id: "buy-silver", href: "#explore-precious-metals" },
+      { id: "buy-silver", href: "/silver" },
       { id: "buy-platinum", href: "#explore-precious-metals" },
       { id: "how-to-buy", href: "#how-it-works" },
       { id: "pricing-rates", href: "#market-comparison" },
@@ -425,7 +424,7 @@ export default function Footer() {
                           {resolvedHref.startsWith("/") ? (
                             <Link
                               href={resolvedHref}
-                              prefetch={resolvedHref === "/gold" ? undefined : false}
+                              prefetch={resolvedHref === "/gold" || resolvedHref === "/silver" ? undefined : false}
                               className="ftr-link"
                             >
                               <span>{label}</span>

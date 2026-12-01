@@ -11,6 +11,9 @@ export const en: Translations = {
     goldTitle: "Buy Physical Gold | GoldCitizens",
     goldDescription:
       "Discover physical gold with GoldCitizens. Build your personal collection or explore gold as part of your business reserves.",
+    silverTitle: "Buy Physical Silver | GoldCitizens",
+    silverDescription:
+      "Own high-purity silver bullion for personal wealth or business investment. Secure, transparent and backed by trusted global standards.",
   },
   nav: {
     primaryAria: "Primary",
@@ -22,6 +25,7 @@ export const en: Translations = {
       news: "News",
     },
     login: "Log In",
+    createAccount: "Create an Account",
     openAccount: "Open an Account",
     accountTypesAria: "Account types",
     accountOptions: {
@@ -693,6 +697,17 @@ export const en: Translations = {
             "Any applicable pricing, product or storage fees are clearly shown before you complete a purchase or manage your holdings in your GoldCitizens account.",
         },
       ],
+    },
+  },
+  buySilver: {
+    hero: {
+      eyebrow: "INVEST IN SILVER",
+      heading: "Buy Physical Silver with Confidence.",
+      description:
+        "Own high-purity silver bullion for personal wealth or business investment. Secure, transparent and backed by trusted global standards.",
+      actionsAria: "Silver purchase actions",
+      primaryCta: "Buy Silver Now",
+      secondaryCta: "Explore Solutions",
     },
   },
 };

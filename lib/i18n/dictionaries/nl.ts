@@ -11,6 +11,9 @@ export const nl: Translations = {
     goldTitle: "GoldCitizens — Fysiek goud kopen",
     goldDescription:
       "Ontdek fysiek goud bij GoldCitizens. Bouw uw persoonlijke collectie op of verken goud als onderdeel van uw zakelijke reserves.",
+    silverTitle: "GoldCitizens — Fysiek zilver kopen",
+    silverDescription:
+      "Bezit hoogzuiver beleggingszilver voor persoonlijk vermogen of zakelijke reserves. Veilig, transparant en ondersteund door betrouwbare wereldwijde standaarden.",
   },
   nav: {
     primaryAria: "Hoofdnavigatie",
@@ -22,6 +25,7 @@ export const nl: Translations = {
       news: "Nieuws",
     },
     login: "Inloggen",
+    createAccount: "Account aanmaken",
     openAccount: "Account openen",
     accountTypesAria: "Accounttypen",
     accountOptions: {
@@ -692,6 +696,17 @@ export const nl: Translations = {
             "Alle toepasselijke prijzen, product- en opslagkosten worden duidelijk weergegeven voordat u een aankoop afrondt of uw bezit beheert in uw GoldCitizens-account.",
         },
       ],
+    },
+  },
+  buySilver: {
+    hero: {
+      eyebrow: "BELEGGEN IN ZILVER",
+      heading: "Koop fysiek zilver met vertrouwen.",
+      description:
+        "Bezit hoogzuiver beleggingszilver voor persoonlijk vermogen of zakelijke reserves. Veilig, transparant en ondersteund door betrouwbare wereldwijde standaarden.",
+      actionsAria: "Acties voor zilver kopen",
+      primaryCta: "Koop nu zilver",
+      secondaryCta: "Oplossingen verkennen",
     },
   },
 };

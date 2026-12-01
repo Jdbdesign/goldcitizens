@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { ACCOUNT_REGISTRATION_HREFS } from "@/lib/navigation";
 import HeroText, { type HeroStoryState } from "./HeroText";
 
 /* ------------------------------------------------------------------ */
@@ -378,15 +376,6 @@ export default function Hero() {
           exitingIdx={exitingIdx}
           hasTransitioned={hasTransitioned}
         />
-        <div className="hero-cta-wrap">
-          <Link
-            href={ACCOUNT_REGISTRATION_HREFS.personal}
-            prefetch={false}
-            className="btn btn-sm hero-cta"
-          >
-            <span className="btn-label">{t.personalHero.ctaLabel}</span>
-          </Link>
-        </div>
       </div>
 
       <div className="hero-stage" aria-hidden="true">

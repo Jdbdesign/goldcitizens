@@ -11,6 +11,9 @@ export const fr: Translations = {
     goldTitle: "GoldCitizens — Acheter de l'or physique",
     goldDescription:
       "Découvrez l'or d'investissement physique avec GoldCitizens. Constituez votre collection personnelle ou explorez l'or pour les réserves de votre entreprise.",
+    silverTitle: "GoldCitizens — Acheter de l'argent physique",
+    silverDescription:
+      "Détenez des lingots d'argent d'investissement de haute pureté pour votre patrimoine personnel ou votre entreprise. Sûr, transparent et adossé à des normes mondiales reconnues.",
   },
   nav: {
     primaryAria: "Navigation principale",
@@ -22,6 +25,7 @@ export const fr: Translations = {
       news: "Actualités",
     },
     login: "Connexion",
+    createAccount: "Créer un compte",
     openAccount: "Ouvrir un compte",
     accountTypesAria: "Types de compte",
     accountOptions: {
@@ -692,6 +696,17 @@ export const fr: Translations = {
             "Tous les prix, frais de produit ou frais de stockage applicables sont affichés clairement avant toute finalisation d'achat ou gestion de vos avoirs dans votre compte GoldCitizens.",
         },
       ],
+    },
+  },
+  buySilver: {
+    hero: {
+      eyebrow: "INVESTIR DANS L'ARGENT",
+      heading: "Achetez de l’argent physique en toute confiance.",
+      description:
+        "Détenez des lingots d'argent d'investissement de haute pureté pour votre patrimoine personnel ou votre entreprise. Sûr, transparent et adossé à des normes mondiales reconnues.",
+      actionsAria: "Actions pour l'achat d'argent",
+      primaryCta: "Acheter de l'argent",
+      secondaryCta: "Découvrir nos solutions",
     },
   },
 };

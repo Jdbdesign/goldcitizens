@@ -26,6 +26,8 @@ export interface Translations {
     businessDescription: string;
     goldTitle: string;
     goldDescription: string;
+    silverTitle: string;
+    silverDescription: string;
   };
   nav: {
     primaryAria: string;
@@ -37,6 +39,7 @@ export interface Translations {
       news: string;
     };
     login: string;
+    createAccount: string;
     openAccount: string;
     accountTypesAria: string;
     accountOptions: {
@@ -449,6 +452,16 @@ export interface Translations {
         question: string;
         answer: string;
       }>;
+    };
+  };
+  buySilver: {
+    hero: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      actionsAria: string;
+      primaryCta: string;
+      secondaryCta: string;
     };
   };
 }
