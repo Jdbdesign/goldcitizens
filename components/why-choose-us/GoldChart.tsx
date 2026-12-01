@@ -1,30 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import {
+  formatLocalizedCurrency,
+  formatLocalizedIntegerCurrency,
+  formatLocalizedPercent,
+  formatLocalizedShortDate,
+} from "@/lib/i18n/config";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { GoldHistoryPayload, GoldHistoryPoint } from "@/lib/market/history";
 
 type RangeKey = "1W" | "1M";
-
-const GBP_FORMATTER = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "GBP",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const GBP_COMPACT = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "GBP",
-  maximumFractionDigits: 0,
-});
-
-function formatShortDate(isoDate: string): string {
-  const d = new Date(`${isoDate}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return isoDate;
-  const day = d.getUTCDate();
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${day} ${months[d.getUTCMonth()]}`;
-}
 
 function buildSmoothPath(coords: Array<{ x: number; y: number }>): string {
   if (coords.length === 0) return "";
@@ -52,6 +38,7 @@ export default function GoldChart({
 }: {
   initialHistory: GoldHistoryPayload | null;
 }) {
+  const { language, t } = useLanguage();
   const [history, setHistory] = useState<GoldHistoryPayload | null>(initialHistory);
   const [range, setRange] = useState<RangeKey>("1M");
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -144,32 +131,34 @@ export default function GoldChart({
 
   const changePct = chartMetrics?.changePct ?? null;
   const changePositive = changePct !== null && changePct >= 0;
+  const localizedRange = t.whyChoose.chart.ranges[range];
 
   return (
     <div className="why-chart-card">
       <div className="why-chart-head">
         <div>
-          <span className="why-chart-eyebrow">Gold Spot (GBP / oz)</span>
+          <span className="why-chart-eyebrow">{t.whyChoose.chart.eyebrow}</span>
           <div className="why-chart-price-row">
             <span className="why-chart-price">
-              {displayPrice !== null ? GBP_FORMATTER.format(displayPrice) : "Unavailable"}
+              {displayPrice !== null
+                ? formatLocalizedCurrency(displayPrice, "GBP", language.intlLocale)
+                : t.whyChoose.chart.unavailable}
             </span>
             {changePct !== null && !activePoint ? (
               <span
                 className={`why-chart-delta ${changePositive ? "is-up" : "is-down"}`}
               >
-                {changePositive ? "+" : ""}
-                {changePct.toFixed(2)}% ({range})
+                {formatLocalizedPercent(changePct, language.intlLocale, 2)} ({localizedRange})
               </span>
             ) : activePoint ? (
               <span className="why-chart-date-hover">
-                {formatShortDate(activePoint.date)}
+                {formatLocalizedShortDate(activePoint.date, language.intlLocale)}
               </span>
             ) : null}
           </div>
         </div>
 
-        <div className="why-chart-ranges" role="group" aria-label="Gold chart interval">
+        <div className="why-chart-ranges" role="group" aria-label={t.whyChoose.chart.intervalAria}>
           {(["1W", "1M"] as const).map((key) => (
             <button
               key={key}
@@ -181,7 +170,7 @@ export default function GoldChart({
                 setHoverIdx(null);
               }}
             >
-              {key}
+              {t.whyChoose.chart.ranges[key]}
             </button>
           ))}
         </div>
@@ -194,7 +183,7 @@ export default function GoldChart({
             viewBox={`0 0 ${chartMetrics.W} ${chartMetrics.H}`}
             preserveAspectRatio="none"
             role="img"
-            aria-label={`Gold price performance in GBP over ${range}`}
+            aria-label={`${t.whyChoose.chart.chartAriaPrefix} ${localizedRange}`}
             onMouseLeave={() => setHoverIdx(null)}
             onMouseMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
@@ -265,16 +254,16 @@ export default function GoldChart({
           </svg>
 
           <div className="why-chart-axis">
-            <span>{formatShortDate(visiblePoints[0].date)}</span>
+            <span>{formatLocalizedShortDate(visiblePoints[0].date, language.intlLocale)}</span>
             <span>
-              Low {GBP_COMPACT.format(chartMetrics.min)} · High {GBP_COMPACT.format(chartMetrics.max)}
+              {t.whyChoose.chart.lowPrefix} {formatLocalizedIntegerCurrency(chartMetrics.min, "GBP", language.intlLocale)} · {t.whyChoose.chart.highPrefix} {formatLocalizedIntegerCurrency(chartMetrics.max, "GBP", language.intlLocale)}
             </span>
-            <span>{formatShortDate(visiblePoints[visiblePoints.length - 1].date)}</span>
+            <span>{formatLocalizedShortDate(visiblePoints[visiblePoints.length - 1].date, language.intlLocale)}</span>
           </div>
         </div>
       ) : (
         <div className="why-chart-empty">
-          <span>{history?.message ?? "Loading historical gold data…"}</span>
+          <span>{history?.message ?? t.whyChoose.chart.loading}</span>
         </div>
       )}
     </div>

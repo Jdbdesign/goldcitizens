@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollRevealBox } from "@/components/ScrollRevealObserver";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 /**
  * Future route destinations for Business onboarding and demo requests.
@@ -37,6 +40,8 @@ function CtaArrow() {
 }
 
 export default function ValueBannerSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="business-value-banner"
@@ -46,7 +51,7 @@ export default function ValueBannerSection() {
       <div className="value-banner-media" aria-hidden="true">
         <Image
           src="/images/business-value-banner.png"
-          alt="Stacked gold bullion bars resting on sculpted golden satin fabric"
+          alt={t.valueBanner.bgAlt}
           fill
           sizes="(max-width: 639px) 165vw, (max-width: 1023px) 140vw, 100vw"
           quality={95}
@@ -61,14 +66,11 @@ export default function ValueBannerSection() {
               id="business-value-banner-heading"
               className="value-banner-heading"
             >
-              Put Real Value to Work
+              {t.valueBanner.headingLine1}
               <br />
-              for Your Business
+              {t.valueBanner.headingLine2}
             </h2>
-            <p className="value-banner-desc">
-              Open a GoldCitizens business account and give your business the
-              strength, flexibility and global access it deserves.
-            </p>
+            <p className="value-banner-desc">{t.valueBanner.description}</p>
 
             <div className="value-banner-actions">
               {BUSINESS_ACCOUNT_HREF ? (
@@ -76,7 +78,7 @@ export default function ValueBannerSection() {
                   href={BUSINESS_ACCOUNT_HREF}
                   className="btn btn-sm value-banner-cta-primary"
                 >
-                  <span className="btn-label">Open a Business Account</span>
+                  <span className="btn-label">{t.valueBanner.primaryCta}</span>
                   <CtaArrow />
                 </Link>
               ) : (
@@ -84,9 +86,9 @@ export default function ValueBannerSection() {
                   type="button"
                   className="btn btn-sm value-banner-cta-primary"
                   aria-disabled="true"
-                  title="Business account onboarding coming soon"
+                  title={t.valueBanner.primarySoonTitle}
                 >
-                  <span className="btn-label">Open a Business Account</span>
+                  <span className="btn-label">{t.valueBanner.primaryCta}</span>
                   <CtaArrow />
                 </button>
               )}
@@ -96,16 +98,16 @@ export default function ValueBannerSection() {
                   href={REQUEST_DEMO_HREF}
                   className="btn btn-sm value-banner-cta-secondary"
                 >
-                  <span className="btn-label">Request a Demo</span>
+                  <span className="btn-label">{t.valueBanner.secondaryCta}</span>
                 </Link>
               ) : (
                 <button
                   type="button"
                   className="btn btn-sm value-banner-cta-secondary"
                   aria-disabled="true"
-                  title="Demo scheduling coming soon"
+                  title={t.valueBanner.secondarySoonTitle}
                 >
-                  <span className="btn-label">Request a Demo</span>
+                  <span className="btn-label">{t.valueBanner.secondaryCta}</span>
                 </button>
               )}
             </div>

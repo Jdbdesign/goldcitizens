@@ -1,17 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import { ScrollRevealBox } from "@/components/ScrollRevealObserver";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 
-interface MarketLocation {
-  id: string;
-  label: string;
-}
+type MarketId = keyof Translations["globalMarkets"]["markets"];
 
-const BUSINESS_MARKETS: ReadonlyArray<MarketLocation> = [
-  { id: "uae", label: "UAE" },
-  { id: "canada", label: "Canada" },
-  { id: "nigeria", label: "Nigeria" },
-  { id: "uk", label: "UK" },
-  { id: "usa", label: "USA" },
+const BUSINESS_MARKETS: ReadonlyArray<MarketId> = [
+  "uae",
+  "canada",
+  "nigeria",
+  "uk",
+  "usa",
 ];
 
 function LocationPinIcon() {
@@ -42,6 +43,8 @@ function LocationPinIcon() {
 }
 
 export default function GlobalMarketsSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="global-markets"
@@ -51,7 +54,7 @@ export default function GlobalMarketsSection() {
       <div className="global-markets-media" aria-hidden="true">
         <Image
           src="/images/business-global-network.png"
-          alt="Illuminated golden globe showing international business routes across the Americas, Europe, Africa, Asia, and the Middle East"
+          alt={t.globalMarkets.imgAlt}
           fill
           sizes="(max-width: 639px) 220vw, (max-width: 1023px) 170vw, 100vw"
           quality={95}
@@ -62,29 +65,24 @@ export default function GlobalMarketsSection() {
       <div className="global-markets-inner">
         <div className="global-markets-copy">
           <ScrollRevealBox>
-            <p className="global-markets-eyebrow">
-              A GLOBAL PARTNER FOR GROWTH
-            </p>
+            <p className="global-markets-eyebrow">{t.globalMarkets.eyebrow}</p>
             <h2 id="global-markets-heading" className="global-markets-heading">
-              Operate Across Markets
+              {t.globalMarkets.headingLine1}
               <br />
-              with Confidence
+              {t.globalMarkets.headingLine2}
             </h2>
-            <p className="global-markets-desc">
-              Access precious metals and multi-currency capabilities across key
-              business markets worldwide.
-            </p>
+            <p className="global-markets-desc">{t.globalMarkets.description}</p>
             <ul
               className="global-markets-pins"
-              aria-label="Key business markets"
+              aria-label={t.globalMarkets.pinsAria}
             >
-              {BUSINESS_MARKETS.map((market) => (
-                <li key={market.id} className="global-markets-pin">
+              {BUSINESS_MARKETS.map((id) => (
+                <li key={id} className="global-markets-pin">
                   <span className="global-markets-pin-icon">
                     <LocationPinIcon />
                   </span>
                   <span className="global-markets-pin-label">
-                    {market.label}
+                    {t.globalMarkets.markets[id]}
                   </span>
                 </li>
               ))}

@@ -1,6 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  formatLocalizedCurrency,
+  formatLocalizedMonthYear,
+  formatLocalizedNumber,
+  formatLocalizedPercent,
+  formatLocalizedShortDate,
+} from "@/lib/i18n/config";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 import type {
   ComparisonAssetId,
   ComparisonAssetSeries,
@@ -9,6 +18,7 @@ import type {
 
 export type ComparisonRange = "1Y" | "5Y" | "10Y" | "15Y" | "20Y" | "MAX";
 type ScaleMode = "log" | "linear";
+type MilestoneId = keyof Translations["comparison"]["milestones"];
 
 const RANGES: ReadonlyArray<ComparisonRange> = ["1Y", "5Y", "10Y", "15Y", "20Y", "MAX"];
 
@@ -20,63 +30,45 @@ const STAGGER_MS: Record<ComparisonAssetId, number> = {
   bitcoin: 470,
 };
 
-const MILESTONES: ReadonlyArray<{ date: string; year: number; label: string }> = [
-  { date: "2008-09-01", year: 2008, label: "2008 Financial Crisis" },
-  { date: "2011-08-01", year: 2011, label: "2011 Gold Peak" },
-  { date: "2014-10-01", year: 2014, label: "2014 BTC Index Start" },
-  { date: "2020-03-01", year: 2020, label: "2020 Liquidity Surge" },
-  { date: "2024-09-01", year: 2024, label: "2024–26 Metals Rally" },
+const MILESTONES: ReadonlyArray<{ date: MilestoneId; year: number }> = [
+  { date: "2008-09-01", year: 2008 },
+  { date: "2011-08-01", year: 2011 },
+  { date: "2014-10-01", year: 2014 },
+  { date: "2020-03-01", year: 2020 },
+  { date: "2024-09-01", year: 2024 },
 ];
 
-const GBP_FMT = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "GBP",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const USD_FMT = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const PTS_FMT = new Intl.NumberFormat("en-US", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-function formatAssetPrice(asset: ComparisonAssetSeries): string {
-  if (asset.latestDisplayPrice === null) return "Unavailable";
-  if (asset.latestDisplayCurrency === "GBP") return GBP_FMT.format(asset.latestDisplayPrice);
-  if (asset.latestDisplayCurrency === "USD") return USD_FMT.format(asset.latestDisplayPrice);
-  return `${PTS_FMT.format(asset.latestDisplayPrice)} pts`;
+function formatAssetPrice(
+  asset: ComparisonAssetSeries,
+  intlLocale: string,
+  t: Translations,
+): string {
+  if (asset.latestDisplayPrice === null) return t.comparison.unavailable;
+  if (asset.latestDisplayCurrency === "GBP") {
+    return formatLocalizedCurrency(asset.latestDisplayPrice, "GBP", intlLocale);
+  }
+  if (asset.latestDisplayCurrency === "USD") {
+    return formatLocalizedCurrency(asset.latestDisplayPrice, "USD", intlLocale);
+  }
+  return `${formatLocalizedNumber(asset.latestDisplayPrice, intlLocale, 2)} ${t.comparison.ptsSuffix}`;
 }
 
-function formatPct(pct: number): string {
-  const sign = pct >= 0 ? "+" : "";
-  if (Math.abs(pct) >= 1000) return `${sign}${Math.round(pct).toLocaleString("en-US")}%`;
-  return `${sign}${pct.toFixed(1)}%`;
+function getLocalizedUnitLabel(
+  asset: ComparisonAssetSeries,
+  t: Translations,
+): string {
+  if (asset.latestDisplayCurrency === "GBP") return t.comparison.unitLabels.gbpOz;
+  if (asset.id === "bitcoin") return t.comparison.unitLabels.usdBtc;
+  return t.comparison.unitLabels.usdIndex;
 }
 
-function formatIndex(idx: number): string {
-  if (idx >= 1000) return Math.round(idx).toLocaleString("en-US");
-  return idx.toFixed(1);
+function formatPct(pct: number, intlLocale: string): string {
+  const digits = Math.abs(pct) >= 1000 ? 0 : 1;
+  return formatLocalizedPercent(pct, intlLocale, digits);
 }
 
-function formatMonthYear(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-}
-
-function formatShortDate(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+function formatIndex(idx: number, intlLocale: string): string {
+  return formatLocalizedNumber(idx, intlLocale, idx >= 1000 ? 0 : 1);
 }
 
 function getRangeCutoffDate(range: ComparisonRange, latestIso: string): string {
@@ -152,6 +144,7 @@ export default function MarketComparison({
 }: {
   initialData: MarketComparisonPayload | null;
 }) {
+  const { language, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const uid = useId().replace(/:/g, "");
@@ -336,7 +329,10 @@ export default function MarketComparison({
       const iso = new Date(ts).toISOString().slice(0, 10);
       xTicks.push({
         x: PAD_L + (PLOT_W * i) / xCount,
-        label: range === "1Y" ? formatMonthYear(iso) : String(new Date(ts).getUTCFullYear()),
+        label:
+          range === "1Y"
+            ? formatLocalizedMonthYear(iso, language.intlLocale)
+            : String(new Date(ts).getUTCFullYear()),
       });
     }
 
@@ -364,7 +360,7 @@ export default function MarketComparison({
       startIso: new Date(minTs).toISOString().slice(0, 10),
       endIso: new Date(maxTs).toISOString().slice(0, 10),
     };
-  }, [data, range, scaleMode, visibleIds]);
+  }, [data, range, scaleMode, visibleIds, language]);
 
   const activeCurve = useMemo(() => {
     if (!computed) return null;
@@ -441,16 +437,12 @@ export default function MarketComparison({
     >
       <div className="cmp-inner">
         <header className="cmp-header">
-          <span className="cmp-eyebrow">20-YEAR PERFORMANCE &amp; COMPARISON</span>
+          <span className="cmp-eyebrow">{t.comparison.eyebrow}</span>
           <div className="cmp-header-row">
             <h2 id="cmp-heading" className="cmp-heading">
-              Precious Metals Through the Years.
+              {t.comparison.heading}
             </h2>
-            <p className="cmp-subtitle">
-              Discover how gold, silver and platinum have performed over two decades. Explore
-              historical market movements and see how precious metals compare with other major
-              investment assets.
-            </p>
+            <p className="cmp-subtitle">{t.comparison.subtitle}</p>
           </div>
         </header>
 
@@ -459,7 +451,7 @@ export default function MarketComparison({
 
           {/* Top Controls: Asset Legend + Time Ranges */}
           <div className="cmp-toolbar">
-            <div className="cmp-legend" role="group" aria-label="Comparison assets">
+            <div className="cmp-legend" role="group" aria-label={t.comparison.assetsAria}>
               {(data?.assets ?? [
                 { id: "gold", name: "Gold", ticker: "XAU", color: "#D9A441" },
                 { id: "silver", name: "Silver", ticker: "XAG", color: "#C8CDD3" },
@@ -467,8 +459,10 @@ export default function MarketComparison({
                 { id: "sp500", name: "S&P 500", ticker: "SPX", color: "#4D8CE8" },
                 { id: "bitcoin", name: "Bitcoin", ticker: "BTC", color: "#38C172" },
               ]).map((asset) => {
+                const assetId = asset.id as ComparisonAssetId;
+                const assetName = t.comparison.assetNames[assetId];
                 const isSelected = selectedId === asset.id;
-                const isVisible = visibleIds[asset.id as ComparisonAssetId];
+                const isVisible = visibleIds[assetId];
                 return (
                   <div
                     key={asset.id}
@@ -481,7 +475,7 @@ export default function MarketComparison({
                       className="cmp-asset-select"
                       aria-pressed={isSelected}
                       onClick={() => {
-                        setSelectedId(asset.id as ComparisonAssetId);
+                        setSelectedId(assetId);
                         if (!isVisible) {
                           setVisibleIds((p) => ({ ...p, [asset.id]: true }));
                         }
@@ -492,15 +486,23 @@ export default function MarketComparison({
                         style={{ backgroundColor: asset.color }}
                         aria-hidden="true"
                       />
-                      <span className="cmp-asset-name">{asset.name}</span>
+                      <span className="cmp-asset-name">{assetName}</span>
                     </button>
                     <button
                       type="button"
                       className="cmp-asset-vis"
-                      aria-label={isVisible ? `Hide ${asset.name} line` : `Show ${asset.name} line`}
+                      aria-label={
+                        isVisible
+                          ? `${t.comparison.hideAssetPrefix} ${assetName} ${t.comparison.hideLineSuffix}`
+                          : `${t.comparison.showAssetPrefix} ${assetName} ${t.comparison.showLineSuffix}`
+                      }
                       aria-pressed={isVisible}
-                      title={isVisible ? `Hide ${asset.name}` : `Show ${asset.name}`}
-                      onClick={() => toggleAssetVisibility(asset.id as ComparisonAssetId)}
+                      title={
+                        isVisible
+                          ? `${t.comparison.hideAssetPrefix} ${assetName}`
+                          : `${t.comparison.showAssetPrefix} ${assetName}`
+                      }
+                      onClick={() => toggleAssetVisibility(assetId)}
                     >
                       {isVisible ? "✓" : "+"}
                     </button>
@@ -510,7 +512,7 @@ export default function MarketComparison({
             </div>
 
             <div className="cmp-controls-right">
-              <div className="cmp-ranges" role="group" aria-label="Historical time range">
+              <div className="cmp-ranges" role="group" aria-label={t.comparison.rangesAria}>
                 {RANGES.map((r) => (
                   <button
                     key={r}
@@ -522,19 +524,19 @@ export default function MarketComparison({
                       setHoverXRatio(null);
                     }}
                   >
-                    {r}
+                    {t.comparison.ranges[r]}
                   </button>
                 ))}
               </div>
 
-              <div className="cmp-scale" role="group" aria-label="Chart scale">
+              <div className="cmp-scale" role="group" aria-label={t.comparison.scaleAria}>
                 <button
                   type="button"
                   className="cmp-scale-btn"
                   aria-pressed={scaleMode === "log"}
                   onClick={() => setScaleOverride("log")}
                 >
-                  Log
+                  {t.comparison.scale.log}
                 </button>
                 <button
                   type="button"
@@ -542,7 +544,7 @@ export default function MarketComparison({
                   aria-pressed={scaleMode === "linear"}
                   onClick={() => setScaleOverride("linear")}
                 >
-                  Linear
+                  {t.comparison.scale.linear}
                 </button>
               </div>
             </div>
@@ -552,54 +554,56 @@ export default function MarketComparison({
           {activeCurve ? (
             <div className="cmp-summary" aria-live="polite">
               <div className="cmp-summary-cell">
-                <span className="cmp-summary-label">Selected Asset</span>
+                <span className="cmp-summary-label">{t.comparison.selectedAsset}</span>
                 <span className="cmp-summary-val cmp-summary-asset">
                   <span
                     className="cmp-asset-dot"
                     style={{ backgroundColor: activeCurve.asset.color }}
                     aria-hidden="true"
                   />
-                  {activeCurve.asset.name}
+                  {t.comparison.assetNames[activeCurve.asset.id]}
                   <span className="cmp-summary-ticker">{activeCurve.asset.ticker}</span>
                 </span>
               </div>
 
               <div className="cmp-summary-cell">
                 <span className="cmp-summary-label">
-                  Latest Price ({activeCurve.asset.unitLabel})
+                  {t.comparison.latestPrice} ({getLocalizedUnitLabel(activeCurve.asset, t)})
                 </span>
                 <span className="cmp-summary-val">
-                  {formatAssetPrice(activeCurve.asset)}
+                  {formatAssetPrice(activeCurve.asset, language.intlLocale, t)}
                 </span>
               </div>
 
               <div className="cmp-summary-cell">
-                <span className="cmp-summary-label">{range} Return (Base 100)</span>
+                <span className="cmp-summary-label">
+                  {t.comparison.ranges[range]} {t.comparison.returnBase100Suffix}
+                </span>
                 <span
                   className={`cmp-summary-val ${
                     activeCurve.periodPct >= 0 ? "is-up" : "is-down"
                   }`}
                 >
-                  {formatPct(activeCurve.periodPct)}
+                  {formatPct(activeCurve.periodPct, language.intlLocale)}
                 </span>
               </div>
 
               <div className="cmp-summary-cell">
-                <span className="cmp-summary-label">Period High</span>
+                <span className="cmp-summary-label">{t.comparison.periodHigh}</span>
                 <span className="cmp-summary-val">
-                  Idx {formatIndex(activeCurve.highPoint.index)}{" "}
+                  {t.comparison.idxPrefix} {formatIndex(activeCurve.highPoint.index, language.intlLocale)}{" "}
                   <span className="cmp-summary-sub">
-                    ({formatMonthYear(activeCurve.highPoint.date)})
+                    ({formatLocalizedMonthYear(activeCurve.highPoint.date, language.intlLocale)})
                   </span>
                 </span>
               </div>
 
               <div className="cmp-summary-cell">
-                <span className="cmp-summary-label">Period Low</span>
+                <span className="cmp-summary-label">{t.comparison.periodLow}</span>
                 <span className="cmp-summary-val">
-                  Idx {formatIndex(activeCurve.lowPoint.index)}{" "}
+                  {t.comparison.idxPrefix} {formatIndex(activeCurve.lowPoint.index, language.intlLocale)}{" "}
                   <span className="cmp-summary-sub">
-                    ({formatMonthYear(activeCurve.lowPoint.date)})
+                    ({formatLocalizedMonthYear(activeCurve.lowPoint.date, language.intlLocale)})
                   </span>
                 </span>
               </div>
@@ -615,7 +619,7 @@ export default function MarketComparison({
                   className="cmp-svg"
                   viewBox={`0 0 ${CHART_W} ${CHART_H}`}
                   role="img"
-                  aria-label={`Normalized 100-base performance comparison chart over ${range}`}
+                  aria-label={`${t.comparison.chartAriaPrefix} ${t.comparison.ranges[range]}`}
                   onPointerMove={(e) => updatePointerRatio(e.clientX)}
                   onPointerDown={(e) => updatePointerRatio(e.clientX)}
                   onPointerLeave={(e) => {
@@ -815,8 +819,8 @@ export default function MarketComparison({
                   >
                     <div className="cmp-tooltip-date">
                       {range === "1Y"
-                        ? formatShortDate(hoverSnapshot.anchorDate)
-                        : formatMonthYear(hoverSnapshot.anchorDate)}
+                        ? formatLocalizedShortDate(hoverSnapshot.anchorDate, language.intlLocale, true)
+                        : formatLocalizedMonthYear(hoverSnapshot.anchorDate, language.intlLocale)}
                     </div>
                     <div className="cmp-tooltip-list">
                       {hoverSnapshot.entries.map(({ asset, point }) => (
@@ -827,17 +831,17 @@ export default function MarketComparison({
                               style={{ backgroundColor: asset.color }}
                               aria-hidden="true"
                             />
-                            {asset.name}
+                            {t.comparison.assetNames[asset.id]}
                           </span>
                           <span className="cmp-tooltip-idx">
-                            {formatIndex(point.index)}
+                            {formatIndex(point.index, language.intlLocale)}
                           </span>
                           <span
                             className={`cmp-tooltip-pct ${
                               point.pct >= 0 ? "is-up" : "is-down"
                             }`}
                           >
-                            {formatPct(point.pct)}
+                            {formatPct(point.pct, language.intlLocale)}
                           </span>
                         </div>
                       ))}
@@ -848,7 +852,7 @@ export default function MarketComparison({
             ) : (
               <div className="cmp-empty">
                 <span>
-                  {data?.message ?? "Loading 20-year historical asset comparison…"}
+                  {data?.message ?? t.comparison.loading}
                 </span>
               </div>
             )}
@@ -856,7 +860,7 @@ export default function MarketComparison({
 
           {/* Historical Timeline Strip */}
           {computed && computed.visibleMilestones.length > 0 ? (
-            <div className="cmp-timeline" aria-label="Historical market milestones">
+            <div className="cmp-timeline" aria-label={t.comparison.milestonesAria}>
               {computed.visibleMilestones.map((m) => {
                 const nearCursor =
                   hoverSnapshot !== null &&
@@ -876,19 +880,14 @@ export default function MarketComparison({
                     }}
                   >
                     <span className="cmp-milestone-dot" aria-hidden="true" />
-                    <span>{m.label}</span>
+                    <span>{t.comparison.milestones[m.date]}</span>
                   </button>
                 );
               })}
             </div>
           ) : null}
 
-          <p className="cmp-disclaimer">
-            Normalized to 100 at the start of each selected range using monthly USD market closes
-            (weekly for 1Y; Bitcoin series starts Oct 2014). Current Gold, Silver and Platinum
-            summary prices reflect latest available GBP spot quotes. Historical performance does not
-            guarantee future returns.
-          </p>
+          <p className="cmp-disclaimer">{t.comparison.disclaimer}</p>
         </div>
       </div>
     </section>

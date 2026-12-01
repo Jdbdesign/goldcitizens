@@ -1,13 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Amiri, IBM_Plex_Sans_Arabic, Poppins } from "next/font/google";
 import { preload } from "react-dom";
+import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import "./globals.css";
+import "./auth.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   // 400: nav + descriptions, 500: market labels, 600: buttons + prices.
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic-ui",
+  subsets: ["arabic"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const amiri = Amiri({
+  variable: "--font-arabic-display",
+  subsets: ["arabic"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -20,6 +36,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#000000",
 };
+
+const LOCALE_INIT_SCRIPT = `(function(){try{var k='gc_language',c='gc_lang',v=localStorage.getItem(k);if(!v){var m=document.cookie.match(/(?:^|;\\s*)gc_lang=([^;]+)/);v=m?decodeURIComponent(m[1]):null}if(v==='ar'||v==='de'||v==='fr'||v==='nl'||v==='en'){var r=document.documentElement;r.lang=v;r.dir=v==='ar'?'rtl':'ltr';r.dataset.locale=v}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   // Hero poster is the LCP element: fetch the right size from <head>, before anything else.
@@ -50,9 +68,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   });
 
   return (
-    <html lang="en" className={poppins.variable}>
+    <html
+      lang="en"
+      dir="ltr"
+      suppressHydrationWarning
+      className={`${poppins.variable} ${ibmPlexArabic.variable} ${amiri.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LOCALE_INIT_SCRIPT }} />
+      </head>
       {/* Browser extensions add attributes to <body> (e.g. location="localhost") before hydration. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

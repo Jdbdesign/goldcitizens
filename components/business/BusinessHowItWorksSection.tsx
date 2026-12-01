@@ -1,10 +1,14 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { ScrollRevealBox } from "@/components/ScrollRevealObserver";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 
-interface BusinessStepItem {
-  id: string;
-  title: string;
-  description: string;
+type BusinessStepId = keyof Translations["businessHow"]["steps"];
+
+interface BusinessStepConfig {
+  id: BusinessStepId;
   icon: ReactNode;
 }
 
@@ -98,30 +102,15 @@ function StepConnectorArrow() {
   );
 }
 
-const BUSINESS_HOW_STEPS: ReadonlyArray<BusinessStepItem> = [
-  {
-    id: "open-account",
-    title: "1. Open an Account",
-    description: "Get verified and set up your business profile.",
-    icon: <CreateAccountIcon />,
-  },
-  {
-    id: "fund-buy",
-    title: "2. Fund & Buy",
-    description:
-      "Add funds in supported currencies and buy gold, silver or platinum.",
-    icon: <BullionBarsIcon />,
-  },
-  {
-    id: "manage-deploy",
-    title: "3. Manage & Deploy",
-    description:
-      "Track your holdings, convert currencies and move value when your business needs it.",
-    icon: <GrowthChartIcon />,
-  },
+const BUSINESS_HOW_STEPS: ReadonlyArray<BusinessStepConfig> = [
+  { id: "open-account", icon: <CreateAccountIcon /> },
+  { id: "fund-buy", icon: <BullionBarsIcon /> },
+  { id: "manage-deploy", icon: <GrowthChartIcon /> },
 ];
 
 export default function BusinessHowItWorksSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="business-how-it-works"
@@ -131,36 +120,36 @@ export default function BusinessHowItWorksSection() {
       <div className="biz-how-inner">
         <div className="biz-how-intro">
           <ScrollRevealBox>
-            <p className="biz-how-eyebrow">HOW IT WORKS</p>
+            <p className="biz-how-eyebrow">{t.businessHow.eyebrow}</p>
             <h2 id="business-how-heading" className="biz-how-heading">
-              Simple. Secure.
+              {t.businessHow.headingLine1}
               <br />
-              Built for Business.
+              {t.businessHow.headingLine2}
             </h2>
-            <p className="biz-how-desc">
-              Open an account, fund it, buy precious metals and manage your
-              holdings — all in a few steps.
-            </p>
+            <p className="biz-how-desc">{t.businessHow.description}</p>
           </ScrollRevealBox>
         </div>
 
         <div className="biz-how-divider" aria-hidden="true" />
 
         <div className="biz-how-steps" role="list">
-          {BUSINESS_HOW_STEPS.map((step, index) => (
-            <div key={step.id} className="biz-how-step-slot" role="listitem">
-              <article className="biz-how-step">
-                <div className="biz-how-icon-ring" aria-hidden="true">
-                  {step.icon}
-                </div>
-                <h3 className="biz-how-step-title">{step.title}</h3>
-                <p className="biz-how-step-desc">{step.description}</p>
-              </article>
-              {index < BUSINESS_HOW_STEPS.length - 1 ? (
-                <StepConnectorArrow />
-              ) : null}
-            </div>
-          ))}
+          {BUSINESS_HOW_STEPS.map((step, index) => {
+            const copy = t.businessHow.steps[step.id];
+            return (
+              <div key={step.id} className="biz-how-step-slot" role="listitem">
+                <article className="biz-how-step">
+                  <div className="biz-how-icon-ring" aria-hidden="true">
+                    {step.icon}
+                  </div>
+                  <h3 className="biz-how-step-title">{copy.title}</h3>
+                  <p className="biz-how-step-desc">{copy.description}</p>
+                </article>
+                {index < BUSINESS_HOW_STEPS.length - 1 ? (
+                  <StepConnectorArrow />
+                ) : null}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

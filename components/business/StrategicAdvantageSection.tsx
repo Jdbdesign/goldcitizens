@@ -1,9 +1,13 @@
-import type { ReactNode } from "react";
+"use client";
 
-interface AdvantageCardItem {
-  id: string;
-  title: string;
-  description: string;
+import type { ReactNode } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
+
+type AdvantageCardId = keyof Translations["strategicAdvantage"]["cards"];
+
+interface AdvantageCardConfig {
+  id: AdvantageCardId;
   icon: ReactNode;
 }
 
@@ -62,36 +66,16 @@ function BoltIcon() {
   );
 }
 
-const ADVANTAGE_CARDS: ReadonlyArray<AdvantageCardItem> = [
-  {
-    id: "diversify-protect",
-    title: "Diversify & Protect",
-    description: "Strengthen your balance sheet with tangible, time-tested assets.",
-    icon: <BullionBarsIcon />,
-  },
-  {
-    id: "convert-flexibility",
-    title: "Convert with Flexibility",
-    description: "Move between precious metals and supported currencies when you need it.",
-    icon: <ExchangeArrowsIcon />,
-  },
-  {
-    id: "secure-transparent",
-    title: "Secure & Transparent",
-    description:
-      "Institutional-grade security, insured storage and clear, real-time account visibility.",
-    icon: <ShieldCheckIcon />,
-  },
-  {
-    id: "global-business-access",
-    title: "Global Business Access",
-    description:
-      "Manage your holdings, place orders and track performance from anywhere in the world.",
-    icon: <BoltIcon />,
-  },
+const ADVANTAGE_CARDS: ReadonlyArray<AdvantageCardConfig> = [
+  { id: "diversify-protect", icon: <BullionBarsIcon /> },
+  { id: "convert-flexibility", icon: <ExchangeArrowsIcon /> },
+  { id: "secure-transparent", icon: <ShieldCheckIcon /> },
+  { id: "global-business-access", icon: <BoltIcon /> },
 ];
 
 export default function StrategicAdvantageSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="strategic-advantage"
@@ -100,22 +84,25 @@ export default function StrategicAdvantageSection() {
     >
       <div className="advantage-inner">
         <header className="advantage-header">
-          <p className="advantage-eyebrow">BUILT FOR BUSINESS NEEDS</p>
+          <p className="advantage-eyebrow">{t.strategicAdvantage.eyebrow}</p>
           <h2 id="strategic-advantage-heading" className="advantage-heading">
-            More Than Ownership. A Strategic Advantage.
+            {t.strategicAdvantage.heading}
           </h2>
         </header>
 
         <div className="advantage-grid">
-          {ADVANTAGE_CARDS.map((card) => (
-            <article key={card.id} className="advantage-card">
-              <div className="advantage-icon-ring" aria-hidden="true">
-                {card.icon}
-              </div>
-              <h3 className="advantage-card-title">{card.title}</h3>
-              <p className="advantage-card-desc">{card.description}</p>
-            </article>
-          ))}
+          {ADVANTAGE_CARDS.map((card) => {
+            const copy = t.strategicAdvantage.cards[card.id];
+            return (
+              <article key={card.id} className="advantage-card">
+                <div className="advantage-icon-ring" aria-hidden="true">
+                  {card.icon}
+                </div>
+                <h3 className="advantage-card-title">{copy.title}</h3>
+                <p className="advantage-card-desc">{copy.description}</p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

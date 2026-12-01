@@ -1,10 +1,14 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { ScrollRevealBox } from "@/components/ScrollRevealObserver";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 
-interface OwnershipBenefitItem {
-  id: string;
-  title: string;
-  description: string;
+type BenefitId = keyof Translations["ownership"]["benefits"];
+
+interface OwnershipBenefitConfig {
+  id: BenefitId;
   icon: ReactNode;
 }
 
@@ -123,34 +127,16 @@ function GlobeIcon() {
   );
 }
 
-const OWNERSHIP_BENEFITS: ReadonlyArray<OwnershipBenefitItem> = [
-  {
-    id: "preserve-wealth",
-    title: "Preserve Your Wealth",
-    description: "A proven hedge against inflation and currency risk.",
-    icon: <ShieldCheckIcon />,
-  },
-  {
-    id: "long-term-value",
-    title: "Build Long-Term Value",
-    description: "Grow your wealth steadily over time.",
-    icon: <GrowthBarsIcon />,
-  },
-  {
-    id: "save-with-purpose",
-    title: "Save with Purpose",
-    description: "Turn life goals into tangible precious metal assets.",
-    icon: <StackedLayersIcon />,
-  },
-  {
-    id: "global-flexibility",
-    title: "Global Flexibility",
-    description: "Hold, manage and convert your value across markets.",
-    icon: <GlobeIcon />,
-  },
+const OWNERSHIP_BENEFITS: ReadonlyArray<OwnershipBenefitConfig> = [
+  { id: "preserve-wealth", icon: <ShieldCheckIcon /> },
+  { id: "long-term-value", icon: <GrowthBarsIcon /> },
+  { id: "save-with-purpose", icon: <StackedLayersIcon /> },
+  { id: "global-flexibility", icon: <GlobeIcon /> },
 ];
 
 export default function OwnershipBenefitsSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="more-than-ownership"
@@ -161,30 +147,31 @@ export default function OwnershipBenefitsSection() {
         <ScrollRevealBox>
           <div className="ownership-grid">
             <div className="ownership-intro">
-              <p className="ownership-eyebrow">HOW IT’S WORTH IT</p>
+              <p className="ownership-eyebrow">{t.ownership.eyebrow}</p>
               <h2 id="ownership-heading" className="ownership-heading">
-                More Than
+                {t.ownership.headingLine1}
                 <br />
-                Ownership
+                {t.ownership.headingLine2}
               </h2>
-              <p className="ownership-desc">
-                Real assets, real benefits for your financial future.
-              </p>
+              <p className="ownership-desc">{t.ownership.description}</p>
             </div>
 
             <ul
               className="ownership-benefits"
-              aria-label="Ownership benefits"
+              aria-label={t.ownership.benefitsAria}
             >
-              {OWNERSHIP_BENEFITS.map((item) => (
-                <li key={item.id} className="ownership-benefit">
-                  <span className="ownership-icon" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <h3 className="ownership-benefit-title">{item.title}</h3>
-                  <p className="ownership-benefit-desc">{item.description}</p>
-                </li>
-              ))}
+              {OWNERSHIP_BENEFITS.map((item) => {
+                const copy = t.ownership.benefits[item.id];
+                return (
+                  <li key={item.id} className="ownership-benefit">
+                    <span className="ownership-icon" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <h3 className="ownership-benefit-title">{copy.title}</h3>
+                    <p className="ownership-benefit-desc">{copy.description}</p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </ScrollRevealBox>

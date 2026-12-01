@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ACCOUNT_REGISTRATION_HREFS } from "@/lib/navigation";
 import HeroText, { type HeroStoryState } from "./HeroText";
 
@@ -63,6 +64,7 @@ function resolveStageForTime(seconds: number): number {
 }
 
 export default function Hero() {
+  const { t } = useLanguage();
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -367,11 +369,11 @@ export default function Hero() {
     <section
       ref={heroRef}
       className="hero"
-      aria-label="Gold Citizens — Precious Metals, Reimagined"
+      aria-label={t.personalHero.sectionAria}
     >
       <div className="hero-content">
         <HeroText
-          states={HERO_STATES}
+          states={t.personalHero.states}
           activeIdx={stateIdx}
           exitingIdx={exitingIdx}
           hasTransitioned={hasTransitioned}
@@ -382,7 +384,7 @@ export default function Hero() {
             prefetch={false}
             className="btn btn-sm hero-cta"
           >
-            <span className="btn-label">Create a Personal Account</span>
+            <span className="btn-label">{t.personalHero.ctaLabel}</span>
           </Link>
         </div>
       </div>

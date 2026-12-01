@@ -1,13 +1,19 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollRevealBox } from "@/components/ScrollRevealObserver";
+import { formatLocalizedNumber } from "@/lib/i18n/config";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 import { AUTH_NAV_ITEMS } from "@/lib/navigation";
 import phoneMockupImg from "@/public/images/save-gold-goals-mockup.png";
 
-interface SavingsGoalItem {
-  id: string;
-  title: string;
+type GoalId = keyof Translations["saveMatters"]["goals"];
+
+interface SavingsGoalConfig {
+  id: GoalId;
   percent: number;
   icon: ReactNode;
 }
@@ -120,14 +126,16 @@ function CtaArrow() {
   );
 }
 
-const SAVINGS_GOALS: ReadonlyArray<SavingsGoalItem> = [
-  { id: "home", title: "Buy a Home", percent: 72, icon: <HomeGoalIcon /> },
-  { id: "education", title: "Education", percent: 54, icon: <EducationGoalIcon /> },
-  { id: "retirement", title: "Retirement", percent: 38, icon: <RetirementGoalIcon /> },
-  { id: "future", title: "A Better Future", percent: 61, icon: <FutureGoalIcon /> },
+const SAVINGS_GOALS: ReadonlyArray<SavingsGoalConfig> = [
+  { id: "home", percent: 72, icon: <HomeGoalIcon /> },
+  { id: "education", percent: 54, icon: <EducationGoalIcon /> },
+  { id: "retirement", percent: 38, icon: <RetirementGoalIcon /> },
+  { id: "future", percent: 61, icon: <FutureGoalIcon /> },
 ];
 
 export default function SaveForWhatMattersSection() {
+  const { language, t } = useLanguage();
+
   return (
     <section
       id="save-for-what-matters"
@@ -137,22 +145,19 @@ export default function SaveForWhatMattersSection() {
       <div className="save-inner">
         <div className="save-intro">
           <ScrollRevealBox>
-            <p className="save-eyebrow">SAVE FOR WHAT MATTERS</p>
+            <p className="save-eyebrow">{t.saveMatters.eyebrow}</p>
             <h2 id="save-matters-heading" className="save-heading">
-              Turn Your Goals
+              {t.saveMatters.headingLine1}
               <br />
-              into Real Assets
+              {t.saveMatters.headingLine2}
             </h2>
-            <p className="save-desc">
-              Set a goal, save consistently, and build real value in gold, silver
-              or platinum over time.
-            </p>
+            <p className="save-desc">{t.saveMatters.description}</p>
             <Link
               href={AUTH_NAV_ITEMS.openAccount.href}
               prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
               className="btn btn-sm save-cta"
             >
-              <span className="btn-label">Create a Savings Goal</span>
+              <span className="btn-label">{t.saveMatters.cta}</span>
               <CtaArrow />
             </Link>
           </ScrollRevealBox>
@@ -160,36 +165,41 @@ export default function SaveForWhatMattersSection() {
 
         <div className="save-divider" aria-hidden="true" />
 
-        <ul className="save-goals" aria-label="Sample savings goals">
-          {SAVINGS_GOALS.map((goal) => (
-            <li key={goal.id} className="save-goal-card">
-              <span className="save-goal-icon" aria-hidden="true">
-                {goal.icon}
-              </span>
-              <span className="save-goal-title">{goal.title}</span>
-              <span
-                className="save-goal-track"
-                role="progressbar"
-                aria-label={goal.title}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={goal.percent}
-              >
+        <ul className="save-goals" aria-label={t.saveMatters.goalsAria}>
+          {SAVINGS_GOALS.map((goal) => {
+            const title = t.saveMatters.goals[goal.id];
+            return (
+              <li key={goal.id} className="save-goal-card">
+                <span className="save-goal-icon" aria-hidden="true">
+                  {goal.icon}
+                </span>
+                <span className="save-goal-title">{title}</span>
                 <span
-                  className="save-goal-fill"
-                  style={{ width: `${goal.percent}%` }}
-                />
-              </span>
-              <span className="save-goal-pct">{goal.percent}%</span>
-            </li>
-          ))}
+                  className="save-goal-track"
+                  role="progressbar"
+                  aria-label={title}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={goal.percent}
+                >
+                  <span
+                    className="save-goal-fill"
+                    style={{ width: `${goal.percent}%` }}
+                  />
+                </span>
+                <span className="save-goal-pct">
+                  {formatLocalizedNumber(goal.percent, language.intlLocale, 0)}%
+                </span>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="save-phone-wrap">
           <div className="save-phone">
             <Image
               src={phoneMockupImg}
-              alt="GoldCitizens Gold Goals mobile app showing 847g total gold saved and a Buy a Home savings goal"
+              alt={t.saveMatters.phoneAlt}
               fill
               sizes="(max-width: 639px) 390vw, (max-width: 1023px) 240vw, 140vw"
               quality={95}

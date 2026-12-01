@@ -3,52 +3,24 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 import { AUTH_NAV_ITEMS } from "@/lib/navigation";
 import bullBearImg from "@/public/images/how-bull-bear.png";
 import step1BuyImg from "@/public/images/how-step-1-buy.png";
 import step2VaultImg from "@/public/images/how-step-2-vault.png";
 import step3DashboardImg from "@/public/images/how-step-3-dashboard.png";
 
-interface HowStepItem {
-  number: string;
-  label: string;
-  title: string;
-  description: string;
-  image: StaticImageData;
-  alt: string;
-}
+type StepId = keyof Translations["howItWorks"]["steps"];
 
-const HOW_STEPS: ReadonlyArray<HowStepItem> = [
-  {
-    number: "01",
-    label: "Buy Physical Bullion",
-    title: "Own Gold, Made Simple.",
-    description:
-      "Choose your preferred gold bullion and complete your purchase through your GoldCitizens account. Your investment gives you access to physical gold ownership with transparent pricing and a straightforward buying experience.",
-    image: step1BuyImg,
-    alt: "GoldCitizens online bullion ordering interface displaying Silver, Gold, and Platinum bars beside physical gold bars",
-  },
-  {
-    number: "02",
-    label: "Secure Vault Storage",
-    title: "Secure Storage, Without the Worry",
-    description:
-      "Your gold is transported through secure, insured arrangements and stored in professionally managed vault facilities. Your holdings are protected while your ownership remains recorded and accessible.",
-    image: step2VaultImg,
-    alt: "GoldCitizens armoured transport team transferring precious metals cases into an open high-security vault stocked with gold bars",
-  },
-  {
-    number: "03",
-    label: "Manage Your Gold",
-    title: "Your Gold, Your Control",
-    description:
-      "Keep track of your precious metals portfolio from one place. Monitor your holdings, sell when you choose or request delivery of your physical gold, all through your GoldCitizens account.",
-    image: step3DashboardImg,
-    alt: "GoldCitizens digital portfolio dashboard showing live holdings value, gold price chart, and buy, sell, or delivery controls",
-  },
+const HOW_STEPS: ReadonlyArray<{ id: StepId; image: StaticImageData }> = [
+  { id: "01", image: step1BuyImg },
+  { id: "02", image: step2VaultImg },
+  { id: "03", image: step3DashboardImg },
 ];
 
 export default function HowItWorksSection() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<Array<HTMLElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -136,11 +108,11 @@ export default function HowItWorksSection() {
       <div className="how-inner">
         <div className="how-layout">
           {/* Left Column — Sticky Get Started Panel */}
-          <aside className="how-left-col" aria-label="Start investing with GoldCitizens">
+          <aside className="how-left-col" aria-label={t.howItWorks.promoAria}>
             <div className="how-promo-card">
               <Image
                 src={bullBearImg}
-                alt="Sculpted golden bull and bear illustration with rising golden candlestick bars"
+                alt={t.howItWorks.promoAlt}
                 fill
                 placeholder="blur"
                 sizes="(min-width: 1024px) 32vw, (min-width: 768px) 88vw, 94vw"
@@ -150,14 +122,9 @@ export default function HowItWorksSection() {
               <div className="how-promo-glow" aria-hidden="true" />
 
               <div className="how-promo-copy">
-                <span className="how-eyebrow">YOUR WEALTH, MADE SIMPLE</span>
-                <h3 className="how-promo-heading">
-                  Ready to own your next opportunity?
-                </h3>
-                <p className="how-promo-desc">
-                  Take control of your precious metals journey. Buy, secure and manage your
-                  physical gold with GoldCitizens.
-                </p>
+                <span className="how-eyebrow">{t.howItWorks.promoEyebrow}</span>
+                <h3 className="how-promo-heading">{t.howItWorks.promoHeading}</h3>
+                <p className="how-promo-desc">{t.howItWorks.promoDescription}</p>
               </div>
 
               <div className="how-promo-footer">
@@ -166,7 +133,7 @@ export default function HowItWorksSection() {
                   prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
                   className="btn how-cta"
                 >
-                  <span className="btn-label">Start Investing</span>
+                  <span className="btn-label">{t.howItWorks.promoCta}</span>
                   <span className="btn-arrow" aria-hidden="true">
                     →
                   </span>
@@ -178,22 +145,21 @@ export default function HowItWorksSection() {
           {/* Right Column — Intro + Scroll-Driven Steps */}
           <div className="how-right-col">
             <header className="how-header">
-              <span className="how-eyebrow">HOW IT WORKS</span>
+              <span className="how-eyebrow">{t.howItWorks.eyebrow}</span>
               <h2 id="how-it-works-heading" className="how-heading">
-                From your first purchase to lasting ownership.
+                {t.howItWorks.heading}
               </h2>
-              <p className="how-subtitle">
-                A simpler way to buy, secure and manage physical precious metals.
-              </p>
+              <p className="how-subtitle">{t.howItWorks.subtitle}</p>
             </header>
 
             <ol className="how-steps">
               {HOW_STEPS.map((step, idx) => {
                 const isActive = activeIndex === idx;
                 const isRevealed = revealed[idx];
+                const copy = t.howItWorks.steps[step.id];
                 return (
                   <li
-                    key={step.number}
+                    key={step.id}
                     ref={(el) => {
                       stepRefs.current[idx] = el;
                     }}
@@ -203,20 +169,22 @@ export default function HowItWorksSection() {
                     className="how-step"
                   >
                     <div className="how-step-meta">
-                      <span className="how-step-badge">STEP {step.number}</span>
-                      <span className="how-step-kicker">{step.label}</span>
+                      <span className="how-step-badge">
+                        {t.howItWorks.stepBadgePrefix} {copy.number}
+                      </span>
+                      <span className="how-step-kicker">{copy.label}</span>
                     </div>
 
                     <div className="how-step-copy">
-                      <h3 className="how-step-title">{step.title}</h3>
-                      <p className="how-step-desc">{step.description}</p>
+                      <h3 className="how-step-title">{copy.title}</h3>
+                      <p className="how-step-desc">{copy.description}</p>
                     </div>
 
                     <div className="how-step-media">
                       <div className="how-step-media-glow" aria-hidden="true" />
                       <Image
                         src={step.image}
-                        alt={step.alt}
+                        alt={copy.alt}
                         placeholder="blur"
                         sizes="(min-width: 1024px) 52vw, 94vw"
                         className="how-step-img"

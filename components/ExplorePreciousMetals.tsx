@@ -3,60 +3,27 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import goldBarImg from "@/public/images/gold-bar.png";
 import platinumBarImg from "@/public/images/platinum-bar.png";
 import silverBarImg from "@/public/images/silver-bar.png";
 
 type MetalId = "gold" | "silver" | "platinum";
 
-interface MetalShowcaseItem {
+interface MetalConfig {
   id: MetalId;
-  name: string;
-  title: string;
-  description: string;
-  cta: string;
   href: string;
   image: StaticImageData;
-  alt: string;
 }
 
-const METALS: ReadonlyArray<MetalShowcaseItem> = [
-  {
-    id: "gold",
-    name: "Gold",
-    title: "Buy Gold",
-    description:
-      "Own a piece of lasting value. Invest in physical gold with GoldCitizens, securely stored and insured. Build your wealth with an asset trusted across generations.",
-    cta: "Buy Gold",
-    href: "/gold",
-    image: goldBarImg,
-    alt: "GoldCitizens minted physical gold bar on a dark podium",
-  },
-  {
-    id: "silver",
-    name: "Silver",
-    title: "Invest in Silver",
-    description:
-      "Discover the potential of physical silver. Add a versatile precious metal to your portfolio and build lasting value with GoldCitizens.",
-    cta: "Buy Silver",
-    href: "/silver",
-    image: silverBarImg,
-    alt: "GoldCitizens minted physical silver bar on a dark podium",
-  },
-  {
-    id: "platinum",
-    name: "Platinum",
-    title: "Discover Platinum",
-    description:
-      "Go beyond the ordinary. Explore the rarity and industrial value of platinum and add another dimension to your precious metals portfolio.",
-    cta: "Buy Platinum",
-    href: "/platinum",
-    image: platinumBarImg,
-    alt: "GoldCitizens minted physical platinum bar on a dark podium",
-  },
+const METALS: ReadonlyArray<MetalConfig> = [
+  { id: "gold", href: "/gold", image: goldBarImg },
+  { id: "silver", href: "/silver", image: silverBarImg },
+  { id: "platinum", href: "/platinum", image: platinumBarImg },
 ];
 
 export default function ExplorePreciousMetals() {
+  const { t } = useLanguage();
   const [activeId, setActiveId] = useState<MetalId | null>(null);
   const [canHover, setCanHover] = useState(true);
 
@@ -81,11 +48,9 @@ export default function ExplorePreciousMetals() {
       <div className="metals-inner">
         <header className="metals-header">
           <h2 id="explore-metals-heading" className="metals-heading">
-            Discover Timeless Value
+            {t.metalsShowcase.heading}
           </h2>
-          <p className="metals-subtitle">
-            Explore gold, silver and platinum. Find the metal that matches your ambitions.
-          </p>
+          <p className="metals-subtitle">{t.metalsShowcase.subtitle}</p>
         </header>
 
         <div className="metals-grid">
@@ -93,6 +58,7 @@ export default function ExplorePreciousMetals() {
             const isActive = activeId === metal.id;
             const isDimmed = activeId !== null && activeId !== metal.id;
             const panelId = `metal-info-${metal.id}`;
+            const copy = t.metalsShowcase.items[metal.id];
 
             return (
               <article
@@ -121,18 +87,18 @@ export default function ExplorePreciousMetals() {
                   className="metal-trigger"
                   aria-expanded={isActive}
                   aria-controls={panelId}
-                  aria-label={`${metal.name}: ${metal.title}`}
+                  aria-label={`${copy.name}: ${copy.title}`}
                   onClick={(e) => {
                     if (!canHover || e.detail === 0) handleToggle(metal.id);
                   }}
                 >
-                  <span className="metal-name">{metal.name}</span>
+                  <span className="metal-name">{copy.name}</span>
 
                   <span className="metal-stage">
                     <span className={`metal-glow metal-glow-${metal.id}`} aria-hidden="true" />
                     <Image
                       src={metal.image}
-                      alt={metal.alt}
+                      alt={copy.alt}
                       className="metal-img"
                       sizes="(max-width: 767px) 240px, (max-width: 1023px) 220px, 290px"
                     />
@@ -146,15 +112,15 @@ export default function ExplorePreciousMetals() {
                 >
                   <div className="metal-info-collapse">
                     <div className="metal-info-body">
-                      <h3 className="metal-card-title">{metal.title}</h3>
-                      <p className="metal-card-desc">{metal.description}</p>
+                      <h3 className="metal-card-title">{copy.title}</h3>
+                      <p className="metal-card-desc">{copy.description}</p>
                       <Link
                         href={metal.href}
                         prefetch={false}
                         tabIndex={isActive ? 0 : -1}
                         className="btn metal-card-cta"
                       >
-                        <span className="btn-label">{metal.cta}</span>
+                        <span className="btn-label">{copy.cta}</span>
                       </Link>
                     </div>
                   </div>

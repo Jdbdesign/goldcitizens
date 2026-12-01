@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 type SentimentZone = "STRONG SELL" | "SELL" | "NEUTRAL" | "BUY" | "STRONG BUY";
 
@@ -59,6 +60,7 @@ const TICKS = Array.from({ length: 17 }, (_, i) => {
 });
 
 export default function MarketGauge() {
+  const { t } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);
   const needleRef = useRef<SVGGElement>(null);
   const activeArcRef = useRef<SVGPathElement>(null);
@@ -113,11 +115,11 @@ export default function MarketGauge() {
       phaseElapsed += dt;
 
       if (phase === "move") {
-        const t = Math.min(1, phaseElapsed / target.moveMs);
-        const eased = easeInOutCubic(t);
+        const timeProgress = Math.min(1, phaseElapsed / target.moveMs);
+        const eased = easeInOutCubic(timeProgress);
         const current = fromAngle + (target.angle - fromAngle) * eased;
         applyAngle(current);
-        if (t >= 1) {
+        if (timeProgress >= 1) {
           phase = "hold";
           phaseElapsed = 0;
         }
@@ -171,11 +173,13 @@ export default function MarketGauge() {
 
   const trackPath = describeArc(ARC_START, ARC_END, R);
   const initialActivePath = describeArc(ARC_START, 40, R);
+  const localizedZone = t.whyChoose.gauge.zones[zone];
+  const { arcLabels } = t.whyChoose.gauge;
 
   return (
     <div ref={rootRef} className="why-gauge-card">
       <div className="why-gauge-head">
-        <span className="why-gauge-title">Summary</span>
+        <span className="why-gauge-title">{t.whyChoose.gauge.title}</span>
       </div>
 
       <div className="why-gauge-visual">
@@ -183,7 +187,7 @@ export default function MarketGauge() {
           className="why-gauge-svg"
           viewBox="0 0 360 218"
           role="img"
-          aria-label={`Illustrative market sentiment gauge currently pointing to ${zone}`}
+          aria-label={`${t.whyChoose.gauge.ariaPrefix} ${localizedZone}`}
         >
           <defs>
             <linearGradient id="gcGaugeTrack" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -194,15 +198,15 @@ export default function MarketGauge() {
           </defs>
 
           {/* Subtle graduated ticks */}
-          {TICKS.map((t) => (
+          {TICKS.map((tickItem) => (
             <line
-              key={t.deg}
-              x1={t.x1}
-              y1={t.y1}
-              x2={t.x2}
-              y2={t.y2}
-              stroke={t.major ? "rgb(20 16 12 / 0.58)" : "rgb(20 16 12 / 0.24)"}
-              strokeWidth={t.major ? "1.6" : "1"}
+              key={tickItem.deg}
+              x1={tickItem.x1}
+              y1={tickItem.y1}
+              x2={tickItem.x2}
+              y2={tickItem.y2}
+              stroke={tickItem.major ? "rgb(20 16 12 / 0.58)" : "rgb(20 16 12 / 0.24)"}
+              strokeWidth={tickItem.major ? "1.6" : "1"}
               strokeLinecap="round"
             />
           ))}
@@ -228,21 +232,21 @@ export default function MarketGauge() {
 
           {/* 5 zone labels matching reference geometry */}
           <text x="12" y="182" className="why-gauge-label" textAnchor="start">
-            <tspan x="12" dy="0">STRONG</tspan>
-            <tspan x="12" dy="12">SELL</tspan>
+            <tspan x="12" dy="0">{arcLabels.strongSellLine1}</tspan>
+            <tspan x="12" dy="12">{arcLabels.strongSellLine2}</tspan>
           </text>
           <text x="58" y="108" className="why-gauge-label" textAnchor="middle">
-            SELL
+            {arcLabels.sell}
           </text>
           <text x={CX} y="64" className="why-gauge-label" textAnchor="middle">
-            NEUTRAL
+            {arcLabels.neutral}
           </text>
           <text x="302" y="108" className="why-gauge-label" textAnchor="middle">
-            BUY
+            {arcLabels.buy}
           </text>
           <text x="348" y="182" className="why-gauge-label" textAnchor="end">
-            <tspan x="348" dy="0">STRONG</tspan>
-            <tspan x="348" dy="12">BUY</tspan>
+            <tspan x="348" dy="0">{arcLabels.strongBuyLine1}</tspan>
+            <tspan x="348" dy="12">{arcLabels.strongBuyLine2}</tspan>
           </text>
 
           {/* Animated needle */}
@@ -260,7 +264,7 @@ export default function MarketGauge() {
 
         <div className="why-gauge-pill" aria-live="off">
           <span className="why-gauge-pill-dot" aria-hidden="true" />
-          <span>{zone}</span>
+          <span>{localizedZone}</span>
         </div>
       </div>
     </div>

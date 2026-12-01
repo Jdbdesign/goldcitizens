@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import bullionImg from "@/public/images/business-treasury-bullion.png";
 
 /**
@@ -37,6 +40,8 @@ function CtaArrow() {
 }
 
 export default function BusinessTreasurySection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="business-treasury"
@@ -56,23 +61,20 @@ export default function BusinessTreasurySection() {
 
       <div className="treasury-inner">
         <div className="treasury-copy">
-          <p className="treasury-eyebrow">GOLDCITIZENS FOR BUSINESS</p>
+          <p className="treasury-eyebrow">{t.businessTreasury.eyebrow}</p>
           <h2 id="business-treasury-heading" className="treasury-heading">
-            A Modern Treasury
+            {t.businessTreasury.headingLine1}
             <br />
-            for a More Resilient
+            {t.businessTreasury.headingLine2}
             <br />
-            Business
+            {t.businessTreasury.headingLine3}
           </h2>
-          <p className="treasury-desc">
-            Hold, grow and deploy value with physical gold, silver and platinum — all in one secure,
-            global business account.
-          </p>
+          <p className="treasury-desc">{t.businessTreasury.description}</p>
 
           <div className="treasury-actions">
             {BUSINESS_ACCOUNT_HREF ? (
               <Link href={BUSINESS_ACCOUNT_HREF} className="btn btn-sm treasury-cta-primary">
-                <span className="btn-label">Open a Business Account</span>
+                <span className="btn-label">{t.businessTreasury.primaryCta}</span>
                 <CtaArrow />
               </Link>
             ) : (
@@ -80,25 +82,25 @@ export default function BusinessTreasurySection() {
                 type="button"
                 className="btn btn-sm treasury-cta-primary treasury-cta-unconfigured"
                 aria-disabled="true"
-                title="Business account onboarding coming soon"
+                title={t.businessTreasury.primarySoonTitle}
               >
-                <span className="btn-label">Open a Business Account</span>
+                <span className="btn-label">{t.businessTreasury.primaryCta}</span>
                 <CtaArrow />
               </button>
             )}
 
             {TALK_TO_EXPERT_HREF ? (
               <Link href={TALK_TO_EXPERT_HREF} className="btn btn-sm treasury-cta-secondary">
-                <span className="btn-label">Talk to an Expert</span>
+                <span className="btn-label">{t.businessTreasury.secondaryCta}</span>
               </Link>
             ) : (
               <button
                 type="button"
                 className="btn btn-sm treasury-cta-secondary treasury-cta-unconfigured"
                 aria-disabled="true"
-                title="Expert contact scheduling coming soon"
+                title={t.businessTreasury.secondarySoonTitle}
               >
-                <span className="btn-label">Talk to an Expert</span>
+                <span className="btn-label">{t.businessTreasury.secondaryCta}</span>
               </button>
             )}
           </div>

@@ -1,51 +1,27 @@
+"use client";
+
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
 import type { GoldHistoryPayload } from "@/lib/market/history";
 import GoldChart from "./GoldChart";
 import MarketGauge from "./MarketGauge";
 
-interface FeatureCard {
-  id: string;
+type FeatureId = keyof Translations["whyChoose"]["features"];
+
+interface FeatureConfig {
+  id: FeatureId;
   slot: "left-top" | "left-bottom" | "right-top" | "right-bottom";
-  title: string;
-  description: string;
   icon: "clock" | "shield-check" | "trending-up" | "portfolio";
 }
 
-const FEATURES: ReadonlyArray<FeatureCard> = [
-  {
-    id: "market-intelligence",
-    slot: "left-top",
-    title: "Stay Ahead of the Market",
-    description:
-      "Follow gold, silver and platinum prices with regularly updated market insights and transparent pricing.",
-    icon: "clock",
-  },
-  {
-    id: "physical-ownership",
-    slot: "left-bottom",
-    title: "Your Metals. Your Ownership.",
-    description:
-      "Own physical precious metals with secure storage arrangements and transparent ownership records.",
-    icon: "shield-check",
-  },
-  {
-    id: "protect-wealth",
-    slot: "right-top",
-    title: "Value Beyond Currency",
-    description:
-      "Explore physical precious metals as a way to diversify your holdings and preserve long-term purchasing power.",
-    icon: "trending-up",
-  },
-  {
-    id: "portfolio-management",
-    slot: "right-bottom",
-    title: "Everything in One Place",
-    description:
-      "Monitor your holdings, track your investment value and manage your precious metals portfolio from one platform.",
-    icon: "portfolio",
-  },
+const FEATURES: ReadonlyArray<FeatureConfig> = [
+  { id: "market-intelligence", slot: "left-top", icon: "clock" },
+  { id: "physical-ownership", slot: "left-bottom", icon: "shield-check" },
+  { id: "protect-wealth", slot: "right-top", icon: "trending-up" },
+  { id: "portfolio-management", slot: "right-bottom", icon: "portfolio" },
 ];
 
-function FeatureIcon({ icon }: { icon: FeatureCard["icon"] }) {
+function FeatureIcon({ icon }: { icon: FeatureConfig["icon"] }) {
   switch (icon) {
     case "clock":
       return (
@@ -107,20 +83,24 @@ export default function WhyChooseUs({
 }: {
   initialHistory: GoldHistoryPayload | null;
 }) {
+  const { t } = useLanguage();
   const leftCards = FEATURES.filter((f) => f.slot.startsWith("left"));
   const rightCards = FEATURES.filter((f) => f.slot.startsWith("right"));
 
-  const renderCard = (card: FeatureCard) => (
-    <article key={card.id} className="why-feature-card">
-      <div className="why-feature-head">
-        <h3 className="why-feature-title">{card.title}</h3>
-        <span className="why-feature-icon" aria-hidden="true">
-          <FeatureIcon icon={card.icon} />
-        </span>
-      </div>
-      <p className="why-feature-desc">{card.description}</p>
-    </article>
-  );
+  const renderCard = (card: FeatureConfig) => {
+    const copy = t.whyChoose.features[card.id];
+    return (
+      <article key={card.id} className="why-feature-card">
+        <div className="why-feature-head">
+          <h3 className="why-feature-title">{copy.title}</h3>
+          <span className="why-feature-icon" aria-hidden="true">
+            <FeatureIcon icon={card.icon} />
+          </span>
+        </div>
+        <p className="why-feature-desc">{copy.description}</p>
+      </article>
+    );
+  };
 
   return (
     <section
@@ -130,14 +110,11 @@ export default function WhyChooseUs({
     >
       <div className="why-inner">
         <header className="why-header">
-          <span className="why-eyebrow">WHY GOLD CITIZENS</span>
+          <span className="why-eyebrow">{t.whyChoose.eyebrow}</span>
           <h2 id="why-gold-citizens-heading" className="why-heading">
-            A Smarter Way to Own Precious Metals.
+            {t.whyChoose.heading}
           </h2>
-          <p className="why-subtitle">
-            More than precious metals. A smarter, more transparent way to buy, manage and grow
-            your physical metal holdings.
-          </p>
+          <p className="why-subtitle">{t.whyChoose.subtitle}</p>
         </header>
 
         <div className="why-frame">

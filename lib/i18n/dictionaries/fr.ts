@@ -1,0 +1,523 @@
+import type { Translations } from "../types";
+
+export const fr: Translations = {
+  meta: {
+    personalTitle: "Gold Citizens — Métaux précieux physiques",
+    personalDescription:
+      "Prenez la mesure de votre patrimoine. Gold Citizens offre une plateforme dédiée à la valeur durable et à l'or physique.",
+    businessTitle: "GoldCitizens Business — Trésorerie mondiale en métaux précieux",
+    businessDescription:
+      "Constituez et gérez les réserves de votre entreprise en or, argent et platine physiques à travers un compte mondial unique.",
+  },
+  nav: {
+    primaryAria: "Navigation principale",
+    mobileAria: "Navigation mobile",
+    items: {
+      gold: "Acheter de l'or",
+      silver: "Acheter de l'argent",
+      about: "À propos",
+      news: "Actualités",
+    },
+    login: "Connexion",
+    openAccount: "Ouvrir un compte",
+    accountTypesAria: "Types de compte",
+    accountOptions: {
+      personal: "Compte Personnel",
+      business: "Compte Entreprise",
+    },
+    languageLabel: "Langue",
+    languageAriaPrefix: "Langue",
+    selectLanguageAria: "Sélectionner la langue",
+    chooseLanguageAria: "Choisir la langue",
+    openMenuAria: "Ouvrir le menu",
+    closeMenuAria: "Fermer le menu",
+  },
+  ticker: {
+    regionAria: "Cours des métaux précieux",
+    metals: {
+      gold: "Or",
+      silver: "Argent",
+      platinum: "Platine",
+    },
+    perOz: "/oz",
+    unitLabel: "GBP / oz",
+    live: "EN DIRECT",
+    unavailable: "INDISPONIBLE",
+    utcLabel: "UTC",
+    titleWithTime: "Prix spot en GBP par once troy (mis à jour {time})",
+    titleDefault: "Prix spot en GBP par once troy",
+    unavailableFallback: "Flux de marché indisponible",
+    priceTitleSuffix: "GBP par once troy",
+    priceUnavailableAria: "Prix de {metal} indisponible",
+    lastUpdatedPrefix: "Dernière mise à jour",
+    trendUpAria: "Tendance 24 h en hausse",
+    trendDownAria: "Tendance 24 h en baisse",
+    trendFlatAria: "Tendance 24 h stable",
+  },
+  personalHero: {
+    sectionAria: "Gold Citizens — Les métaux précieux réinventés",
+    ctaLabel: "Créer un compte personnel",
+    states: [
+      {
+        id: "starting-small",
+        eyebrow: "LES MÉTAUX PRÉCIEUX RÉINVENTÉS",
+        headline: "Bâtissez quelque chose de durable avec les métaux précieux.",
+        description: "Commencez selon vos moyens et construisez ce qui compte vraiment.",
+      },
+      {
+        id: "buying-accumulating",
+        eyebrow: "OR. ARGENT. PLATINE.",
+        headline: "Détenez de l'or, de l'argent et du platine dès de petits montants.",
+        description: "Achetez des métaux précieux selon votre rythme. Chaque gramme compte.",
+      },
+      {
+        id: "building-ownership",
+        eyebrow: "VOTRE OR. VOTRE PARCOURS.",
+        headline: "Transformez vos premiers achats en véritable patrimoine.",
+        description:
+          "Accumulez progressivement, fixez vos objectifs et développez votre réserve physique.",
+      },
+    ],
+  },
+  businessHero: {
+    sectionAria: "Gold Citizens Business — Trésorerie mondiale",
+    ctaLabel: "Créer un compte entreprise",
+    states: [
+      {
+        id: "global-precious-metals",
+        eyebrow: "CONÇU POUR L'ENTREPRISE MONDIALE",
+        headline: "Votre entreprise agit à l'international. Vos réserves aussi.",
+        description:
+          "Constituez et gérez les réserves de votre entreprise en or, argent et platine physiques via un compte unique.",
+      },
+      {
+        id: "multi-currency-flexibility",
+        eyebrow: "PLUS DE DEVISES. PLUS D'OPPORTUNITÉS.",
+        headline: "Un compte. Plusieurs devises. Métaux précieux.",
+        description:
+          "Approvisionnez votre compte dans plusieurs devises et accédez aux métaux précieux sans frontières.",
+      },
+      {
+        id: "global-access",
+        eyebrow: "LA VALEUR SANS FRONTIÈRES",
+        headline: "Préservez la valeur. Saisissez\nchaque opportunité",
+        description:
+          "Gérez vos métaux précieux et convertissez-les en devises prises en charge selon vos besoins.",
+      },
+    ],
+  },
+  metalsShowcase: {
+    heading: "Découvrez une valeur intemporelle",
+    subtitle: "Explorez l'or, l'argent et le platine pour trouver le métal adapté à vos ambitions.",
+    items: {
+      gold: {
+        name: "Or",
+        title: "Acheter de l'or",
+        description:
+          "Détenez une valeur durable. Investissez dans l'or physique avec GoldCitizens, stocké en coffre assuré pour traverser les générations.",
+        cta: "Acheter de l'or",
+        alt: "Lingot d'or physique frappé GoldCitizens sur un socle sombre",
+      },
+      silver: {
+        name: "Argent",
+        title: "Investir dans l'argent",
+        description:
+          "Découvrez le potentiel de l'argent physique et ajoutez un métal polyvalent à votre portefeuille.",
+        cta: "Acheter de l'argent",
+        alt: "Lingot d'argent physique frappé GoldCitizens sur un socle sombre",
+      },
+      platinum: {
+        name: "Platine",
+        title: "Découvrir le platine",
+        description:
+          "Explorez la rareté et la demande industrielle du platine pour diversifier davantage votre patrimoine.",
+        cta: "Acheter du platine",
+        alt: "Lingot de platine physique frappé GoldCitizens sur un socle sombre",
+      },
+    },
+  },
+  saveMatters: {
+    eyebrow: "ÉPARGNER POUR L'ESSENTIEL",
+    headingLine1: "Transformez vos objectifs",
+    headingLine2: "en actifs tangibles",
+    description:
+      "Définissez un objectif, épargnez régulièrement et constituez une vraie valeur en or, argent ou platine.",
+    cta: "Créer un objectif d'épargne",
+    goalsAria: "Exemples d'objectifs d'épargne",
+    goals: {
+      home: "Acheter un logement",
+      education: "Éducation",
+      retirement: "Retraite",
+      future: "Un avenir serein",
+    },
+    phoneAlt:
+      "Application mobile GoldCitizens Gold Goals affichant 847 g d'or épargné et l'objectif Acheter un logement",
+  },
+  whyChoose: {
+    eyebrow: "POURQUOI GOLD CITIZENS",
+    heading: "Une façon plus intelligente de détenir des métaux précieux.",
+    subtitle:
+      "Plus qu'un simple achat : une plateforme transparente pour acquérir, gérer et développer votre patrimoine physique.",
+    features: {
+      "market-intelligence": {
+        title: "Gardez une longueur d'avance",
+        description:
+          "Suivez les cours de l'or, de l'argent et du platine avec des analyses régulières et des prix transparents.",
+      },
+      "physical-ownership": {
+        title: "Vos métaux. Votre propriété.",
+        description:
+          "Détenez des métaux physiques réels avec conservation sécurisée et registre de propriété transparent.",
+      },
+      "protect-wealth": {
+        title: "Une valeur au-delà des devises",
+        description:
+          "Diversifiez vos avoirs grâce aux métaux précieux physiques et protégez votre pouvoir d'achat.",
+      },
+      "portfolio-management": {
+        title: "Tout en un seul endroit",
+        description:
+          "Suivez vos avoirs, évaluez votre portefeuille et pilotez vos métaux depuis une interface unique.",
+      },
+    },
+    gauge: {
+      title: "Synthèse",
+      ariaPrefix: "Indicateur illustratif du sentiment de marché :",
+      zones: {
+        "STRONG SELL": "VENTE FORTE",
+        SELL: "VENTE",
+        NEUTRAL: "NEUTRE",
+        BUY: "ACHAT",
+        "STRONG BUY": "ACHAT FORT",
+      },
+      arcLabels: {
+        strongSellLine1: "VENTE",
+        strongSellLine2: "FORTE",
+        sell: "VENTE",
+        neutral: "NEUTRE",
+        buy: "ACHAT",
+        strongBuyLine1: "ACHAT",
+        strongBuyLine2: "FORT",
+      },
+    },
+    chart: {
+      eyebrow: "Or Spot (GBP / oz)",
+      unavailable: "Indisponible",
+      loading: "Chargement des données historiques de l'or…",
+      intervalAria: "Période du graphique de l'or",
+      chartAriaPrefix: "Performance du prix de l'or en GBP sur",
+      ranges: {
+        "1W": "1S",
+        "1M": "1M",
+      },
+      lowPrefix: "Bas",
+      highPrefix: "Haut",
+    },
+  },
+  ownership: {
+    eyebrow: "UN CHOIX GAGNANT",
+    headingLine1: "Bien plus que",
+    headingLine2: "la propriété",
+    description: "Des actifs réels au service de votre avenir financier.",
+    benefitsAria: "Avantages de la détention",
+    benefits: {
+      "preserve-wealth": {
+        title: "Préserver votre capital",
+        description: "Une protection éprouvée contre l'inflation et le risque de change.",
+      },
+      "long-term-value": {
+        title: "Créer de la valeur durable",
+        description: "Faites croître votre patrimoine avec régularité.",
+      },
+      "save-with-purpose": {
+        title: "Épargner avec un but",
+        description: "Transformez vos projets de vie en actifs tangibles.",
+      },
+      "global-flexibility": {
+        title: "Flexibilité internationale",
+        description: "Détenez, gérez et convertissez votre valeur sur plusieurs marchés.",
+      },
+    },
+  },
+  comparison: {
+    eyebrow: "PERFORMANCE & COMPARAISON SUR 20 ANS",
+    heading: "Les métaux précieux à travers les décennies.",
+    subtitle:
+      "Observez l'évolution de l'or, de l'argent et du platine sur vingt ans et comparez-les aux autres grandes classes d'actifs.",
+    assetsAria: "Actifs comparés",
+    assetNames: {
+      gold: "Or",
+      silver: "Argent",
+      platinum: "Platine",
+      sp500: "S&P 500",
+      bitcoin: "Bitcoin",
+    },
+    unitLabels: {
+      gbpOz: "GBP / oz",
+      usdIndex: "Indice USD",
+      usdBtc: "USD / BTC",
+    },
+    hideAssetPrefix: "Masquer",
+    showAssetPrefix: "Afficher",
+    hideLineSuffix: "la courbe",
+    showLineSuffix: "la courbe",
+    rangesAria: "Horizon historique",
+    scaleAria: "Échelle du graphique",
+    ranges: {
+      "1Y": "1A",
+      "5Y": "5A",
+      "10Y": "10A",
+      "15Y": "15A",
+      "20Y": "20A",
+      MAX: "MAX",
+    },
+    scale: {
+      log: "Log",
+      linear: "Linéaire",
+    },
+    selectedAsset: "Actif sélectionné",
+    latestPrice: "Dernier cours",
+    returnBase100Suffix: "Perf. (Base 100)",
+    periodHigh: "Plus haut",
+    periodLow: "Plus bas",
+    idxPrefix: "Ind.",
+    ptsSuffix: "pts",
+    unavailable: "Indisponible",
+    loading: "Chargement de la comparaison sur 20 ans…",
+    chartAriaPrefix: "Graphique comparatif base 100 sur",
+    milestonesAria: "Repères historiques du marché",
+    milestones: {
+      "2008-09-01": "Crise financière 2008",
+      "2011-08-01": "Pic de l'or 2011",
+      "2014-10-01": "Début indice BTC 2014",
+      "2020-03-01": "Afflux de liquidités 2020",
+      "2024-09-01": "Rallye métaux 2024–26",
+    },
+    disclaimer:
+      "Indexé sur 100 au début de chaque période à partir des clôtures mensuelles en USD (hebdomadaires pour 1A ; série Bitcoin depuis oct. 2014). Les derniers prix de l'or, de l'argent et du platine reflètent les cours spot en GBP disponibles. Les performances passées ne préjugent pas des résultats futurs.",
+  },
+  whyInvest: {
+    heading: "Pourquoi investir avec GoldCitizens ?",
+    subtitle: "Une approche plus sûre et plus transparente pour posséder des métaux précieux physiques.",
+    cta: "Découvrir",
+    cards: {
+      "easy-to-own": {
+        title: "Simple à détenir",
+        description:
+          "Achetez, gérez et suivez vos métaux physiques sans complexité depuis une seule plateforme.",
+        alt: "Lingots d'or empilés illustrant la simplicité de détention",
+      },
+      "genuine-physical-bullion": {
+        title: "Lingots physiques authentiques",
+        description:
+          "Investissez dans de l'or, de l'argent et du platine tangibles, pas seulement dans une exposition papier.",
+        alt: "Lingot d'or pur 999,9 d'un kilogramme sur pierre sombre",
+      },
+      "securely-stored": {
+        title: "Stockage haute sécurité",
+        description:
+          "Vos métaux sont conservés dans des coffres professionnels assurés avec traçabilité complète.",
+        alt: "Porte de coffre-fort haute sécurité ouverte révélant des lingots d'or",
+      },
+      "certified-purity-quality": {
+        title: "Pureté et qualité certifiées",
+        description:
+          "Nos lingots proviennent de raffineurs reconnus garantissant titre et authenticité.",
+        alt: "Analyse en laboratoire certifiant la pureté d'un lingot d'or 999,9",
+      },
+    },
+  },
+  howItWorks: {
+    promoAria: "Commencer avec GoldCitizens",
+    promoEyebrow: "VOTRE PATRIMOINE SIMPLIFIÉ",
+    promoHeading: "Prêt à saisir votre prochaine opportunité ?",
+    promoDescription:
+      "Prenez le contrôle de votre épargne : achetez, sécurisez et gérez votre or physique avec GoldCitizens.",
+    promoCta: "Commencer à investir",
+    promoAlt: "Taureau et ours sculptés en or avec graphique financier ascendant",
+    eyebrow: "COMMENT ÇA MARCHE",
+    heading: "De votre premier achat à une détention durable.",
+    subtitle: "Une méthode claire pour acheter, protéger et gérer vos métaux physiques.",
+    stepBadgePrefix: "ÉTAPE",
+    steps: {
+      "01": {
+        number: "01",
+        label: "Acheter du physique",
+        title: "L'or accessible en toute simplicité.",
+        description:
+          "Sélectionnez vos lingots préférés et finalisez votre achat depuis votre compte GoldCitizens avec des tarifs transparents.",
+        alt: "Interface de commande en ligne GoldCitizens affichant lingots d'argent, d'or et de platine",
+      },
+      "02": {
+        number: "02",
+        label: "Stockage en coffre",
+        title: "Une conservation sans souci",
+        description:
+          "Votre or est acheminé par transport sécurisé et assuré vers des coffres gérés par des professionnels.",
+        alt: "Équipe de transport blindé transférant des métaux précieux vers un coffre sécurisé",
+      },
+      "03": {
+        number: "03",
+        label: "Gérer votre or",
+        title: "Votre or, votre liberté",
+        description:
+          "Suivez votre portefeuille à tout moment, vendez quand vous le souhaitez ou demandez la livraison physique.",
+        alt: "Tableau de bord GoldCitizens présentant la valeur en direct et les options de gestion",
+      },
+    },
+  },
+  openAccount: {
+    headingLine1: "Votre or. Vos actifs.",
+    headingLine2: "Votre liberté.",
+    description:
+      "Détenez de l'or, de l'argent et du platine physiques en toute confiance sur une plateforme pensée pour votre patrimoine.",
+    cta: "Ouvrir un compte",
+  },
+  businessTreasury: {
+    eyebrow: "GOLDCITIZENS POUR LES ENTREPRISES",
+    headingLine1: "Une trésorerie moderne",
+    headingLine2: "pour une entreprise",
+    headingLine3: "plus résiliente",
+    description:
+      "Détenez, valorisez et déployez votre capital avec de l'or, de l'argent et du platine physiques sur un compte professionnel mondial.",
+    primaryCta: "Ouvrir un compte entreprise",
+    primarySoonTitle: "Ouverture de compte entreprise bientôt disponible",
+    secondaryCta: "Parler à un expert",
+    secondarySoonTitle: "Prise de rendez-vous expert bientôt disponible",
+  },
+  strategicAdvantage: {
+    eyebrow: "CONÇU POUR LES ENTREPRISES",
+    heading: "Plus qu'une détention. Un avantage stratégique.",
+    cards: {
+      "diversify-protect": {
+        title: "Diversifier & Protéger",
+        description: "Renforcez votre bilan grâce à des actifs tangibles éprouvés.",
+      },
+      "convert-flexibility": {
+        title: "Convertir avec agilité",
+        description: "Passez librement des métaux précieux aux devises prises en charge selon vos besoins.",
+      },
+      "secure-transparent": {
+        title: "Sûr & Transparent",
+        description:
+          "Sécurité de niveau institutionnel, conservation assurée et suivi en temps réel.",
+      },
+      "global-business-access": {
+        title: "Accès international",
+        description:
+          "Pilotez vos réserves, passez vos ordres et suivez vos performances partout dans le monde.",
+      },
+    },
+  },
+  businessHow: {
+    eyebrow: "COMMENT ÇA MARCHE",
+    headingLine1: "Simple. Sécurisé.",
+    headingLine2: "Pensé pour l'entreprise.",
+    description:
+      "Ouvrez un compte, approvisionnez-le, achetez vos métaux et pilotez vos réserves en quelques étapes.",
+    steps: {
+      "open-account": {
+        title: "1. Ouvrir un compte",
+        description: "Faites vérifier votre société et configurez votre profil.",
+      },
+      "fund-buy": {
+        title: "2. Alimenter & Acheter",
+        description: "Déposez dans les devises acceptées et achetez or, argent ou platine.",
+      },
+      "manage-deploy": {
+        title: "3. Gérer & Déployer",
+        description:
+          "Suivez vos encours, convertissez vos devises et mobilisez vos fonds à la demande.",
+      },
+    },
+  },
+  globalMarkets: {
+    eyebrow: "UN PARTENAIRE MONDIAL DE CROISSANCE",
+    headingLine1: "Opérez sur plusieurs marchés",
+    headingLine2: "en toute confiance",
+    description:
+      "Accédez aux métaux précieux et aux services multidevises sur les principaux marchés d'affaires mondiaux.",
+    pinsAria: "Principaux marchés d'affaires",
+    imgAlt: "Globe doré lumineux montrant les routes commerciales internationales",
+    markets: {
+      uae: "ÉAU",
+      canada: "Canada",
+      nigeria: "Nigeria",
+      uk: "Royaume-Uni",
+      usa: "États-Unis",
+    },
+  },
+  valueBanner: {
+    headingLine1: "Mettez la vraie valeur au service",
+    headingLine2: "de votre entreprise",
+    description:
+      "Ouvrez un compte professionnel GoldCitizens et offrez à votre entreprise solidité, souplesse et portée mondiale.",
+    bgAlt: "Lingots d'or empilés sur du satin doré",
+    primaryCta: "Ouvrir un compte entreprise",
+    primarySoonTitle: "Ouverture de compte entreprise bientôt disponible",
+    secondaryCta: "Demander une démo",
+    secondarySoonTitle: "Planification de démo bientôt disponible",
+  },
+  footer: {
+    ariaLabel: "Pied de page",
+    brandDesc:
+      "Une plateforme de confiance pour acheter, vendre et gérer de l'or, de l'argent et du platine physiques.",
+    contactsAria: "Coordonnées",
+    phoneText: "044 - 022- CITIZENS",
+    socialsAria: "Réseaux sociaux",
+    socialOnPrefix: "GoldCitizens sur",
+    legalAria: "Mentions légales et politiques",
+    copyright: "Copyright © 2026 GoldCitizens. Tous droits réservés.",
+    backToTopAria: "Haut de page",
+    groups: {
+      buying: {
+        heading: "Acheter",
+        links: {
+          "buy-gold": "Acheter de l'or",
+          "buy-silver": "Acheter de l'argent",
+          "buy-platinum": "Acheter du platine",
+          "how-to-buy": "Comment acheter",
+          "pricing-rates": "Tarifs & cours en direct",
+        },
+      },
+      selling: {
+        heading: "Vendre",
+        links: {
+          "sell-gold": "Vendre de l'or",
+          "sell-silver": "Vendre de l'argent",
+          "sell-platinum": "Vendre du platine",
+          "how-to-sell": "Comment vendre",
+          "request-valuation": "Demander une estimation",
+        },
+      },
+      about: {
+        heading: "À propos",
+        links: {
+          "our-story": "Notre histoire",
+          "why-goldcitizens": "Pourquoi GoldCitizens",
+          "security-storage": "Sécurité & stockage",
+          "news-insights": "Actualités & analyses",
+          contact: "Contact",
+        },
+      },
+      "customer-care": {
+        heading: "Service client",
+        links: {
+          "contact-us": "Nous contacter",
+          "help-centre": "Centre d'aide",
+          faqs: "FAQ",
+          "account-support": "Assistance compte",
+          "delivery-collection": "Livraison & retrait",
+        },
+      },
+    },
+    policies: {
+      privacy: "Confidentialité",
+      terms: "Conditions générales",
+      cookies: "Politique cookies",
+      environmental: "Politique environnementale",
+      slavery: "Déclaration sur l'esclavage moderne",
+      disclaimer: "Avertissement",
+    },
+  },
+};

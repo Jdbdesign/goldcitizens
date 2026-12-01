@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ACCOUNT_REGISTRATION_HREFS } from "@/lib/navigation";
 import HeroText, { type HeroStoryState } from "./HeroText";
 
@@ -66,6 +67,7 @@ function resolveStageForTime(seconds: number): number {
 }
 
 export default function BusinessHero() {
+  const { t } = useLanguage();
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -369,11 +371,11 @@ export default function BusinessHero() {
     <section
       ref={heroRef}
       className="hero biz-hero"
-      aria-label="Gold Citizens Business — Global Treasury Reserves"
+      aria-label={t.businessHero.sectionAria}
     >
       <div className="hero-content">
         <HeroText
-          states={BUSINESS_HERO_STATES}
+          states={t.businessHero.states}
           activeIdx={stateIdx}
           exitingIdx={exitingIdx}
           hasTransitioned={hasTransitioned}
@@ -384,7 +386,7 @@ export default function BusinessHero() {
             prefetch={false}
             className="btn btn-sm hero-cta"
           >
-            <span className="btn-label">Create a Business Account</span>
+            <span className="btn-label">{t.businessHero.ctaLabel}</span>
           </Link>
         </div>
       </div>

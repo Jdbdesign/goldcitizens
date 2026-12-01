@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  formatLocalizedCurrency,
+  formatLocalizedPercent,
+  formatLocalizedUtcTime,
+} from "@/lib/i18n/config";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { MARKET_REFRESH_INTERVAL_MS } from "@/lib/market/constants";
 import type {
   MarketSnapshot,
@@ -11,42 +17,20 @@ import type {
 
 const INSTRUMENT_META: ReadonlyArray<{
   id: MetalInstrumentId;
-  label: string;
   dotClass: string;
 }> = [
-  { id: "gold", label: "Gold", dotClass: "ticker-dot-gold" },
-  { id: "silver", label: "Silver", dotClass: "ticker-dot-silver" },
-  { id: "platinum", label: "Platinum", dotClass: "ticker-dot-platinum" },
+  { id: "gold", dotClass: "ticker-dot-gold" },
+  { id: "silver", dotClass: "ticker-dot-silver" },
+  { id: "platinum", dotClass: "ticker-dot-platinum" },
 ];
 
-const GBP_FORMATTER = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "GBP",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-function formatGbpPrice(price: number): string {
-  return GBP_FORMATTER.format(price);
-}
-
-function formatChangePercent(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
-  const sign = value > 0 ? "+" : "";
-  return `${sign}${value.toFixed(2)}%`;
-}
-
-/** Deterministic UTC timestamp string so SSR and client hydration always match. */
-function formatUtcTime(iso: string | null): string | null {
-  if (!iso) return null;
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return null;
-  const hh = String(date.getUTCHours()).padStart(2, "0");
-  const mm = String(date.getUTCMinutes()).padStart(2, "0");
-  return `${hh}:${mm} UTC`;
-}
-
-function TrendIndicator({ direction }: { direction: TrendDirection | null }) {
+function TrendIndicator({
+  direction,
+  labels,
+}: {
+  direction: TrendDirection | null;
+  labels: { up: string; down: string; flat: string };
+}) {
   if (!direction) {
     return (
       <span className="ticker-trend ticker-trend-unavailable" aria-hidden="true">
@@ -63,7 +47,7 @@ function TrendIndicator({ direction }: { direction: TrendDirection | null }) {
         width="18"
         height="12"
         fill="none"
-        aria-label="24-hour trend up"
+        aria-label={labels.up}
       >
         <path
           d="M1.5 9.5L6.2 5.4L9.6 7.4L15.8 2.2"
@@ -91,7 +75,7 @@ function TrendIndicator({ direction }: { direction: TrendDirection | null }) {
         width="18"
         height="12"
         fill="none"
-        aria-label="24-hour trend down"
+        aria-label={labels.down}
       >
         <path
           d="M1.5 2.5L6.2 6.6L9.6 4.6L15.8 9.8"
@@ -118,7 +102,7 @@ function TrendIndicator({ direction }: { direction: TrendDirection | null }) {
       width="18"
       height="12"
       fill="none"
-      aria-label="24-hour trend flat"
+      aria-label={labels.flat}
     >
       <path
         d="M2 6H16"
@@ -142,6 +126,7 @@ export default function MarketTicker({
 }: {
   initialSnapshot: MarketSnapshot | null;
 }) {
+  const { language, t } = useLanguage();
   const [snapshot, setSnapshot] = useState<MarketSnapshot | null>(initialSnapshot);
   const [loading, setLoading] = useState<boolean>(initialSnapshot === null);
   const [pulseKey, setPulseKey] = useState<number>(0);
@@ -223,23 +208,33 @@ export default function MarketTicker({
   }, []);
 
   const status = snapshot?.status ?? "unavailable";
-  const updatedTime = formatUtcTime(snapshot?.updatedAt ?? null);
+  const updatedTime = formatLocalizedUtcTime(
+    snapshot?.updatedAt ?? null,
+    language.intlLocale,
+    t.ticker.utcLabel,
+  );
   const hasMarketData = status === "live" || status === "delayed";
   const badgeTone = hasMarketData ? "live" : "unavailable";
 
-  const statusLabel = hasMarketData ? "LIVE" : "UNAVAILABLE";
+  const statusLabel = hasMarketData ? t.ticker.live : t.ticker.unavailable;
 
   const statusTitle = hasMarketData
     ? updatedTime
-      ? `GBP spot prices per troy ounce (updated ${updatedTime})`
-      : "GBP spot prices per troy ounce"
-    : snapshot?.message ?? "Live market feed unavailable";
+      ? t.ticker.titleWithTime.replace("{time}", updatedTime)
+      : t.ticker.titleDefault
+    : snapshot?.message ?? t.ticker.unavailableFallback;
+
+  const trendLabels = {
+    up: t.ticker.trendUpAria,
+    down: t.ticker.trendDownAria,
+    flat: t.ticker.trendFlatAria,
+  };
 
   return (
     <div
       className="ticker-bar"
       role="region"
-      aria-label="Precious metals market ticker"
+      aria-label={t.ticker.regionAria}
       data-loading={loading}
       data-status={badgeTone}
     >
@@ -247,27 +242,36 @@ export default function MarketTicker({
         <div className="ticker-track">
           <div className="ticker-list" key={pulseKey}>
             {INSTRUMENT_META.map((item) => {
+              const metalLabel = t.ticker.metals[item.id];
               const quote = snapshot?.metals[item.id] ?? null;
               const toneClass = getChangeToneClass(quote);
 
               return (
                 <div key={item.id} className="ticker-item">
                   <span className={`ticker-dot ${item.dotClass}`} aria-hidden="true" />
-                  <span className="ticker-name">{item.label}</span>
+                  <span className="ticker-name">{metalLabel}</span>
                   {quote ? (
                     <>
-                      <span className="ticker-price" title={`${item.label} GBP per troy ounce`}>
-                        {formatGbpPrice(quote.price)}
-                        <span className="ticker-unit">/oz</span>
+                      <span
+                        className="ticker-price"
+                        title={`${metalLabel} ${t.ticker.priceTitleSuffix}`}
+                      >
+                        {formatLocalizedCurrency(quote.price, "GBP", language.intlLocale)}
+                        <span className="ticker-unit">{t.ticker.perOz}</span>
                       </span>
                       <span className={`ticker-change ${toneClass}`}>
-                        {formatChangePercent(quote.changePercent24h)}
+                        {quote.changePercent24h === null || !Number.isFinite(quote.changePercent24h)
+                          ? "—"
+                          : formatLocalizedPercent(quote.changePercent24h, language.intlLocale, 2)}
                       </span>
-                      <TrendIndicator direction={quote.direction} />
+                      <TrendIndicator direction={quote.direction} labels={trendLabels} />
                     </>
                   ) : (
                     <>
-                      <span className="ticker-price ticker-price-empty" aria-label={`${item.label} price unavailable`}>
+                      <span
+                        className="ticker-price ticker-price-empty"
+                        aria-label={t.ticker.priceUnavailableAria.replace("{metal}", metalLabel)}
+                      >
                         —
                       </span>
                       <span className="ticker-change ticker-change-flat">—</span>
@@ -284,13 +288,13 @@ export default function MarketTicker({
             <time
               className="ticker-updated"
               dateTime={snapshot.updatedAt}
-              title={`Last updated ${snapshot.updatedAt}`}
+              title={`${t.ticker.lastUpdatedPrefix} ${snapshot.updatedAt}`}
             >
               {updatedTime}
             </time>
           ) : (
             <span className="ticker-updated ticker-updated-empty" title={statusTitle}>
-              GBP / oz
+              {t.ticker.unitLabel}
             </span>
           )}
 

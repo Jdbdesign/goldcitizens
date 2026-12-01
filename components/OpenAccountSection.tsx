@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { AUTH_NAV_ITEMS } from "@/lib/navigation";
 
 type NetworkInformationLike = { saveData?: boolean; effectiveType?: string };
@@ -14,6 +15,7 @@ function shouldUsePosterOnly(): boolean {
 }
 
 export default function OpenAccountSection() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -140,21 +142,18 @@ export default function OpenAccountSection() {
       <div className="acct-inner">
         <div className="acct-content">
           <h2 id="open-account-heading" className="acct-heading">
-            Your Gold. Your Assets.
+            {t.openAccount.headingLine1}
             <br />
-            Your Freedom.
+            {t.openAccount.headingLine2}
           </h2>
-          <p className="acct-desc">
-            Own physical gold, silver and platinum with confidence. Buy, securely store and manage
-            your precious metals through one seamless platform built around your wealth.
-          </p>
+          <p className="acct-desc">{t.openAccount.description}</p>
           <div className="acct-cta-wrap">
             <Link
               href={AUTH_NAV_ITEMS.openAccount.href}
               prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
               className="acct-cta"
             >
-              Open an Account
+              {t.openAccount.cta}
             </Link>
           </div>
         </div>
