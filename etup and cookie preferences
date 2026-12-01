@@ -1,0 +1,26 @@
+ .env.example                         |   35 [32m+[m
+ .gitignore                           |    4 [32m+[m
+ README.md                            |   21 [32m+[m
+ app/api/v1/[...path]/route.ts        |   43 [32m+[m
+ app/cookies.css                      |   67 [32m++[m
+ app/layout.tsx                       |    4 [32m+[m[31m-[m
+ backend/package-lock.json            | 1647 [32m++++++++++++++++++++++++++++++++++[m
+ backend/package.json                 |   27 [32m+[m
+ backend/scripts/run.mjs              |   31 [32m+[m
+ backend/src/app.module.ts            |   22 [32m+[m
+ backend/src/config.ts                |   18 [32m+[m
+ backend/src/infrastructure.module.ts |   47 [32m+[m
+ backend/src/main.ts                  |   15 [32m+[m
+ backend/tsconfig.json                |   16 [32m+[m
+ components/CookieConsent.tsx         |   93 [32m++[m
+ components/Footer.tsx                |    6 [32m+[m
+ eslint.config.mjs                    |    1 [32m+[m
+ lib/backend.ts                       |    7 [32m+[m
+ lib/cookie-consent.ts                |   42 [32m+[m
+ lib/database/config.mjs              |   32 [32m+[m
+ lib/database/index.ts                |   17 [32m+[m
+ package-lock.json                    |  170 [32m+++[m[31m-[m
+ package.json                         |   14 [32m+[m[31m-[m
+ scripts/check-database.mjs           |   21 [32m+[m
+ tsconfig.json                        |    2 [32m+[m[31m-[m
+ 25 files changed, 2397 insertions(+), 5 deletions(-)
