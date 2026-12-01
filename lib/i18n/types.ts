@@ -24,6 +24,8 @@ export interface Translations {
     personalDescription: string;
     businessTitle: string;
     businessDescription: string;
+    goldTitle: string;
+    goldDescription: string;
   };
   nav: {
     primaryAria: string;
@@ -366,6 +368,87 @@ export interface Translations {
       environmental: string;
       slavery: string;
       disclaimer: string;
+    };
+  };
+  buyGold: {
+    hero: {
+      sectionAria: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      primaryCta: string;
+      secondaryCta: string;
+    };
+    whyOwnGold: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      benefitsAria: string;
+      benefits: {
+        storeOfValue: { title: string; description: string };
+        scarceAsset: { title: string; description: string };
+        wealthDiversifier: { title: string; description: string };
+      };
+    };
+    solutions: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      personal: {
+        eyebrow: string;
+        heading: string;
+        description: string;
+        cta: string;
+      };
+      business: {
+        eyebrow: string;
+        heading: string;
+        description: string;
+        cta: string;
+      };
+    };
+    chooseGold: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      featuresAria: string;
+      features: {
+        bullionBars: { title: string; description: string };
+        lbmaRefiners: { title: string; description: string };
+        transparentPricing: { title: string; description: string };
+      };
+    };
+    secureStorage: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      benefitsAria: string;
+      benefits: {
+        secureStorage: { title: string; description: string };
+        insuranceCover: { title: string; description: string };
+        clearDocumentation: { title: string; description: string };
+      };
+    };
+    quality: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      listAria: string;
+      checklist: [string, string, string, string, string];
+    };
+    faq: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      items: ReadonlyArray<{
+        id: string;
+        question: string;
+        answer: string;
+      }>;
     };
   };
 }

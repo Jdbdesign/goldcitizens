@@ -1,31 +1,12 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import whyOwnGoldNuggetsImg from "@/public/images/why-own-gold-nuggets.png";
 
-interface GoldBenefitItem {
-  id: "store-of-value" | "scarce-asset" | "wealth-diversifier";
-  title: string;
-  description: string;
-}
+type GoldBenefitId = "store-of-value" | "scarce-asset" | "wealth-diversifier";
 
-const BENEFITS: ReadonlyArray<GoldBenefitItem> = [
-  {
-    id: "store-of-value",
-    title: "A recognised store of value",
-    description: "A proven history across generations.",
-  },
-  {
-    id: "scarce-asset",
-    title: "A scarce, tangible asset",
-    description: "Limited supply and enduring demand.",
-  },
-  {
-    id: "wealth-diversifier",
-    title: "A diversifier for your wealth",
-    description: "A complementary part of a broader strategy.",
-  },
-];
-
-function BenefitIcon({ id }: { id: GoldBenefitItem["id"] }) {
+function BenefitIcon({ id }: { id: GoldBenefitId }) {
   if (id === "store-of-value") {
     return (
       <svg
@@ -141,6 +122,14 @@ function BenefitIcon({ id }: { id: GoldBenefitItem["id"] }) {
 }
 
 export default function WhyOwnGoldSection() {
+  const { t } = useLanguage();
+  const copy = t.buyGold.whyOwnGold;
+  const benefits = [
+    { id: "store-of-value" as const, ...copy.benefits.storeOfValue },
+    { id: "scarce-asset" as const, ...copy.benefits.scarceAsset },
+    { id: "wealth-diversifier" as const, ...copy.benefits.wealthDiversifier },
+  ];
+
   return (
     <section
       id="why-own-gold"
@@ -151,7 +140,7 @@ export default function WhyOwnGoldSection() {
         <div className="why-own-gold-media">
           <Image
             src={whyOwnGoldNuggetsImg}
-            alt="Natural golden nuggets resting on dark textured slate stone"
+            alt={copy.imageAlt}
             fill
             sizes="(max-width: 1023px) 100vw, 30vw"
             className="why-own-gold-img"
@@ -159,22 +148,19 @@ export default function WhyOwnGoldSection() {
         </div>
 
         <div className="why-own-gold-copy">
-          <p className="why-own-gold-eyebrow">WHY OWN GOLD?</p>
+          <p className="why-own-gold-eyebrow">{copy.eyebrow}</p>
           <h2 id="why-own-gold-heading" className="why-own-gold-heading">
-            More Than a Precious Metal.
+            {copy.heading}
           </h2>
           <p className="why-own-gold-desc">
-            For centuries, gold has been valued around the world as a store of
-            value. It is scarce, globally recognised and widely held as a way to
-            diversify wealth over time. Many individuals and businesses choose
-            physical gold as part of a long-term wealth strategy.
+            {copy.description}
           </p>
         </div>
 
         <div className="why-own-gold-divider" aria-hidden="true" />
 
-        <ul className="why-own-gold-benefits" aria-label="Key benefits of owning gold">
-          {BENEFITS.map((benefit) => (
+        <ul className="why-own-gold-benefits" aria-label={copy.benefitsAria}>
+          {benefits.map((benefit) => (
             <li key={benefit.id} className="why-own-gold-benefit">
               <span className="why-own-gold-icon" aria-hidden="true">
                 <BenefitIcon id={benefit.id} />

@@ -8,6 +8,9 @@ export const fr: Translations = {
     businessTitle: "GoldCitizens Business — Trésorerie mondiale en métaux précieux",
     businessDescription:
       "Constituez et gérez les réserves de votre entreprise en or, argent et platine physiques à travers un compte mondial unique.",
+    goldTitle: "GoldCitizens — Acheter de l'or physique",
+    goldDescription:
+      "Découvrez l'or d'investissement physique avec GoldCitizens. Constituez votre collection personnelle ou explorez l'or pour les réserves de votre entreprise.",
   },
   nav: {
     primaryAria: "Navigation principale",
@@ -518,6 +521,177 @@ export const fr: Translations = {
       environmental: "Politique environnementale",
       slavery: "Déclaration sur l'esclavage moderne",
       disclaimer: "Avertissement",
+    },
+  },
+  buyGold: {
+    hero: {
+      sectionAria: "Acheter de l'or physique avec GoldCitizens",
+      eyebrow: "L'OR. UNE VALEUR TANGIBLE.",
+      heading: "Un actif intemporel. Une façon plus réfléchie de détenir votre patrimoine.",
+      description:
+        "Découvrez l'or physique avec GoldCitizens. Constituez votre collection personnelle ou explorez l'or dans le cadre de la trésorerie de votre entreprise.",
+      primaryCta: "Acheter de l'or",
+      secondaryCta: "Découvrir l'or entreprise",
+    },
+    whyOwnGold: {
+      imageAlt: "Pépites d'or naturelles reposant sur de l'ardoise sombre texturée",
+      eyebrow: "POURQUOI DÉTENIR DE L'OR ?",
+      heading: "Bien plus qu'un métal précieux.",
+      description:
+        "Depuis des siècles, l'or est reconnu dans le monde entier comme une réserve de valeur. Rare et universellement apprécié, il aide à diversifier le patrimoine dans la durée. De nombreux particuliers et entreprises choisissent l'or physique dans le cadre d'une stratégie patrimoniale à long terme.",
+      benefitsAria: "Principaux avantages de la détention d'or",
+      benefits: {
+        storeOfValue: {
+          title: "Une réserve de valeur reconnue",
+          description: "Une solidité éprouvée au fil des générations.",
+        },
+        scarceAsset: {
+          title: "Un actif rare et tangible",
+          description: "Une offre limitée et une demande durable.",
+        },
+        wealthDiversifier: {
+          title: "Un levier de diversification patrimoniale",
+          description: "Un complément solide à votre stratégie globale.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "L'OR POUR CHAQUE AMBITION",
+      heading: "Des solutions pour particuliers et entreprises pour détenir de l'or physique.",
+      description:
+        "Que vous développiez votre patrimoine personnel ou gériez la trésorerie de votre entreprise, GoldCitizens simplifie l'achat et la détention d'or physique.",
+      personal: {
+        eyebrow: "Pour les particuliers",
+        heading: "Constituez votre collection d'or.",
+        description:
+          "Achetez de l'or à votre rythme et avancez vers vos objectifs d'épargne personnels.",
+        cta: "Découvrir l'or personnel",
+      },
+      business: {
+        eyebrow: "Pour les entreprises",
+        heading: "Intégrez l'or à la trésorerie de votre entreprise.",
+        description:
+          "Explorez la détention d'or physique dans le cadre d'une stratégie de trésorerie élargie.",
+        cta: "Découvrir l'or entreprise",
+      },
+    },
+    chooseGold: {
+      imageAlt:
+        "Lingot d'or coulé de qualité investissement reposant sur de l'ardoise sombre texturée",
+      eyebrow: "CHOISISSEZ LA QUANTITÉ D'OR À DÉTENIR",
+      heading: "Commencez selon vos objectifs.",
+      description:
+        "Achetez des lingots d'or de qualité investissement provenant de raffineurs certifiés LBMA reconnus. Choisissez parmi une gamme de produits et de poids adaptés à vos objectifs et à votre budget.",
+      featuresAria: "Points forts de l'achat d'or",
+      features: {
+        bullionBars: {
+          title: "Lingots d'or pur",
+          description: "Or de qualité investissement",
+        },
+        lbmaRefiners: {
+          title: "Raffineurs certifiés LBMA",
+          description: "Normes reconnues à l'échelle mondiale",
+        },
+        transparentPricing: {
+          title: "Tarification transparente",
+          description: "Cours du marché clairs et actualisés",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt:
+        "Lingots d'or fin de 1000 g empilés sous un éclairage chaud de coffre sombre",
+      eyebrow: "OR RÉEL. CONSERVATION RESPONSABLE.",
+      heading: "Votre or mérite un lieu sûr.",
+      description:
+        "Votre or est détenu sous forme de lingots physiques avec des dispositifs de sécurité et de garde rigoureux. Nous collaborons avec des partenaires de stockage professionnels de confiance afin que votre or soit conservé en sécurité, assuré et dûment documenté.",
+      benefitsAria: "Protections de stockage de l'or",
+      benefits: {
+        secureStorage: {
+          title: "Stockage sécurisé",
+          description: "Conservé dans des coffres professionnels haute sécurité.",
+        },
+        insuranceCover: {
+          title: "Couverture d'assurance",
+          description: "Protégé tout au long de sa conservation.",
+        },
+        clearDocumentation: {
+          title: "Documentation claire",
+          description: "Attestations de propriété pour vos avoirs.",
+        },
+      },
+    },
+    quality: {
+      imageAlt:
+        "Deux piles de lingots d'or fin éclairées d'une lumière chaleureuse",
+      eyebrow: "UNE QUALITÉ CLAIRE ET ACCESSIBLE",
+      heading: "Sachez exactement ce que vous achetez.",
+      description:
+        "Nous proposons de l'or de haute pureté issu de raffineurs réputés certifiés LBMA, avec des informations produit détaillées et une transparence totale pour acheter en toute confiance.",
+      listAria: "Normes de qualité et de transparence de l'or",
+      checklist: [
+        "Haute pureté (or fin 999,9)",
+        "Raffineurs de confiance certifiés LBMA",
+        "Spécifications produit claires",
+        "Preuves d'authenticité et de propriété",
+        "Tarification transparente en temps réel",
+      ],
+    },
+    faq: {
+      eyebrow: "QUESTIONS FRÉQUENTES",
+      heading: "Questions courantes sur l'achat d'or.",
+      description:
+        "Obtenez des réponses claires aux questions les plus fréquentes sur l'achat et la détention d'or physique.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "Comment acheter de l'or avec GoldCitizens ?",
+          answer:
+            "Choisissez le lingot d'or de votre choix et finalisez votre achat depuis votre compte GoldCitizens. Vous accédez ainsi à la propriété d'or physique avec une tarification transparente et une expérience d'achat fluide.",
+        },
+        {
+          id: "small-amount",
+          question: "Puis-je commencer avec un petit montant ?",
+          answer:
+            "Oui. Vous pouvez débuter selon vos possibilités, acheter de l'or physique dans des quantités et des poids adaptés à vos objectifs et à votre budget, et développer votre collection progressivement.",
+        },
+        {
+          id: "fine-gold-9999",
+          question: "Que signifie or fin 999,9 ?",
+          answer:
+            "L'or fin 999,9 désigne de l'or d'investissement de très haute pureté (99,99 % d'or pur) provenant de raffineurs certifiés LBMA répondant aux normes internationales de qualité et de pureté.",
+        },
+        {
+          id: "storage",
+          question: "Comment mon or est-il conservé ?",
+          answer:
+            "Votre or est transporté via des circuits sécurisés et assurés, puis conservé dans des coffres haute sécurité gérés par des professionnels, avec couverture d'assurance et titres de propriété clairs pour vos avoirs.",
+        },
+        {
+          id: "business-gold",
+          question: "Les entreprises peuvent-elles acheter de l'or ?",
+          answer:
+            "Oui. GoldCitizens propose des comptes Entreprise aux organisations souhaitant constituer et gérer des réserves d'or physique aux côtés de leurs devises dans le cadre d'une stratégie de trésorerie élargie.",
+        },
+        {
+          id: "sell-gold",
+          question: "Puis-je revendre mon or ultérieurement ?",
+          answer:
+            "Oui. Vous pouvez suivre votre portefeuille de métaux précieux depuis votre compte GoldCitizens, vendre au moment de votre choix ou demander la livraison de votre or physique.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Les prix de l'or sont-ils fixes ?",
+          answer:
+            "Non. Les cours des métaux précieux évoluent selon les mouvements du marché en direct. GoldCitizens affiche des prix du marché clairs et actualisés en temps réel en toute transparence.",
+        },
+        {
+          id: "fees",
+          question: "Quels frais s'appliquent ?",
+          answer:
+            "Tous les prix, frais de produit ou frais de stockage applicables sont affichés clairement avant toute finalisation d'achat ou gestion de vos avoirs dans votre compte GoldCitizens.",
+        },
+      ],
     },
   },
 };

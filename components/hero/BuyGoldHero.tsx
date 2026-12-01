@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { ACCOUNT_REGISTRATION_HREFS } from "@/lib/navigation";
 import buyGoldBullionImg from "@/public/images/buy-gold-hero-bullion.png";
 
@@ -31,6 +34,9 @@ function CtaArrow() {
 }
 
 export default function BuyGoldHero() {
+  const { t } = useLanguage();
+  const hero = t.buyGold.hero;
+
   return (
     <section
       className="gold-hero"
@@ -49,13 +55,12 @@ export default function BuyGoldHero() {
 
       <div className="gold-hero-inner">
         <div className="gold-hero-copy">
-          <p className="gold-hero-eyebrow">GOLD. TANGIBLE VALUE.</p>
+          <p className="gold-hero-eyebrow">{hero.eyebrow}</p>
           <h1 id="buy-gold-hero-heading" className="gold-hero-heading">
-            A Timeless Asset. A More Meaningful Way to Hold Wealth.
+            {hero.heading}
           </h1>
           <p className="gold-hero-desc">
-            Discover physical gold with GoldCitizens. Build your personal
-            collection or explore gold as part of your business reserves.
+            {hero.description}
           </p>
 
           <div className="gold-hero-actions">
@@ -64,7 +69,7 @@ export default function BuyGoldHero() {
               prefetch={false}
               className="btn btn-sm gold-hero-cta-primary"
             >
-              <span className="btn-label">Buy Gold</span>
+              <span className="btn-label">{hero.primaryCta}</span>
               <CtaArrow />
             </Link>
 
@@ -73,7 +78,7 @@ export default function BuyGoldHero() {
               prefetch={false}
               className="btn btn-sm treasury-cta-secondary gold-hero-cta-secondary"
             >
-              <span className="btn-label">Explore Business Gold</span>
+              <span className="btn-label">{hero.secondaryCta}</span>
             </Link>
           </div>
         </div>

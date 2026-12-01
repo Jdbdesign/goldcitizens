@@ -1,31 +1,12 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import chooseGoldBullionImg from "@/public/images/choose-gold-bullion-bar.jpg";
 
-interface ChooseGoldFeature {
-  id: "bullion-bars" | "lbma-refiners" | "transparent-pricing";
-  title: string;
-  description: string;
-}
+type ChooseGoldFeatureId = "bullion-bars" | "lbma-refiners" | "transparent-pricing";
 
-const FEATURES: ReadonlyArray<ChooseGoldFeature> = [
-  {
-    id: "bullion-bars",
-    title: "Gold bullion bars",
-    description: "Investment-grade gold",
-  },
-  {
-    id: "lbma-refiners",
-    title: "LBMA-certified refiners",
-    description: "Globally recognised standards",
-  },
-  {
-    id: "transparent-pricing",
-    title: "Transparent pricing",
-    description: "Clear, up-to-date market prices",
-  },
-];
-
-function FeatureIcon({ id }: { id: ChooseGoldFeature["id"] }) {
+function FeatureIcon({ id }: { id: ChooseGoldFeatureId }) {
   if (id === "bullion-bars") {
     return (
       <svg
@@ -143,6 +124,14 @@ function FeatureIcon({ id }: { id: ChooseGoldFeature["id"] }) {
 }
 
 export default function ChooseGoldSection() {
+  const { t } = useLanguage();
+  const copy = t.buyGold.chooseGold;
+  const features = [
+    { id: "bullion-bars" as const, ...copy.features.bullionBars },
+    { id: "lbma-refiners" as const, ...copy.features.lbmaRefiners },
+    { id: "transparent-pricing" as const, ...copy.features.transparentPricing },
+  ];
+
   return (
     <section
       id="choose-gold"
@@ -153,7 +142,7 @@ export default function ChooseGoldSection() {
         <div className="choose-gold-media">
           <Image
             src={chooseGoldBullionImg}
-            alt="Investment-grade cast gold bullion bar resting on dark textured slate"
+            alt={copy.imageAlt}
             fill
             sizes="(max-width: 1023px) 100vw, 28vw"
             className="choose-gold-img"
@@ -161,18 +150,16 @@ export default function ChooseGoldSection() {
         </div>
 
         <div className="choose-gold-content">
-          <p className="choose-gold-eyebrow">CHOOSE HOW MUCH GOLD TO OWN</p>
+          <p className="choose-gold-eyebrow">{copy.eyebrow}</p>
           <h2 id="choose-gold-heading" className="choose-gold-heading">
-            Start With What Works for You.
+            {copy.heading}
           </h2>
           <p className="choose-gold-desc">
-            Buy high-quality, investment-grade gold bullion from trusted,
-            LBMA-certified refiners. Choose from a range of products and weights
-            to suit your goals and budget.
+            {copy.description}
           </p>
 
-          <ul className="choose-gold-features" aria-label="Gold buying highlights">
-            {FEATURES.map((feature) => (
+          <ul className="choose-gold-features" aria-label={copy.featuresAria}>
+            {features.map((feature) => (
               <li key={feature.id} className="choose-gold-feature">
                 <span className="choose-gold-icon" aria-hidden="true">
                   <FeatureIcon id={feature.id} />

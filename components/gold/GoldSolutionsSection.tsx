@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import businessFacadeImg from "@/public/images/solutions-business-facade.png";
 import personalPiggyImg from "@/public/images/solutions-personal-piggy.png";
 
@@ -90,6 +93,9 @@ function CtaArrow() {
 }
 
 export default function GoldSolutionsSection() {
+  const { t } = useLanguage();
+  const copy = t.buyGold.solutions;
+
   return (
     <section
       id="gold-solutions"
@@ -99,14 +105,13 @@ export default function GoldSolutionsSection() {
       <div className="gold-solutions-inner">
         <div className="gold-solutions-intro">
           <p className="gold-solutions-eyebrow">
-            GOLD FOR EVERY KIND OF AMBITION
+            {copy.eyebrow}
           </p>
           <h2 id="gold-solutions-heading" className="gold-solutions-heading">
-            Personal and Business Solutions for Physical Gold.
+            {copy.heading}
           </h2>
           <p className="gold-solutions-desc">
-            Whether you&apos;re building personal wealth or managing business
-            reserves, GoldCitizens makes it simple to buy and own physical gold.
+            {copy.description}
           </p>
         </div>
 
@@ -131,16 +136,15 @@ export default function GoldSolutionsSection() {
                   <PersonOutlineIcon />
                 </span>
                 <span className="gold-solutions-card-eyebrow">
-                  For Individuals
+                  {copy.personal.eyebrow}
                 </span>
               </div>
 
               <h3 className="gold-solutions-card-heading">
-                Build Your Gold Collection.
+                {copy.personal.heading}
               </h3>
               <p className="gold-solutions-card-desc">
-                Buy gold at your own pace and work towards your personal savings
-                goals.
+                {copy.personal.description}
               </p>
             </div>
 
@@ -150,7 +154,7 @@ export default function GoldSolutionsSection() {
                 prefetch={false}
                 className="btn btn-sm gold-solutions-cta"
               >
-                <span className="btn-label">Explore Personal Gold</span>
+                <span className="btn-label">{copy.personal.cta}</span>
                 <CtaArrow />
               </Link>
             </div>
@@ -178,16 +182,15 @@ export default function GoldSolutionsSection() {
                   <BriefcaseOutlineIcon />
                 </span>
                 <span className="gold-solutions-card-eyebrow">
-                  For Businesses
+                  {copy.business.eyebrow}
                 </span>
               </div>
 
               <h3 className="gold-solutions-card-heading">
-                Make Gold Part of Your Business Reserves.
+                {copy.business.heading}
               </h3>
               <p className="gold-solutions-card-desc">
-                Explore holding physical gold as part of a broader treasury
-                strategy.
+                {copy.business.description}
               </p>
             </div>
 
@@ -197,7 +200,7 @@ export default function GoldSolutionsSection() {
                 prefetch={false}
                 className="btn btn-sm gold-solutions-cta"
               >
-                <span className="btn-label">Explore Business Gold</span>
+                <span className="btn-label">{copy.business.cta}</span>
                 <CtaArrow />
               </Link>
             </div>

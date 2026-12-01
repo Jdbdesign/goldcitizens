@@ -1,31 +1,15 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 import secureStorageImg from "@/public/images/secure-gold-storage-bullion.jpg";
 
-interface StorageBenefit {
-  id: "secure-storage" | "insurance-cover" | "clear-documentation";
-  title: string;
-  description: string;
-}
+type StorageBenefitId =
+  | "secure-storage"
+  | "insurance-cover"
+  | "clear-documentation";
 
-const BENEFITS: ReadonlyArray<StorageBenefit> = [
-  {
-    id: "secure-storage",
-    title: "Secure storage",
-    description: "Held in professional, high-security vaults.",
-  },
-  {
-    id: "insurance-cover",
-    title: "Insurance cover",
-    description: "Protected throughout storage.",
-  },
-  {
-    id: "clear-documentation",
-    title: "Clear documentation",
-    description: "Ownership records for your holdings.",
-  },
-];
-
-function BenefitIcon({ id }: { id: StorageBenefit["id"] }) {
+function BenefitIcon({ id }: { id: StorageBenefitId }) {
   if (id === "secure-storage") {
     return (
       <svg
@@ -137,6 +121,14 @@ function BenefitIcon({ id }: { id: StorageBenefit["id"] }) {
 }
 
 export default function SecureStorageSection() {
+  const { t } = useLanguage();
+  const copy = t.buyGold.secureStorage;
+  const benefits = [
+    { id: "secure-storage" as const, ...copy.benefits.secureStorage },
+    { id: "insurance-cover" as const, ...copy.benefits.insuranceCover },
+    { id: "clear-documentation" as const, ...copy.benefits.clearDocumentation },
+  ];
+
   return (
     <section
       id="secure-gold-storage"
@@ -147,7 +139,7 @@ export default function SecureStorageSection() {
         <div className="secure-storage-media">
           <Image
             src={secureStorageImg}
-            alt="Stacked 1000g fine gold bullion bars in warm dark vault lighting"
+            alt={copy.imageAlt}
             fill
             sizes="(max-width: 1023px) 100vw, 28vw"
             className="secure-storage-img"
@@ -156,25 +148,23 @@ export default function SecureStorageSection() {
 
         <div className="secure-storage-content">
           <p className="secure-storage-eyebrow">
-            REAL GOLD. RESPONSIBLE STORAGE.
+            {copy.eyebrow}
           </p>
           <h2
             id="secure-gold-storage-heading"
             className="secure-storage-heading"
           >
-            Your Gold Deserves a Secure Home.
+            {copy.heading}
           </h2>
           <p className="secure-storage-desc">
-            Your gold is held as physical bullion with robust security and
-            custody arrangements. We work with trusted, professional storage
-            partners to keep your gold safe, insured and properly documented.
+            {copy.description}
           </p>
 
           <ul
             className="secure-storage-benefits"
-            aria-label="Gold storage protections"
+            aria-label={copy.benefitsAria}
           >
-            {BENEFITS.map((benefit) => (
+            {benefits.map((benefit) => (
               <li key={benefit.id} className="secure-storage-benefit">
                 <span className="secure-storage-icon" aria-hidden="true">
                   <BenefitIcon id={benefit.id} />

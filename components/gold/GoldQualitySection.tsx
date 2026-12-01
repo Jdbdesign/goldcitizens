@@ -1,13 +1,8 @@
-import Image from "next/image";
-import qualityGoldBarsImg from "@/public/images/quality-gold-bars.png";
+"use client";
 
-const QUALITY_CHECKLIST: ReadonlyArray<string> = [
-  "High purity (999.9 fine gold)",
-  "Trusted, LBMA-certified refiners",
-  "Clear product specifications",
-  "Authenticity and ownership records",
-  "Transparent, real-time pricing",
-];
+import Image from "next/image";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import qualityGoldBarsImg from "@/public/images/quality-gold-bars.png";
 
 function CheckIcon() {
   return (
@@ -30,6 +25,9 @@ function CheckIcon() {
 }
 
 export default function GoldQualitySection() {
+  const { t } = useLanguage();
+  const copy = t.buyGold.quality;
+
   return (
     <section
       id="gold-quality"
@@ -40,7 +38,7 @@ export default function GoldQualitySection() {
         <div className="gold-quality-media">
           <Image
             src={qualityGoldBarsImg}
-            alt="Two stacked piles of fine gold bullion bars illuminated in warm light"
+            alt={copy.imageAlt}
             fill
             sizes="(max-width: 1023px) 100vw, 28vw"
             className="gold-quality-img"
@@ -48,14 +46,12 @@ export default function GoldQualitySection() {
         </div>
 
         <div className="gold-quality-copy">
-          <p className="gold-quality-eyebrow">QUALITY YOU CAN UNDERSTAND</p>
+          <p className="gold-quality-eyebrow">{copy.eyebrow}</p>
           <h2 id="gold-quality-heading" className="gold-quality-heading">
-            Know Exactly What You’re Buying.
+            {copy.heading}
           </h2>
           <p className="gold-quality-desc">
-            We offer high-purity gold from reputable, LBMA-certified refiners,
-            with clear product information and full transparency so you can buy
-            with confidence.
+            {copy.description}
           </p>
         </div>
 
@@ -63,9 +59,9 @@ export default function GoldQualitySection() {
 
         <ul
           className="gold-quality-list"
-          aria-label="Gold quality and transparency standards"
+          aria-label={copy.listAria}
         >
-          {QUALITY_CHECKLIST.map((item) => (
+          {copy.checklist.map((item) => (
             <li key={item} className="gold-quality-item">
               <span className="gold-quality-check" aria-hidden="true">
                 <CheckIcon />

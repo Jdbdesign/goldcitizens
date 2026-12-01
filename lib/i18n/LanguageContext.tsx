@@ -113,13 +113,22 @@ function applyDocumentLocale(config: LanguageConfig, t: Translations, pathname: 
   root.dataset.locale = config.locale;
 
   const isBusiness = Boolean(pathname?.startsWith("/business"));
-  document.title = isBusiness ? t.meta.businessTitle : t.meta.personalTitle;
+  const isGold = Boolean(pathname?.startsWith("/gold"));
+  document.title = isBusiness
+    ? t.meta.businessTitle
+    : isGold
+      ? t.meta.goldTitle
+      : t.meta.personalTitle;
 
   const descMeta = document.querySelector('meta[name="description"]');
   if (descMeta) {
     descMeta.setAttribute(
       "content",
-      isBusiness ? t.meta.businessDescription : t.meta.personalDescription,
+      isBusiness
+        ? t.meta.businessDescription
+        : isGold
+          ? t.meta.goldDescription
+          : t.meta.personalDescription,
     );
   }
 }
@@ -133,6 +142,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     applyDocumentLocale(language, t, pathname);
+    const frameId = window.requestAnimationFrame(() => {
+      applyDocumentLocale(language, t, pathname);
+    });
+    return () => window.cancelAnimationFrame(frameId);
   }, [language, t, pathname]);
 
   const setLocale = useCallback((next: LocaleCode) => {

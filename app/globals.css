@@ -6962,7 +6962,7 @@ body.menu-open {
   .choose-gold-feature:not(:first-child)::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 10%;
     bottom: 10%;
     width: 1px;
@@ -7191,7 +7191,7 @@ body.menu-open {
   .secure-storage-benefit:not(:first-child)::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 10%;
     bottom: 10%;
     width: 1px;
@@ -7541,7 +7541,7 @@ body.menu-open {
   font-weight: 600;
   font-size: 14.5px;
   line-height: 1.38;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -7714,7 +7714,23 @@ body.menu-open {
 :root[lang="ar"] .global-markets-heading,
 :root[lang="ar"] .value-banner-heading,
 :root[lang="ar"] .invest-heading,
-:root[lang="ar"] .acct-heading {
+:root[lang="ar"] .acct-heading,
+:root[lang="ar"] .gold-hero-eyebrow,
+:root[lang="ar"] .why-own-gold-eyebrow,
+:root[lang="ar"] .gold-solutions-eyebrow,
+:root[lang="ar"] .gold-solutions-card-eyebrow,
+:root[lang="ar"] .choose-gold-eyebrow,
+:root[lang="ar"] .secure-storage-eyebrow,
+:root[lang="ar"] .gold-quality-eyebrow,
+:root[lang="ar"] .gold-faq-eyebrow,
+:root[lang="ar"] .gold-hero-heading,
+:root[lang="ar"] .why-own-gold-heading,
+:root[lang="ar"] .gold-solutions-heading,
+:root[lang="ar"] .gold-solutions-card-heading,
+:root[lang="ar"] .choose-gold-heading,
+:root[lang="ar"] .secure-storage-heading,
+:root[lang="ar"] .gold-quality-heading,
+:root[lang="ar"] .gold-faq-heading {
   letter-spacing: 0 !important;
 }
 
@@ -7733,7 +7749,15 @@ body.menu-open {
 :root[lang="ar"] .why-heading,
 :root[lang="ar"] .cmp-heading,
 :root[lang="ar"] .invest-heading,
-:root[lang="ar"] .acct-heading {
+:root[lang="ar"] .acct-heading,
+:root[lang="ar"] .gold-hero-heading,
+:root[lang="ar"] .why-own-gold-heading,
+:root[lang="ar"] .gold-solutions-heading,
+:root[lang="ar"] .gold-solutions-card-heading,
+:root[lang="ar"] .choose-gold-heading,
+:root[lang="ar"] .secure-storage-heading,
+:root[lang="ar"] .gold-quality-heading,
+:root[lang="ar"] .gold-faq-heading {
   line-height: 1.28;
 }
 
@@ -7790,14 +7814,26 @@ body.menu-open {
   direction: rtl;
 }
 
-/* Preserve natural artwork split on desktop Business photography sections in RTL */
+/* Preserve natural artwork split on desktop/tablet photography sections in RTL */
+@media (min-width: 640px) {
+  [dir="rtl"] .gold-solutions-card {
+    direction: ltr;
+  }
+  [dir="rtl"] .gold-solutions-card-body {
+    direction: rtl;
+    text-align: right;
+  }
+}
+
 @media (min-width: 1024px) {
   [dir="rtl"] .treasury-inner,
-  [dir="rtl"] .value-banner-inner {
+  [dir="rtl"] .value-banner-inner,
+  [dir="rtl"] .gold-hero-inner {
     direction: ltr;
   }
   [dir="rtl"] .treasury-copy,
-  [dir="rtl"] .value-banner-copy {
+  [dir="rtl"] .value-banner-copy,
+  [dir="rtl"] .gold-hero-copy {
     direction: rtl;
     text-align: right;
   }

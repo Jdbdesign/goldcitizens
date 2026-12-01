@@ -8,6 +8,9 @@ export const nl: Translations = {
     businessTitle: "GoldCitizens Business — Wereldwijde edelmetaal-treasury",
     businessDescription:
       "Bouw en beheer uw zakelijke reserves met fysiek goud, zilver en platina over meerdere valuta via één wereldwijd account.",
+    goldTitle: "GoldCitizens — Fysiek goud kopen",
+    goldDescription:
+      "Ontdek fysiek goud bij GoldCitizens. Bouw uw persoonlijke collectie op of verken goud als onderdeel van uw zakelijke reserves.",
   },
   nav: {
     primaryAria: "Hoofdnavigatie",
@@ -518,6 +521,177 @@ export const nl: Translations = {
       environmental: "Milieubeleid",
       slavery: "Verklaring moderne slavernij",
       disclaimer: "Disclaimer",
+    },
+  },
+  buyGold: {
+    hero: {
+      sectionAria: "Fysiek goud kopen bij GoldCitizens",
+      eyebrow: "GOUD. TASTBARE WAARDE.",
+      heading: "Een tijdloos bezit. Een betekenisvollere manier om vermogen aan te houden.",
+      description:
+        "Ontdek fysiek goud bij GoldCitizens. Bouw uw persoonlijke collectie op of verken goud als onderdeel van uw zakelijke reserves.",
+      primaryCta: "Koop goud",
+      secondaryCta: "Zakelijk goud verkennen",
+    },
+    whyOwnGold: {
+      imageAlt: "Natuurlijke goudklompjes op donkere leisteen met textuur",
+      eyebrow: "WAAROM GOUD BEZITTEN?",
+      heading: "Meer dan een edelmetaal.",
+      description:
+        "Al eeuwenlang wordt goud wereldwijd gewaardeerd als waardeopslag. Het is schaars, wereldwijd erkend en breed ingezet om vermogen op lange termijn te spreiden. Veel particulieren en bedrijven kiezen fysiek goud als onderdeel van een langetermijnstrategie.",
+      benefitsAria: "Belangrijkste voordelen van goudbezit",
+      benefits: {
+        storeOfValue: {
+          title: "Een erkende waardeopslag",
+          description: "Een bewezen staat van dienst door generaties heen.",
+        },
+        scarceAsset: {
+          title: "Een schaars, tastbaar bezit",
+          description: "Beperkt aanbod en blijvende vraag.",
+        },
+        wealthDiversifier: {
+          title: "Spreiding voor uw vermogen",
+          description: "Een waardevolle aanvulling op uw bredere strategie.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "GOUD VOOR ELKE AMBITIE",
+      heading: "Particuliere en zakelijke oplossingen voor fysiek goud.",
+      description:
+        "Of u nu persoonlijk vermogen opbouwt of zakelijke reserves beheert, GoldCitizens maakt het eenvoudig om fysiek goud te kopen en aan te houden.",
+      personal: {
+        eyebrow: "Voor particulieren",
+        heading: "Bouw uw goudcollectie op.",
+        description:
+          "Koop goud in uw eigen tempo en werk gericht toe naar uw persoonlijke spaardoelen.",
+        cta: "Particulier goud verkennen",
+      },
+      business: {
+        eyebrow: "Voor bedrijven",
+        heading: "Maak goud onderdeel van uw zakelijke reserves.",
+        description:
+          "Verken het aanhouden van fysiek goud als onderdeel van een bredere treasurystrategie.",
+        cta: "Zakelijk goud verkennen",
+      },
+    },
+    chooseGold: {
+      imageAlt:
+        "Gegoten beleggingsgoudbaar op donkere leisteen met textuur",
+      eyebrow: "KIES HOEVEEL GOUD U WILT BEZITTEN",
+      heading: "Begin met wat bij u past.",
+      description:
+        "Koop hoogwaardige beleggingsgoudbaren van vertrouwde, LBMA-gecertificeerde raffinaderijen. Kies uit diverse producten en gewichten die aansluiten bij uw doelen en budget.",
+      featuresAria: "Voordelen van goud kopen",
+      features: {
+        bullionBars: {
+          title: "Goudbaren",
+          description: "Goud van beleggingskwaliteit",
+        },
+        lbmaRefiners: {
+          title: "LBMA-gecertificeerde raffinaderijen",
+          description: "Wereldwijd erkende normen",
+        },
+        transparentPricing: {
+          title: "Transparante prijzen",
+          description: "Duidelijke, actuele marktkoersen",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt:
+        "Gestapelde goudbaren van 1000 g puur goud in warm, donker kluislicht",
+      eyebrow: "ECHT GOUD. VERANTWOORDE OPSLAG.",
+      heading: "Uw goud verdient een veilige plek.",
+      description:
+        "Uw goud wordt aangehouden als fysiek edelmetaal onder strikte beveiligings- en bewaarafspraken. Wij werken met betrouwbare, professionele opslagpartners om uw goud veilig, verzekerd en correct gedocumenteerd te bewaren.",
+      benefitsAria: "Bescherming van goudopslag",
+      benefits: {
+        secureStorage: {
+          title: "Veilige opslag",
+          description: "Bewaart in professionele, zwaarbeveiligde kluizen.",
+        },
+        insuranceCover: {
+          title: "Verzekeringsdekking",
+          description: "Beschermd gedurende de gehele opslag.",
+        },
+        clearDocumentation: {
+          title: "Duidelijke documentatie",
+          description: "Eigendomsbewijzen voor uw bezit.",
+        },
+      },
+    },
+    quality: {
+      imageAlt:
+        "Twee stapels fijngouden baren verlicht door warm licht",
+      eyebrow: "KWALITEIT DIE U BEGRIJPT",
+      heading: "Weet precies wat u koopt.",
+      description:
+        "Wij bieden zeer zuiver goud van gerenommeerde, LBMA-gecertificeerde raffinaderijen, met heldere productinformatie en volledige transparantie zodat u met vertrouwen kunt kopen.",
+      listAria: "Kwaliteits- en transparantienormen voor goud",
+      checklist: [
+        "Hoge zuiverheid (999,9 fijn goud)",
+        "Vertrouwde, LBMA-gecertificeerde raffinaderijen",
+        "Duidelijke productspecificaties",
+        "Authenticiteits- en eigendomsdocumenten",
+        "Transparante realtime prijzen",
+      ],
+    },
+    faq: {
+      eyebrow: "VEELGESTELDE VRAGEN",
+      heading: "Veelgestelde vragen over goud kopen.",
+      description:
+        "Krijg duidelijke antwoorden op de meest gestelde vragen over het kopen en bezitten van fysiek goud.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "Hoe koop ik goud via GoldCitizens?",
+          answer:
+            "Kies de gewenste goudbaar en rond uw aankoop af via uw GoldCitizens-account. U krijgt toegang tot fysiek goudbezit met transparante prijzen en een overzichtelijk aankoopproces.",
+        },
+        {
+          id: "small-amount",
+          question: "Kan ik beginnen met een klein bedrag?",
+          answer:
+            "Ja. U kunt beginnen met het bedrag dat bij u past, fysiek goud kopen in hoeveelheden en gewichten die aansluiten bij uw doelen en budget, en uw collectie geleidelijk opbouwen.",
+        },
+        {
+          id: "fine-gold-9999",
+          question: "Wat betekent 999,9 fijn goud?",
+          answer:
+            "999,9 fijn goud staat voor hoogzuiver beleggingsgoud (99,99% puur) afkomstig van vertrouwde, LBMA-gecertificeerde raffinaderijen die voldoen aan wereldwijd erkende kwaliteits- en zuiverheidsnormen.",
+        },
+        {
+          id: "storage",
+          question: "Hoe wordt mijn goud opgeslagen?",
+          answer:
+            "Uw goud wordt vervoerd via beveiligde, verzekerde regelingen en opgeslagen in professioneel beheerde, zwaarbeveiligde kluisfaciliteiten met verzekeringsdekking en duidelijke eigendomsregistratie.",
+        },
+        {
+          id: "business-gold",
+          question: "Kunnen bedrijven goud kopen?",
+          answer:
+            "Ja. GoldCitizens biedt zakelijke accounts voor organisaties die fysieke goudreserves willen opbouwen en beheren naast ondersteunde valuta als onderdeel van een bredere treasurystrategie.",
+        },
+        {
+          id: "sell-gold",
+          question: "Kan ik mijn goud in de toekomst verkopen?",
+          answer:
+            "Ja. U kunt uw edelmetaalportefeuille volgen via uw GoldCitizens-account, verkopen wanneer u wilt of levering van uw fysieke goud aanvragen.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Zijn de goudprijzen vast?",
+          answer:
+            "Nee. De prijzen van edelmetalen stijgen en dalen mee met live marktbewegingen. GoldCitizens toont duidelijke, regelmatig bijgewerkte realtime marktprijzen met volledige transparantie.",
+        },
+        {
+          id: "fees",
+          question: "Welke kosten zijn van toepassing?",
+          answer:
+            "Alle toepasselijke prijzen, product- en opslagkosten worden duidelijk weergegeven voordat u een aankoop afrondt of uw bezit beheert in uw GoldCitizens-account.",
+        },
+      ],
     },
   },
 };

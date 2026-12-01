@@ -8,6 +8,9 @@ export const en: Translations = {
     businessTitle: "GoldCitizens Business — Global Precious-Metal Treasury",
     businessDescription:
       "Build and manage your business reserves with physical gold, silver and platinum across supported currencies through one global account.",
+    goldTitle: "Buy Physical Gold | GoldCitizens",
+    goldDescription:
+      "Discover physical gold with GoldCitizens. Build your personal collection or explore gold as part of your business reserves.",
   },
   nav: {
     primaryAria: "Primary",
@@ -519,6 +522,177 @@ export const en: Translations = {
       environmental: "Environmental Policy",
       slavery: "Modern Slavery Statement",
       disclaimer: "Disclaimer",
+    },
+  },
+  buyGold: {
+    hero: {
+      sectionAria: "Buy physical gold with GoldCitizens",
+      eyebrow: "GOLD. TANGIBLE VALUE.",
+      heading: "A Timeless Asset. A More Meaningful Way to Hold Wealth.",
+      description:
+        "Discover physical gold with GoldCitizens. Build your personal collection or explore gold as part of your business reserves.",
+      primaryCta: "Buy Gold",
+      secondaryCta: "Explore Business Gold",
+    },
+    whyOwnGold: {
+      imageAlt: "Natural golden nuggets resting on dark textured slate stone",
+      eyebrow: "WHY OWN GOLD?",
+      heading: "More Than a Precious Metal.",
+      description:
+        "For centuries, gold has been valued around the world as a store of value. It is scarce, globally recognised and widely held as a way to diversify wealth over time. Many individuals and businesses choose physical gold as part of a long-term wealth strategy.",
+      benefitsAria: "Key benefits of owning gold",
+      benefits: {
+        storeOfValue: {
+          title: "A recognised store of value",
+          description: "A proven history across generations.",
+        },
+        scarceAsset: {
+          title: "A scarce, tangible asset",
+          description: "Limited supply and enduring demand.",
+        },
+        wealthDiversifier: {
+          title: "A diversifier for your wealth",
+          description: "A complementary part of a broader strategy.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "GOLD FOR EVERY KIND OF AMBITION",
+      heading: "Personal and Business Solutions for Physical Gold.",
+      description:
+        "Whether you're building personal wealth or managing business reserves, GoldCitizens makes it simple to buy and own physical gold.",
+      personal: {
+        eyebrow: "For Individuals",
+        heading: "Build Your Gold Collection.",
+        description:
+          "Buy gold at your own pace and work towards your personal savings goals.",
+        cta: "Explore Personal Gold",
+      },
+      business: {
+        eyebrow: "For Businesses",
+        heading: "Make Gold Part of Your Business Reserves.",
+        description:
+          "Explore holding physical gold as part of a broader treasury strategy.",
+        cta: "Explore Business Gold",
+      },
+    },
+    chooseGold: {
+      imageAlt:
+        "Investment-grade cast gold bullion bar resting on dark textured slate",
+      eyebrow: "CHOOSE HOW MUCH GOLD TO OWN",
+      heading: "Start With What Works for You.",
+      description:
+        "Buy high-quality, investment-grade gold bullion from trusted, LBMA-certified refiners. Choose from a range of products and weights to suit your goals and budget.",
+      featuresAria: "Gold buying highlights",
+      features: {
+        bullionBars: {
+          title: "Gold bullion bars",
+          description: "Investment-grade gold",
+        },
+        lbmaRefiners: {
+          title: "LBMA-certified refiners",
+          description: "Globally recognised standards",
+        },
+        transparentPricing: {
+          title: "Transparent pricing",
+          description: "Clear, up-to-date market prices",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt:
+        "Stacked 1000g fine gold bullion bars in warm dark vault lighting",
+      eyebrow: "REAL GOLD. RESPONSIBLE STORAGE.",
+      heading: "Your Gold Deserves a Secure Home.",
+      description:
+        "Your gold is held as physical bullion with robust security and custody arrangements. We work with trusted, professional storage partners to keep your gold safe, insured and properly documented.",
+      benefitsAria: "Gold storage protections",
+      benefits: {
+        secureStorage: {
+          title: "Secure storage",
+          description: "Held in professional, high-security vaults.",
+        },
+        insuranceCover: {
+          title: "Insurance cover",
+          description: "Protected throughout storage.",
+        },
+        clearDocumentation: {
+          title: "Clear documentation",
+          description: "Ownership records for your holdings.",
+        },
+      },
+    },
+    quality: {
+      imageAlt:
+        "Two stacked piles of fine gold bullion bars illuminated in warm light",
+      eyebrow: "QUALITY YOU CAN UNDERSTAND",
+      heading: "Know Exactly What You’re Buying.",
+      description:
+        "We offer high-purity gold from reputable, LBMA-certified refiners, with clear product information and full transparency so you can buy with confidence.",
+      listAria: "Gold quality and transparency standards",
+      checklist: [
+        "High purity (999.9 fine gold)",
+        "Trusted, LBMA-certified refiners",
+        "Clear product specifications",
+        "Authenticity and ownership records",
+        "Transparent, real-time pricing",
+      ],
+    },
+    faq: {
+      eyebrow: "FREQUENTLY ASKED QUESTIONS",
+      heading: "Common Questions About Buying Gold.",
+      description:
+        "Get clear answers to some of the most common questions about buying and owning physical gold.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "How do I buy gold with GoldCitizens?",
+          answer:
+            "Choose your preferred gold bullion and complete your purchase through your GoldCitizens account. Your investment gives you access to physical gold ownership with transparent pricing and a straightforward buying experience.",
+        },
+        {
+          id: "small-amount",
+          question: "Can I start with a small amount?",
+          answer:
+            "Yes. You can begin with what you can, buy physical gold in quantities and weights that suit your goals and budget, and build your collection gradually over time.",
+        },
+        {
+          id: "fine-gold-9999",
+          question: "What does 999.9 fine gold mean?",
+          answer:
+            "999.9 fine gold refers to high-purity, investment-grade gold bullion (99.99% pure) sourced from trusted, LBMA-certified refiners meeting globally recognised quality and purity standards.",
+        },
+        {
+          id: "storage",
+          question: "How is my gold stored?",
+          answer:
+            "Your gold is transported through secure, insured arrangements and stored in professionally managed, high-security vault facilities with insurance cover and clear ownership records for your holdings.",
+        },
+        {
+          id: "business-gold",
+          question: "Can businesses buy gold?",
+          answer:
+            "Yes. GoldCitizens offers Business Accounts for organisations looking to build and manage physical gold reserves alongside supported currencies as part of a broader treasury strategy.",
+        },
+        {
+          id: "sell-gold",
+          question: "Can I sell my gold in the future?",
+          answer:
+            "Yes. You can monitor your precious metals portfolio from your GoldCitizens account, sell when you choose, or request delivery of your physical gold.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Are gold prices fixed?",
+          answer:
+            "No. Precious metal prices rise and fall with live market movements. GoldCitizens displays clear, regularly updated real-time market pricing so you can view current values with full transparency.",
+        },
+        {
+          id: "fees",
+          question: "What fees apply?",
+          answer:
+            "Any applicable pricing, product or storage fees are clearly shown before you complete a purchase or manage your holdings in your GoldCitizens account.",
+        },
+      ],
     },
   },
 };

@@ -8,6 +8,9 @@ export const de: Translations = {
     businessTitle: "GoldCitizens Business — Globale Edelmetall-Treasury",
     businessDescription:
       "Bauen Sie Unternehmensreserven mit physischem Gold, Silber und Platin über mehrere Währungen in einem globalen Konto auf.",
+    goldTitle: "Physisches Gold kaufen | GoldCitizens",
+    goldDescription:
+      "Entdecken Sie physisches Gold mit GoldCitizens. Bauen Sie Ihre persönliche Sammlung auf oder nutzen Sie Gold für Ihre Unternehmensreserven.",
   },
   nav: {
     primaryAria: "Hauptnavigation",
@@ -518,6 +521,174 @@ export const de: Translations = {
       environmental: "Umweltrichtlinie",
       slavery: "Erklärung zu moderner Sklaverei",
       disclaimer: "Haftungsausschluss",
+    },
+  },
+  buyGold: {
+    hero: {
+      sectionAria: "Physisches Gold bei GoldCitizens kaufen",
+      eyebrow: "GOLD. GREIFBARER WERT.",
+      heading: "Ein zeitloser Vermögenswert. Eine bedeutungsvollere Art, Wohlstand zu halten.",
+      description:
+        "Entdecken Sie physisches Gold mit GoldCitizens. Bauen Sie Ihre persönliche Sammlung auf oder nutzen Sie Gold als Teil Ihrer Unternehmensreserven.",
+      primaryCta: "Gold kaufen",
+      secondaryCta: "Unternehmensgold entdecken",
+    },
+    whyOwnGold: {
+      imageAlt: "Natürliche Goldnuggets auf dunklem Schieferstein",
+      eyebrow: "WARUM GOLD BESITZEN?",
+      heading: "Mehr als ein Edelmetall.",
+      description:
+        "Seit Jahrhunderten wird Gold weltweit als Wertaufbewahrungsmittel geschätzt. Es ist knapp, global anerkannt und wird genutzt, um Vermögen langfristig zu diversifizieren. Viele Privatpersonen und Unternehmen wählen physisches Gold als Teil ihrer Vermögensstrategie.",
+      benefitsAria: "Wichtige Vorteile von Goldbesitz",
+      benefits: {
+        storeOfValue: {
+          title: "Ein anerkannter Wertspeicher",
+          description: "Bewährte Geschichte über Generationen hinweg.",
+        },
+        scarceAsset: {
+          title: "Ein knappes, greifbares Gut",
+          description: "Begrenztes Angebot und dauerhafte Nachfrage.",
+        },
+        wealthDiversifier: {
+          title: "Ein Diversifizierer für Ihr Vermögen",
+          description: "Eine sinnvolle Ergänzung einer breiteren Strategie.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "GOLD FÜR JEDES ZIEL",
+      heading: "Privat- und Geschäftslösungen für physisches Gold.",
+      description:
+        "Ob Sie privates Vermögen aufbauen oder Unternehmensreserven verwalten – mit GoldCitizens kaufen und besitzen Sie physisches Gold ganz einfach.",
+      personal: {
+        eyebrow: "Für Privatpersonen",
+        heading: "Bauen Sie Ihre Goldsammlung auf.",
+        description:
+          "Kaufen Sie Gold in Ihrem eigenen Tempo und arbeiten Sie auf Ihre persönlichen Sparziele hin.",
+        cta: "Privates Gold entdecken",
+      },
+      business: {
+        eyebrow: "Für Unternehmen",
+        heading: "Machen Sie Gold zum Teil Ihrer Unternehmensreserven.",
+        description:
+          "Nutzen Sie physisches Gold als Baustein einer breiteren Treasury-Strategie.",
+        cta: "Unternehmensgold entdecken",
+      },
+    },
+    chooseGold: {
+      imageAlt: "Gegossener Anlage-Goldbarren auf dunklem Schiefer",
+      eyebrow: "WÄHLEN SIE IHRE GOLDMENGE",
+      heading: "Beginnen Sie so, wie es zu Ihnen passt.",
+      description:
+        "Kaufen Sie hochwertiges Anlagegold von vertrauenswürdigen, LBMA-zertifizierten Scheideanstalten. Wählen Sie aus verschiedenen Produkten und Gewichten passend zu Ihren Zielen und Ihrem Budget.",
+      featuresAria: "Highlights beim Goldkauf",
+      features: {
+        bullionBars: {
+          title: "Goldbarren",
+          description: "Gold in Anlagequalität",
+        },
+        lbmaRefiners: {
+          title: "LBMA-zertifizierte Raffinerien",
+          description: "Weltweit anerkannte Standards",
+        },
+        transparentPricing: {
+          title: "Transparente Preise",
+          description: "Klare, aktuelle Marktpreise",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt: "Gestapelte 1000-g-Feingoldbarren in warm beleuchtetem Tresorraum",
+      eyebrow: "ECHTES GOLD. VERANTWORTUNGSVOLLE LAGERUNG.",
+      heading: "Ihr Gold verdient ein sicheres Zuhause.",
+      description:
+        "Ihr Gold wird als physisches Edelmetall mit robusten Sicherheits- und Verwahrungsstrukturen gehalten. Wir arbeiten mit professionellen Lagerpartnern zusammen, damit Ihr Gold sicher, versichert und sauber dokumentiert bleibt.",
+      benefitsAria: "Vorteile der Goldlagerung",
+      benefits: {
+        secureStorage: {
+          title: "Sichere Lagerung",
+          description: "Verwahrt in professionellen Hochsicherheitstresoren.",
+        },
+        insuranceCover: {
+          title: "Versicherungsschutz",
+          description: "Während der gesamten Lagerung geschützt.",
+        },
+        clearDocumentation: {
+          title: "Klare Dokumentation",
+          description: "Eigentumsnachweise für Ihre Bestände.",
+        },
+      },
+    },
+    quality: {
+      imageAlt: "Zwei Stapel reiner Goldbarren in warmem Licht",
+      eyebrow: "QUALITÄT, DIE MAN VERSTEHT",
+      heading: "Wissen Sie genau, was Sie kaufen.",
+      description:
+        "Wir bieten hochreines Gold von renommierten, LBMA-zertifizierten Raffinerien – mit klaren Produktangaben und voller Transparenz für einen sicheren Kauf.",
+      listAria: "Qualitäts- und Transparenzstandards für Gold",
+      checklist: [
+        "Hohe Reinheit (999,9 Feingold)",
+        "Vertrauenswürdige, LBMA-zertifizierte Raffinerien",
+        "Klare Produktspezifikationen",
+        "Echtheits- und Eigentumsnachweise",
+        "Transparente Echtzeitpreise",
+      ],
+    },
+    faq: {
+      eyebrow: "HÄUFIG GESTELLTE FRAGEN",
+      heading: "Häufige Fragen zum Goldkauf.",
+      description:
+        "Erhalten Sie klare Antworten auf die wichtigsten Fragen rund um den Kauf und Besitz von physischem Gold.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "Wie kaufe ich Gold bei GoldCitizens?",
+          answer:
+            "Wählen Sie Ihr bevorzugtes Goldbullion aus und schließen Sie den Kauf über Ihr GoldCitizens-Konto ab. So erhalten Sie physisches Eigentum mit transparenten Preisen und einem unkomplizierten Kaufprozess.",
+        },
+        {
+          id: "small-amount",
+          question: "Kann ich mit einem kleinen Betrag starten?",
+          answer:
+            "Ja. Sie können nach Ihren Möglichkeiten beginnen, physisches Gold in Mengen und Gewichten passend zu Ihren Zielen und Ihrem Budget kaufen und Ihren Bestand schrittweise aufbauen.",
+        },
+        {
+          id: "fine-gold-9999",
+          question: "Was bedeutet 999,9 Feingold?",
+          answer:
+            "999,9 Feingold steht für hochreines Anlagegold (99,99 % Reinheit) von vertrauenswürdigen, LBMA-zertifizierten Raffinerien nach weltweit anerkannten Qualitätsstandards.",
+        },
+        {
+          id: "storage",
+          question: "Wie wird mein Gold gelagert?",
+          answer:
+            "Ihr Gold wird über sichere, versicherte Abläufe transportiert und in professionell verwalteten Hochsicherheitstresoren mit Versicherungsschutz und klaren Eigentumsnachweisen gelagert.",
+        },
+        {
+          id: "business-gold",
+          question: "Können auch Unternehmen Gold kaufen?",
+          answer:
+            "Ja. GoldCitizens bietet Geschäftskonten für Unternehmen an, die physische Goldreserven gemeinsam mit unterstützten Währungen im Rahmen ihrer Treasury-Strategie aufbauen und verwalten möchten.",
+        },
+        {
+          id: "sell-gold",
+          question: "Kann ich mein Gold in Zukunft verkaufen?",
+          answer:
+            "Ja. Sie können Ihren Edelmetallbestand in Ihrem GoldCitizens-Konto verfolgen, jederzeit verkaufen oder die Auslieferung Ihres physischen Goldes anfordern.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Sind die Goldpreise festgelegt?",
+          answer:
+            "Nein. Edelmetallpreise steigen und fallen mit dem aktuellen Marktgeschehen. GoldCitizens zeigt klare, regelmäßig aktualisierte Echtzeit-Marktpreise für volle Transparenz.",
+        },
+        {
+          id: "fees",
+          question: "Welche Gebühren fallen an?",
+          answer:
+            "Alle anfallenden Preis-, Produkt- oder Lagergebühren werden klar angezeigt, bevor Sie einen Kauf abschließen oder Ihre Bestände in Ihrem GoldCitizens-Konto verwalten.",
+        },
+      ],
     },
   },
 };
