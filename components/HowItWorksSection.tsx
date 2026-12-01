@@ -19,8 +19,13 @@ const HOW_STEPS: ReadonlyArray<{ id: StepId; image: StaticImageData }> = [
   { id: "03", image: step3DashboardImg },
 ];
 
-export default function HowItWorksSection() {
+export default function HowItWorksSection({
+  variant = "gold",
+}: {
+  variant?: "gold" | "silver";
+}) {
   const { t } = useLanguage();
+  const sectionCopy = variant === "silver" ? t.buySilver.howItWorks : t.howItWorks;
   const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<Array<HTMLElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -108,11 +113,11 @@ export default function HowItWorksSection() {
       <div className="how-inner">
         <div className="how-layout">
           {/* Left Column — Sticky Get Started Panel */}
-          <aside className="how-left-col" aria-label={t.howItWorks.promoAria}>
+          <aside className="how-left-col" aria-label={sectionCopy.promoAria}>
             <div className="how-promo-card">
               <Image
                 src={bullBearImg}
-                alt={t.howItWorks.promoAlt}
+                alt={sectionCopy.promoAlt}
                 fill
                 placeholder="blur"
                 sizes="(min-width: 1024px) 32vw, (min-width: 768px) 88vw, 94vw"
@@ -122,9 +127,9 @@ export default function HowItWorksSection() {
               <div className="how-promo-glow" aria-hidden="true" />
 
               <div className="how-promo-copy">
-                <span className="how-eyebrow">{t.howItWorks.promoEyebrow}</span>
-                <h3 className="how-promo-heading">{t.howItWorks.promoHeading}</h3>
-                <p className="how-promo-desc">{t.howItWorks.promoDescription}</p>
+                <span className="how-eyebrow">{sectionCopy.promoEyebrow}</span>
+                <h3 className="how-promo-heading">{sectionCopy.promoHeading}</h3>
+                <p className="how-promo-desc">{sectionCopy.promoDescription}</p>
               </div>
 
               <div className="how-promo-footer">
@@ -133,7 +138,7 @@ export default function HowItWorksSection() {
                   prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
                   className="btn how-cta"
                 >
-                  <span className="btn-label">{t.howItWorks.promoCta}</span>
+                  <span className="btn-label">{sectionCopy.promoCta}</span>
                   <span className="btn-arrow" aria-hidden="true">
                     →
                   </span>
@@ -145,18 +150,18 @@ export default function HowItWorksSection() {
           {/* Right Column — Intro + Scroll-Driven Steps */}
           <div className="how-right-col">
             <header className="how-header">
-              <span className="how-eyebrow">{t.howItWorks.eyebrow}</span>
+              <span className="how-eyebrow">{sectionCopy.eyebrow}</span>
               <h2 id="how-it-works-heading" className="how-heading">
-                {t.howItWorks.heading}
+                {sectionCopy.heading}
               </h2>
-              <p className="how-subtitle">{t.howItWorks.subtitle}</p>
+              <p className="how-subtitle">{sectionCopy.subtitle}</p>
             </header>
 
             <ol className="how-steps">
               {HOW_STEPS.map((step, idx) => {
                 const isActive = activeIndex === idx;
                 const isRevealed = revealed[idx];
-                const copy = t.howItWorks.steps[step.id];
+                const copy = sectionCopy.steps[step.id];
                 return (
                   <li
                     key={step.id}
@@ -170,7 +175,7 @@ export default function HowItWorksSection() {
                   >
                     <div className="how-step-meta">
                       <span className="how-step-badge">
-                        {t.howItWorks.stepBadgePrefix} {copy.number}
+                        {sectionCopy.stepBadgePrefix} {copy.number}
                       </span>
                       <span className="how-step-kicker">{copy.label}</span>
                     </div>

@@ -709,5 +709,180 @@ export const en: Translations = {
       primaryCta: "Buy Silver Now",
       secondaryCta: "Explore Solutions",
     },
+    whySilver: {
+      imageAlt: "Natural raw silver ore specimen resting on dark textured stone",
+      eyebrow: "WHY SILVER?",
+      heading: "A Strategic Asset for Today and Tomorrow.",
+      description:
+        "Silver is a versatile, globally traded precious metal with strong industrial demand and long-term investment potential.",
+      benefitsAria: "Key benefits of owning silver",
+      benefits: {
+        storeOfValue: {
+          title: "A tangible store of value",
+          description: "Own a physical asset with real, lasting value.",
+        },
+        growingDemand: {
+          title: "High and growing demand",
+          description: "Used in industry, technology and clean energy.",
+        },
+        portfolioAddition: {
+          title: "A smart portfolio addition",
+          description: "A cost-effective way to diversify your wealth.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "SOLUTIONS FOR EVERY INVESTOR",
+      heading: "Silver for Individuals and Businesses.",
+      description:
+        "Whether you're building personal wealth or managing corporate reserves, GoldCitizens makes it simple to buy, own and store physical silver.",
+      personal: {
+        eyebrow: "For Individuals",
+        heading: "Build and Protect Your Wealth.",
+        description:
+          "Buy silver bullion at competitive prices, with secure storage and full ownership records.",
+        cta: "Buy Silver for Personal Use",
+      },
+      business: {
+        eyebrow: "For Businesses",
+        heading: "A Strategic Asset for Your Business.",
+        description:
+          "Acquire and manage physical silver as part of your treasury, hedging or long-term investment strategy.",
+        cta: "Buy Silver for Business",
+      },
+    },
+    chooseSilver: {
+      imageAlt: "Stacked 999.9 fine silver bullion bars in close-up lighting",
+      eyebrow: "WHAT YOU CAN BUY",
+      heading: "Investment-Grade Silver Bullion.",
+      description:
+        "Choose from a range of high-purity silver products, sourced from reputable, LBMA-accredited refiners.",
+      featuresAria: "Silver product highlights",
+      features: {
+        silverBars: {
+          title: "Silver bars",
+          description: "High-purity bullion in multiple sizes.",
+        },
+        silverCoins: {
+          title: "Silver coins",
+          description: "Globally recognised and liquid.",
+        },
+        lbmaQuality: {
+          title: "LBMA-quality",
+          description: "Meets strict international standards.",
+        },
+      },
+    },
+    howItWorks: {
+      promoAria: "Start investing in silver with GoldCitizens",
+      promoEyebrow: "YOUR WEALTH, MADE SIMPLE",
+      promoHeading: "Ready to own your next opportunity?",
+      promoDescription:
+        "Take control of your precious metals journey. Buy, secure and manage your physical silver with GoldCitizens.",
+      promoCta: "Start Investing",
+      promoAlt: "Sculpted golden bull and bear illustration with rising golden candlestick bars",
+      eyebrow: "HOW IT WORKS",
+      heading: "From your first purchase to lasting ownership.",
+      subtitle: "A simpler way to buy, secure and manage physical precious metals.",
+      stepBadgePrefix: "STEP",
+      steps: {
+        "01": {
+          number: "01",
+          label: "Buy Physical Bullion",
+          title: "Own Silver, Made Simple.",
+          description:
+            "Choose your preferred silver bullion and complete your purchase through your GoldCitizens account. Your investment gives you access to physical silver ownership with transparent pricing and a straightforward buying experience.",
+          alt: "GoldCitizens online bullion ordering interface displaying Silver, Gold, and Platinum bars beside physical bullion bars",
+        },
+        "02": {
+          number: "02",
+          label: "Secure Vault Storage",
+          title: "Secure Storage, Without the Worry",
+          description:
+            "Your silver is transported through secure, insured arrangements and stored in professionally managed vault facilities. Your holdings are protected while your ownership remains recorded and accessible.",
+          alt: "GoldCitizens armoured transport team transferring precious metals cases into an open high-security vault",
+        },
+        "03": {
+          number: "03",
+          label: "Manage Your Silver",
+          title: "Your Silver, Your Control",
+          description:
+            "Keep track of your precious metals portfolio from one place. Monitor your holdings, sell when you choose or request delivery of your physical silver, all through your GoldCitizens account.",
+          alt: "GoldCitizens digital portfolio dashboard showing live holdings value, market chart, and buy, sell, or delivery controls",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt: "Investment-grade cast silver bullion bars arranged on dark metallic surface",
+      eyebrow: "SECURE. INSURED. TRACEABLE.",
+      heading: "Your Silver, Protected.",
+      description:
+        "Your silver is held with robust security, full insurance and clear ownership records.",
+      benefitsAria: "Silver storage protections",
+      benefits: {
+        secureStorage: {
+          title: "Secure storage",
+          description: "In professional, high-security vaults.",
+        },
+        insuranceCover: {
+          title: "Insurance cover",
+          description: "Protected throughout storage.",
+        },
+        transparentRecords: {
+          title: "Transparent records",
+          description: "Full ownership and transaction history.",
+        },
+      },
+    },
+    faq: {
+      eyebrow: "FREQUENTLY ASKED QUESTIONS",
+      heading: "Common Questions About Buying Silver.",
+      description:
+        "Get clear answers to some of the most common questions about buying and owning physical silver.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "How do I buy silver with GoldCitizens?",
+          answer:
+            "Choose your preferred silver bullion and complete your purchase through your GoldCitizens account. Your investment gives you access to physical silver ownership with transparent pricing and a straightforward buying experience.",
+        },
+        {
+          id: "business-silver",
+          question: "Can I buy silver for my business?",
+          answer:
+            "Yes. GoldCitizens offers Business Accounts for organisations looking to build and manage physical silver reserves alongside supported currencies as part of a treasury, hedging or long-term strategy.",
+        },
+        {
+          id: "purity",
+          question: "What purity is your silver?",
+          answer:
+            "We offer high-purity, investment-grade 999.9 fine silver bullion (bars and coins) sourced from reputable, LBMA-accredited refiners meeting strict international quality and purity standards.",
+        },
+        {
+          id: "storage",
+          question: "How is my silver stored?",
+          answer:
+            "Your silver is transported through secure, insured arrangements and stored in professionally managed, high-security vault facilities with insurance cover and transparent ownership and transaction records.",
+        },
+        {
+          id: "delivery",
+          question: "Can I take physical delivery?",
+          answer:
+            "Yes. You can monitor your precious metals portfolio from your GoldCitizens account, sell when you choose, or request delivery of your physical silver directly through your account.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Are silver prices fixed?",
+          answer:
+            "No. Precious metal prices rise and fall with live market movements. GoldCitizens displays clear, regularly updated real-time market pricing so you can view current values with full transparency.",
+        },
+        {
+          id: "fees",
+          question: "What fees apply?",
+          answer:
+            "Any applicable pricing, product or storage fees are clearly shown before you complete a purchase or manage your holdings in your GoldCitizens account.",
+        },
+      ],
+    },
   },
 };

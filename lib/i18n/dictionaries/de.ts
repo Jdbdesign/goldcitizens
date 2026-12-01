@@ -705,5 +705,180 @@ export const de: Translations = {
       primaryCta: "Jetzt Silber kaufen",
       secondaryCta: "Lösungen entdecken",
     },
+    whySilver: {
+      imageAlt: "Natürliches Silbererz-Fragment auf dunklem Stein",
+      eyebrow: "WARUM SILBER?",
+      heading: "Ein strategischer Vermögenswert für heute und morgen.",
+      description:
+        "Silber ist ein vielseitiges, weltweit gehandeltes Edelmetall mit starker industrieller Nachfrage und langfristigem Anlagepotenzial.",
+      benefitsAria: "Wichtigste Vorteile von Silberbesitz",
+      benefits: {
+        storeOfValue: {
+          title: "Ein greifbarer Wertspeicher",
+          description: "Besitzen Sie einen physischen Vermögenswert mit echtem, bleibendem Wert.",
+        },
+        growingDemand: {
+          title: "Hohe und wachsende Nachfrage",
+          description: "Gefragt in Industrie, Technologie und sauberer Energie.",
+        },
+        portfolioAddition: {
+          title: "Eine kluge Portfolioergänzung",
+          description: "Eine kosteneffiziente Möglichkeit zur Vermögensstreuung.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "LÖSUNGEN FÜR JEDEN ANLEGER",
+      heading: "Silber für Privatpersonen und Unternehmen.",
+      description:
+        "Ob Sie privates Vermögen aufbauen oder Unternehmensreserven verwalten – GoldCitizens macht den Kauf, Besitz und die sichere Lagerung von physischem Silber einfach.",
+      personal: {
+        eyebrow: "Für Privatpersonen",
+        heading: "Vermögen aufbauen und schützen.",
+        description:
+          "Kaufen Sie Silberbullion zu wettbewerbsfähigen Preisen mit sicherer Lagerung und vollständigen Eigentumsnachweisen.",
+        cta: "Silber privat kaufen",
+      },
+      business: {
+        eyebrow: "Für Unternehmen",
+        heading: "Ein strategischer Vermögenswert für Ihr Unternehmen.",
+        description:
+          "Erwerben und verwalten Sie physisches Silber als Teil Ihrer Treasury-, Absicherungs- oder langfristigen Anlagestrategie.",
+        cta: "Silber für Unternehmen kaufen",
+      },
+    },
+    chooseSilver: {
+      imageAlt: "Gestapelte 999,9 Feinsilberbarren in Nahaufnahme",
+      eyebrow: "WAS SIE KAUFEN KÖNNEN",
+      heading: "Anlagesilber in Investmentqualität.",
+      description:
+        "Wählen Sie aus einer Vielzahl hochreiner Silberprodukte von renommierten, LBMA-akkreditierten Raffinerien.",
+      featuresAria: "Highlights der Silberprodukte",
+      features: {
+        silverBars: {
+          title: "Silberbarren",
+          description: "Hochreines Anlagebullion in mehreren Größen.",
+        },
+        silverCoins: {
+          title: "Silbermünzen",
+          description: "Weltweit anerkannt und liquide.",
+        },
+        lbmaQuality: {
+          title: "LBMA-Qualität",
+          description: "Erfüllt strenge internationale Standards.",
+        },
+      },
+    },
+    howItWorks: {
+      promoAria: "Mit GoldCitizens in Silber investieren",
+      promoEyebrow: "IHR VERMÖGEN, GANZ EINFACH",
+      promoHeading: "Bereit für Ihre nächste Chance?",
+      promoDescription:
+        "Übernehmen Sie die Kontrolle über Ihre Edelmetallanlage – kaufen, sichern und verwalten Sie physisches Silber mit GoldCitizens.",
+      promoCta: "Jetzt investieren",
+      promoAlt: "Skulpturale goldene Stier- und Bär-Illustration mit steigenden Kerzenchart-Balken",
+      eyebrow: "SO FUNKTIONIERT ES",
+      heading: "Vom ersten Kauf bis zum dauerhaften Eigentum.",
+      subtitle: "Ein einfacher Weg, physische Edelmetalle zu kaufen, zu sichern und zu verwalten.",
+      stepBadgePrefix: "SCHRITT",
+      steps: {
+        "01": {
+          number: "01",
+          label: "Physische Barren kaufen",
+          title: "Silberbesitz leicht gemacht.",
+          description:
+            "Wählen Sie Ihr gewünschtes Silberbullion und schließen Sie den Kauf direkt über Ihr GoldCitizens-Konto zu transparenten Preisen ab.",
+          alt: "GoldCitizens-Bestelloberfläche für Silber-, Gold- und Platinbarren",
+        },
+        "02": {
+          number: "02",
+          label: "Sichere Tresorlagerung",
+          title: "Sorgenfreie Aufbewahrung",
+          description:
+            "Ihr Silber wird versichert transportiert und in professionell verwalteten Tresoranlagen aufbewahrt – vollständig dokumentiert.",
+          alt: "Sicherheitstransport bringt Edelmetallkoffer in einen Hochsicherheitstresor",
+        },
+        "03": {
+          number: "03",
+          label: "Ihr Silber verwalten",
+          title: "Ihr Silber, Ihre Kontrolle",
+          description:
+            "Behalten Sie Ihr Edelmetallportfolio jederzeit im Blick, verkaufen Sie flexibel oder fordern Sie eine physische Auslieferung Ihres Silbers an.",
+          alt: "Digitales GoldCitizens-Dashboard mit aktuellem Depotwert und Verkaufs- oder Lieferoptionen",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt: "Gegossene Investment-Silberbarren auf einer dunklen Metalloberfläche",
+      eyebrow: "SICHER. VERSICHERT. NACHVOLLZIEHBAR.",
+      heading: "Ihr Silber, geschützt.",
+      description:
+        "Ihr Silber wird mit strenger Sicherheit, vollständigem Versicherungsschutz und klaren Eigentumsnachweisen verwahrt.",
+      benefitsAria: "Schutzmaßnahmen für Ihre Silberlagerung",
+      benefits: {
+        secureStorage: {
+          title: "Sichere Lagerung",
+          description: "In professionellen Hochsicherheitstresoren.",
+        },
+        insuranceCover: {
+          title: "Versicherungsschutz",
+          description: "Während der gesamten Lagerung geschützt.",
+        },
+        transparentRecords: {
+          title: "Transparente Nachweise",
+          description: "Vollständige Eigentums- und Transaktionshistorie.",
+        },
+      },
+    },
+    faq: {
+      eyebrow: "HÄUFIG GESTELLTE FRAGEN",
+      heading: "Häufige Fragen zum Silberkauf.",
+      description:
+        "Erhalten Sie klare Antworten auf die wichtigsten Fragen rund um den Kauf und Besitz von physischem Silber.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "Wie kaufe ich Silber bei GoldCitizens?",
+          answer:
+            "Wählen Sie Ihr bevorzugtes Silberbullion aus und schließen Sie den Kauf über Ihr GoldCitizens-Konto ab. So erhalten Sie physisches Eigentum mit transparenten Preisen und einem unkomplizierten Kaufprozess.",
+        },
+        {
+          id: "business-silver",
+          question: "Kann ich Silber für mein Unternehmen kaufen?",
+          answer:
+            "Ja. GoldCitizens bietet Geschäftskonten für Unternehmen, die physische Silberreserven neben unterstützten Währungen als Teil ihrer Treasury-, Absicherungs- oder langfristigen Anlagestrategie aufbauen möchten.",
+        },
+        {
+          id: "purity",
+          question: "Welche Reinheit hat Ihr Silber?",
+          answer:
+            "Wir bieten hochreines Anlagesilber mit 999,9 Feinheit (Barren und Münzen) von renommierten, LBMA-akkreditierten Raffinerien nach strengen internationalen Qualitätsstandards.",
+        },
+        {
+          id: "storage",
+          question: "Wie wird mein Silber gelagert?",
+          answer:
+            "Ihr Silber wird über versicherte Transporte bewegt und in professionell verwalteten Hochsicherheitstresoren mit vollem Versicherungsschutz sowie klaren Eigentums- und Transaktionsnachweisen gelagert.",
+        },
+        {
+          id: "delivery",
+          question: "Kann ich eine physische Auslieferung anfordern?",
+          answer:
+            "Ja. Sie können Ihr Edelmetallportfolio in Ihrem GoldCitizens-Konto verfolgen, jederzeit verkaufen oder die physische Auslieferung Ihres Silbers direkt über Ihr Konto anfordern.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Sind die Silberpreise festgelegt?",
+          answer:
+            "Nein. Edelmetallpreise steigen und fallen mit dem aktuellen Marktgeschehen. GoldCitizens zeigt klare, regelmäßig aktualisierte Echtzeit-Marktpreise für volle Transparenz.",
+        },
+        {
+          id: "fees",
+          question: "Welche Gebühren fallen an?",
+          answer:
+            "Alle anfallenden Preis-, Produkt- oder Lagergebühren werden klar angezeigt, bevor Sie einen Kauf abschließen oder Ihre Bestände in Ihrem GoldCitizens-Konto verwalten.",
+        },
+      ],
+    },
   },
 };

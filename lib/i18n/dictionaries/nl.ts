@@ -708,5 +708,180 @@ export const nl: Translations = {
       primaryCta: "Koop nu zilver",
       secondaryCta: "Oplossingen verkennen",
     },
+    whySilver: {
+      imageAlt: "Natuurlijk zilvererts op donkere steen met textuur",
+      eyebrow: "WAAROM ZILVER?",
+      heading: "Een strategisch bezit voor vandaag en morgen.",
+      description:
+        "Zilver is een veelzijdig, wereldwijd verhandeld edelmetaal met sterke industriële vraag en langdurig investeringspotentieel.",
+      benefitsAria: "Belangrijkste voordelen van zilverbezit",
+      benefits: {
+        storeOfValue: {
+          title: "Een tastbare waardeopslag",
+          description: "Bezit een fysiek bezit met echte, blijvende waarde.",
+        },
+        growingDemand: {
+          title: "Hoge en groeiende vraag",
+          description: "Gebruikt in industrie, technologie en schone energie.",
+        },
+        portfolioAddition: {
+          title: "Een slimme aanvulling op uw portefeuille",
+          description: "Een kosteneffectieve manier om uw vermogen te spreiden.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "OPLOSSINGEN VOOR ELKE BELEGGER",
+      heading: "Zilver voor particulieren en bedrijven.",
+      description:
+        "Of u nu persoonlijk vermogen opbouwt of zakelijke reserves beheert, GoldCitizens maakt het eenvoudig om fysiek zilver te kopen, te bezitten en op te slaan.",
+      personal: {
+        eyebrow: "Voor particulieren",
+        heading: "Bouw en bescherm uw vermogen.",
+        description:
+          "Koop zilverbaar tegen concurrerende prijzen, met veilige opslag en volledige eigendomsregistratie.",
+        cta: "Zilver privé kopen",
+      },
+      business: {
+        eyebrow: "Voor bedrijven",
+        heading: "Een strategisch bezit voor uw onderneming.",
+        description:
+          "Verwerf en beheer fysiek zilver als onderdeel van uw treasury-, afdekkings- of langetermijninvesteringsstrategie.",
+        cta: "Zilver zakelijk kopen",
+      },
+    },
+    chooseSilver: {
+      imageAlt: "Gestapelde baren van 999,9 fijn zilver in close-up",
+      eyebrow: "WAT U KUNT KOPEN",
+      heading: "Beleggingszilver van topkwaliteit.",
+      description:
+        "Kies uit een reeks zeer zuivere zilverproducten, afkomstig van gerenommeerde, LBMA-geaccrediteerde raffinaderijen.",
+      featuresAria: "Kenmerken van zilverproducten",
+      features: {
+        silverBars: {
+          title: "Zilverbaren",
+          description: "Hoogzuiver edelmetaal in diverse formaten.",
+        },
+        silverCoins: {
+          title: "Zilveren munten",
+          description: "Wereldwijd erkend en goed verhandelbaar.",
+        },
+        lbmaQuality: {
+          title: "LBMA-kwaliteit",
+          description: "Voldoet aan strenge internationale normen.",
+        },
+      },
+    },
+    howItWorks: {
+      promoAria: "Begin met beleggen in zilver bij GoldCitizens",
+      promoEyebrow: "UW VERMOGEN, SIMPEL GEMAAKT",
+      promoHeading: "Klaar voor uw volgende stap?",
+      promoDescription:
+        "Neem de regie over uw edelmetalen: koop, bewaar en beheer uw fysieke zilver met GoldCitizens.",
+      promoCta: "Begin met beleggen",
+      promoAlt: "Gouden stier- en beerillustratie met stijgende koersgrafiek",
+      eyebrow: "HOE HET WERKT",
+      heading: "Van uw eerste aankoop tot blijvend bezit.",
+      subtitle: "Een eenvoudigere manier om fysieke edelmetalen te kopen, beveiligen en beheren.",
+      stepBadgePrefix: "STAP",
+      steps: {
+        "01": {
+          number: "01",
+          label: "Fysieke baren kopen",
+          title: "Eenvoudig zilver bezitten.",
+          description:
+            "Kies uw gewenste zilverbaar en rond uw aankoop eenvoudig af met heldere prijzen via uw GoldCitizens-account.",
+          alt: "Online bestelinterface van GoldCitizens voor zilver-, goud- en platinabaren",
+        },
+        "02": {
+          number: "02",
+          label: "Veilige kluisopslag",
+          title: "Zorgeloze beveiligde opslag",
+          description:
+            "Uw zilver wordt verzekerd vervoerd en opgeslagen in professioneel beheerde kluizen met volledig vastgelegd eigendom.",
+          alt: "Waardetransportteam brengt edelmetalen naar een zwaarbeveiligde kluis",
+        },
+        "03": {
+          number: "03",
+          label: "Beheer uw zilver",
+          title: "Uw zilver, uw controle",
+          description:
+            "Bekijk uw portefeuille in één overzicht, verkoop wanneer u wilt of vraag fysieke levering van uw zilver aan.",
+          alt: "Digitaal GoldCitizens-dashboard met live portefeuillewaarde en handelsopties",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt: "Gegoten beleggingszilverbaren gerangschikt op een donker metalen oppervlak",
+      eyebrow: "VEILIG. VERZEKERD. TRACEERBAAR.",
+      heading: "Uw zilver, beschermd.",
+      description:
+        "Uw zilver wordt aangehouden met sterke beveiliging, volledige verzekering en duidelijke eigendomsregistratie.",
+      benefitsAria: "Bescherming van zilveropslag",
+      benefits: {
+        secureStorage: {
+          title: "Veilige opslag",
+          description: "In professionele, zwaarbeveiligde kluizen.",
+        },
+        insuranceCover: {
+          title: "Verzekeringsdekking",
+          description: "Beschermd gedurende de gehele opslag.",
+        },
+        transparentRecords: {
+          title: "Transparante registratie",
+          description: "Volledige eigendoms- en transactiegeschiedenis.",
+        },
+      },
+    },
+    faq: {
+      eyebrow: "VEELGESTELDE VRAGEN",
+      heading: "Veelgestelde vragen over zilver kopen.",
+      description:
+        "Krijg duidelijke antwoorden op de meest gestelde vragen over het kopen en bezitten van fysiek zilver.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "Hoe koop ik zilver via GoldCitizens?",
+          answer:
+            "Kies uw gewenste zilverproduct en rond uw aankoop af via uw GoldCitizens-account. U krijgt toegang tot fysiek zilverbezit met transparante prijzen en een overzichtelijk aankoopproces.",
+        },
+        {
+          id: "business-silver",
+          question: "Kan ik zilver kopen voor mijn bedrijf?",
+          answer:
+            "Ja. GoldCitizens biedt zakelijke accounts voor organisaties die fysieke zilverreserves willen opbouwen en beheren naast ondersteunde valuta als onderdeel van hun treasury- of langetermijnstrategie.",
+        },
+        {
+          id: "purity",
+          question: "Welke zuiverheid heeft uw zilver?",
+          answer:
+            "Wij bieden hoogzuiver beleggingszilver (999,9 fijn zilver in baren en munten) afkomstig van gerenommeerde, LBMA-geaccrediteerde raffinaderijen die voldoen aan strenge internationale normen.",
+        },
+        {
+          id: "storage",
+          question: "Hoe wordt mijn zilver opgeslagen?",
+          answer:
+            "Uw zilver wordt vervoerd via beveiligde, verzekerde regelingen en opgeslagen in professioneel beheerde, zwaarbeveiligde kluizen met verzekeringsdekking en transparante eigendomsregistratie.",
+        },
+        {
+          id: "delivery",
+          question: "Kan ik kiezen voor fysieke levering?",
+          answer:
+            "Ja. U kunt uw edelmetaalportefeuille volgen via uw GoldCitizens-account, verkopen wanneer u wilt of levering van uw fysieke zilver rechtstreeks aanvragen.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Zijn de zilverprijzen vast?",
+          answer:
+            "Nee. De prijzen van edelmetalen stijgen en dalen mee met live marktbewegingen. GoldCitizens toont duidelijke, regelmatig bijgewerkte realtime marktprijzen met volledige transparantie.",
+        },
+        {
+          id: "fees",
+          question: "Welke kosten zijn van toepassing?",
+          answer:
+            "Alle toepasselijke prijzen, product- en opslagkosten worden duidelijk weergegeven voordat u een aankoop afrondt of uw bezit beheert in uw GoldCitizens-account.",
+        },
+      ],
+    },
   },
 };

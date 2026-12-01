@@ -708,5 +708,180 @@ export const fr: Translations = {
       primaryCta: "Acheter de l'argent",
       secondaryCta: "Découvrir nos solutions",
     },
+    whySilver: {
+      imageAlt: "Spécimen naturel de minerai d'argent sur pierre sombre texturée",
+      eyebrow: "POURQUOI L'ARGENT ?",
+      heading: "Un actif stratégique pour aujourd'hui et demain.",
+      description:
+        "L'argent est un métal précieux polyvalent, échangé dans le monde entier, porté par une forte demande industrielle et un potentiel d'investissement durable.",
+      benefitsAria: "Principaux avantages de la détention d'argent",
+      benefits: {
+        storeOfValue: {
+          title: "Une réserve de valeur tangible",
+          description: "Détenez un actif physique doté d'une valeur réelle et durable.",
+        },
+        growingDemand: {
+          title: "Une demande élevée et croissante",
+          description: "Utilisé dans l'industrie, la technologie et les énergies propres.",
+        },
+        portfolioAddition: {
+          title: "Un ajout judicieux au portefeuille",
+          description: "Une manière accessible de diversifier votre patrimoine.",
+        },
+      },
+    },
+    solutions: {
+      eyebrow: "DES SOLUTIONS POUR CHAQUE INVESTISSEUR",
+      heading: "L'argent pour les particuliers et les entreprises.",
+      description:
+        "Que vous développiez votre patrimoine personnel ou gériez la trésorerie de votre entreprise, GoldCitizens simplifie l'achat, la détention et le stockage d'argent physique.",
+      personal: {
+        eyebrow: "Pour les particuliers",
+        heading: "Constituez et protégez votre patrimoine.",
+        description:
+          "Achetez des lingots d'argent à des prix compétitifs, avec un stockage sécurisé et des titres de propriété complets.",
+        cta: "Acheter pour un usage personnel",
+      },
+      business: {
+        eyebrow: "Pour les entreprises",
+        heading: "Un actif stratégique pour votre entreprise.",
+        description:
+          "Acquérez et gérez de l'argent physique dans le cadre de votre stratégie de trésorerie, de couverture ou d'investissement à long terme.",
+        cta: "Acheter pour votre entreprise",
+      },
+    },
+    chooseSilver: {
+      imageAlt: "Lingots d'argent fin 999,9 empilés en gros plan",
+      eyebrow: "CE QUE VOUS POUVEZ ACHETER",
+      heading: "Lingots et pièces d'argent de qualité investissement.",
+      description:
+        "Choisissez parmi une gamme de produits en argent de haute pureté, issus de raffineurs réputés accrédités par la LBMA.",
+      featuresAria: "Atouts des produits en argent",
+      features: {
+        silverBars: {
+          title: "Lingots d'argent",
+          description: "Argent de haute pureté en plusieurs formats.",
+        },
+        silverCoins: {
+          title: "Pièces d'argent",
+          description: "Reconnues et liquides dans le monde entier.",
+        },
+        lbmaQuality: {
+          title: "Qualité LBMA",
+          description: "Conforme aux normes internationales strictes.",
+        },
+      },
+    },
+    howItWorks: {
+      promoAria: "Commencer à investir dans l'argent avec GoldCitizens",
+      promoEyebrow: "VOTRE PATRIMOINE SIMPLIFIÉ",
+      promoHeading: "Prêt à saisir votre prochaine opportunité ?",
+      promoDescription:
+        "Prenez le contrôle de votre épargne : achetez, sécurisez et gérez votre argent physique avec GoldCitizens.",
+      promoCta: "Commencer à investir",
+      promoAlt: "Taureau et ours sculptés en or avec graphique financier ascendant",
+      eyebrow: "COMMENT ÇA MARCHE",
+      heading: "De votre premier achat à une détention durable.",
+      subtitle: "Une méthode claire pour acheter, protéger et gérer vos métaux physiques.",
+      stepBadgePrefix: "ÉTAPE",
+      steps: {
+        "01": {
+          number: "01",
+          label: "Acheter du physique",
+          title: "L'argent accessible en toute simplicité.",
+          description:
+            "Sélectionnez vos lingots d'argent préférés et finalisez votre achat depuis votre compte GoldCitizens avec des tarifs transparents.",
+          alt: "Interface de commande en ligne GoldCitizens affichant lingots d'argent, d'or et de platine",
+        },
+        "02": {
+          number: "02",
+          label: "Stockage en coffre",
+          title: "Une conservation sans souci",
+          description:
+            "Votre argent est acheminé par transport sécurisé et assuré vers des coffres gérés par des professionnels, avec titres de propriété enregistrés.",
+          alt: "Équipe de transport blindé transférant des métaux précieux vers un coffre sécurisé",
+        },
+        "03": {
+          number: "03",
+          label: "Gérer votre argent",
+          title: "Votre argent, votre liberté",
+          description:
+            "Suivez votre portefeuille à tout moment, vendez quand vous le souhaitez ou demandez la livraison physique de votre argent depuis votre compte.",
+          alt: "Tableau de bord GoldCitizens présentant la valeur en direct et les options de gestion",
+        },
+      },
+    },
+    secureStorage: {
+      imageAlt: "Lingots d'argent coulés de qualité investissement sur surface métallique sombre",
+      eyebrow: "SÉCURISÉ. ASSURÉ. TRAÇABLE.",
+      heading: "Votre argent, protégé.",
+      description:
+        "Votre argent est conservé avec une sécurité renforcée, une assurance complète et des titres de propriété clairs.",
+      benefitsAria: "Protections de stockage de l'argent",
+      benefits: {
+        secureStorage: {
+          title: "Stockage sécurisé",
+          description: "Dans des coffres professionnels haute sécurité.",
+        },
+        insuranceCover: {
+          title: "Couverture d'assurance",
+          description: "Protégé tout au long de sa conservation.",
+        },
+        transparentRecords: {
+          title: "Registres transparents",
+          description: "Historique complet de propriété et de transactions.",
+        },
+      },
+    },
+    faq: {
+      eyebrow: "QUESTIONS FRÉQUENTES",
+      heading: "Questions courantes sur l'achat d'argent.",
+      description:
+        "Obtenez des réponses claires aux questions les plus fréquentes sur l'achat et la détention d'argent physique.",
+      items: [
+        {
+          id: "how-to-buy",
+          question: "Comment acheter de l'argent avec GoldCitizens ?",
+          answer:
+            "Choisissez les lingots ou pièces d'argent de votre choix et finalisez votre achat depuis votre compte GoldCitizens. Vous accédez ainsi à la propriété d'argent physique avec une tarification transparente et fluide.",
+        },
+        {
+          id: "business-silver",
+          question: "Puis-je acheter de l'argent pour mon entreprise ?",
+          answer:
+            "Oui. GoldCitizens propose des comptes Entreprise aux organisations souhaitant constituer et gérer des réserves d'argent physique aux côtés de leurs devises dans le cadre d'une stratégie de trésorerie ou d'investissement à long terme.",
+        },
+        {
+          id: "purity",
+          question: "Quelle est la pureté de votre argent ?",
+          answer:
+            "Nous proposons de l'argent fin 999,9 de qualité investissement (lingots et pièces) issu de raffineurs réputés accrédités par la LBMA répondant aux normes internationales les plus strictes.",
+        },
+        {
+          id: "storage",
+          question: "Comment mon argent est-il conservé ?",
+          answer:
+            "Votre argent est transporté via des circuits sécurisés et assurés, puis conservé dans des coffres haute sécurité gérés par des professionnels, avec assurance complète et registres transparents.",
+        },
+        {
+          id: "delivery",
+          question: "Puis-je demander une livraison physique ?",
+          answer:
+            "Oui. Vous pouvez suivre votre portefeuille de métaux précieux depuis votre compte GoldCitizens, vendre au moment de votre choix ou demander la livraison de votre argent physique.",
+        },
+        {
+          id: "fixed-prices",
+          question: "Les prix de l'argent sont-ils fixes ?",
+          answer:
+            "Non. Les cours des métaux précieux évoluent selon les mouvements du marché en direct. GoldCitizens affiche des prix du marché clairs et actualisés en temps réel en toute transparence.",
+        },
+        {
+          id: "fees",
+          question: "Quels frais s'appliquent ?",
+          answer:
+            "Tous les prix, frais de produit ou frais de stockage applicables sont affichés clairement avant toute finalisation d'achat ou gestion de vos avoirs dans votre compte GoldCitizens.",
+        },
+      ],
+    },
   },
 };

@@ -6705,6 +6705,216 @@ body.menu-open {
   }
 }
 
+/* ==================== Buy Silver — Why Silver ===================== */
+
+.why-silver-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--beige);
+  color: #14110e;
+  padding: 52px 20px;
+}
+
+.why-silver-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.why-silver-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 259 / 142;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14110e;
+}
+
+.why-silver-img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.045);
+}
+
+.why-silver-copy {
+  width: 100%;
+}
+
+.why-silver-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b57917;
+}
+
+.why-silver-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.2vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #110c07;
+}
+
+.why-silver-desc {
+  margin: 14px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: rgb(20 17 14 / 0.86);
+}
+
+.why-silver-divider {
+  width: 100%;
+  height: 1px;
+  background: rgb(20 17 14 / 0.14);
+}
+
+.why-silver-benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.why-silver-benefit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.why-silver-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c89a36;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.why-silver-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.why-silver-benefit-copy {
+  min-width: 0;
+}
+
+.why-silver-benefit-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.32;
+  color: #110c07;
+}
+
+.why-silver-benefit-desc {
+  margin: 3px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: rgb(20 17 14 / 0.78);
+}
+
+@media (min-width: 640px) {
+  .why-silver-section {
+    padding: 64px 36px;
+  }
+  .why-silver-inner {
+    max-width: 720px;
+    gap: 32px;
+  }
+  .why-silver-eyebrow {
+    font-size: 12px;
+  }
+  .why-silver-heading {
+    font-size: 42px;
+  }
+  .why-silver-desc {
+    font-size: 15.5px;
+  }
+  .why-silver-benefit-title {
+    font-size: 15.5px;
+  }
+  .why-silver-benefit-desc {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-silver-section {
+    padding: clamp(54px, calc(66 * var(--u)), 92px) clamp(40px, 5.2vw, 100px);
+  }
+  .why-silver-inner {
+    max-width: 1920px;
+    display: grid;
+    grid-template-columns:
+      minmax(0, 0.94fr)
+      minmax(0, 1.38fr)
+      1px
+      minmax(0, 1.16fr);
+    align-items: center;
+    column-gap: clamp(24px, calc(38 * var(--u)), 54px);
+    row-gap: 0;
+  }
+  .why-silver-media {
+    border-radius: max(12px, calc(16 * var(--u)));
+  }
+  .why-silver-eyebrow {
+    font-size: max(11px, calc(12.5 * var(--u)));
+  }
+  .why-silver-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    max-width: calc(410 * var(--u));
+    font-size: clamp(29px, calc(37 * var(--u)), 50px);
+    line-height: 1.08;
+  }
+  .why-silver-desc {
+    margin-top: max(12px, calc(16 * var(--u)));
+    max-width: calc(505 * var(--u));
+    font-size: max(13.5px, calc(14.8 * var(--u)));
+    line-height: 1.62;
+  }
+  .why-silver-divider {
+    width: 1px;
+    height: 86%;
+    min-height: 160px;
+    align-self: center;
+  }
+  .why-silver-benefits {
+    gap: max(16px, calc(20 * var(--u)));
+  }
+  .why-silver-benefit {
+    gap: max(12px, calc(16 * var(--u)));
+  }
+  .why-silver-icon svg {
+    width: max(26px, calc(28 * var(--u)));
+    height: max(26px, calc(28 * var(--u)));
+  }
+  .why-silver-benefit-title {
+    font-size: max(14px, calc(15.5 * var(--u)));
+  }
+  .why-silver-benefit-desc {
+    font-size: max(12.5px, calc(13.8 * var(--u)));
+  }
+}
+
 /* ============= Buy Gold — Personal & Business Solutions ============= */
 
 .gold-solutions-section {
@@ -7003,6 +7213,303 @@ body.menu-open {
   }
 }
 
+/* ============= Buy Silver — Solutions for Every Investor ============= */
+
+.silver-solutions-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  padding: 56px 20px 64px;
+}
+
+.silver-solutions-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.silver-solutions-intro {
+  width: 100%;
+  max-width: 540px;
+  margin-bottom: 4px;
+}
+
+.silver-solutions-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.silver-solutions-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.4vw, 40px);
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.silver-solutions-desc {
+  margin: 14px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgb(245 238 223 / 0.82);
+}
+
+.silver-solutions-card {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: linear-gradient(135deg, #131519 0%, #0b0c0f 56%, #07080a 100%);
+}
+
+.silver-solutions-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 20px 26px;
+}
+
+.silver-solutions-card-top {
+  min-width: 0;
+}
+
+.silver-solutions-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.silver-solutions-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.silver-solutions-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.silver-solutions-card-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--gold);
+}
+
+.silver-solutions-card-heading {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.silver-solutions-card-desc {
+  margin: 10px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.56;
+  color: rgb(245 238 223 / 0.8);
+}
+
+.silver-solutions-card-action {
+  display: flex;
+  align-items: flex-start;
+}
+
+.silver-solutions-cta.btn-sm {
+  width: auto;
+  height: 44px;
+  padding: 0 20px;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1;
+  border: 0;
+}
+
+.silver-solutions-arrow {
+  flex-shrink: 0;
+}
+
+.silver-solutions-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 18%, #000000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000000 18%, #000000 100%);
+}
+
+.silver-solutions-img {
+  object-fit: cover;
+}
+
+.silver-solutions-img-personal {
+  object-position: 42% 55%;
+}
+
+.silver-solutions-img-business {
+  object-position: center 42%;
+}
+
+@media (min-width: 640px) {
+  .silver-solutions-section {
+    padding: 64px 36px 72px;
+  }
+  .silver-solutions-inner {
+    gap: 24px;
+  }
+  .silver-solutions-eyebrow {
+    font-size: 12px;
+  }
+  .silver-solutions-heading {
+    font-size: 40px;
+  }
+  .silver-solutions-desc {
+    font-size: 15px;
+  }
+  .silver-solutions-card {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 268px;
+  }
+  .silver-solutions-card-body {
+    width: 62%;
+    padding: 28px 24px 28px 28px;
+  }
+  .silver-solutions-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    aspect-ratio: auto;
+  }
+  .silver-solutions-media-personal {
+    width: 54%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 32%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 32%);
+  }
+  .silver-solutions-img-personal {
+    object-position: 34% center;
+  }
+  .silver-solutions-media-business {
+    width: 58%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 34%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 34%);
+  }
+  .silver-solutions-img-business {
+    object-position: 50% center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .silver-solutions-section {
+    padding: clamp(56px, calc(72 * var(--u)), 96px) clamp(40px, 5.2vw, 100px);
+  }
+  .silver-solutions-inner {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.09fr) minmax(0, 1.09fr);
+    align-items: stretch;
+    gap: clamp(18px, calc(24 * var(--u)), 34px);
+  }
+  .silver-solutions-intro {
+    align-self: center;
+    margin-bottom: 0;
+    padding-right: clamp(4px, calc(12 * var(--u)), 20px);
+  }
+  .silver-solutions-eyebrow {
+    font-size: max(10.5px, calc(11.5 * var(--u)));
+    letter-spacing: 0.1em;
+  }
+  .silver-solutions-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    font-size: clamp(28px, calc(36 * var(--u)), 48px);
+    line-height: 1.08;
+  }
+  .silver-solutions-desc {
+    margin-top: max(12px, calc(16 * var(--u)));
+    font-size: max(12.5px, calc(13.8 * var(--u)));
+    line-height: 1.56;
+  }
+  .silver-solutions-card {
+    border-radius: max(12px, calc(16 * var(--u)));
+    min-height: clamp(244px, calc(268 * var(--u)), 352px);
+  }
+  .silver-solutions-card-body {
+    width: 66%;
+    padding: clamp(20px, calc(24 * var(--u)), 32px) clamp(12px, calc(16 * var(--u)), 22px) clamp(20px, calc(24 * var(--u)), 32px) clamp(18px, calc(24 * var(--u)), 32px);
+    gap: clamp(16px, calc(22 * var(--u)), 28px);
+  }
+  .silver-solutions-card-icon svg {
+    width: max(20px, calc(23 * var(--u)));
+    height: max(20px, calc(23 * var(--u)));
+  }
+  .silver-solutions-card-eyebrow {
+    font-size: max(12.5px, calc(14 * var(--u)));
+  }
+  .silver-solutions-card-heading {
+    margin-top: max(10px, calc(14 * var(--u)));
+    max-width: calc(250 * var(--u));
+    font-size: clamp(20px, calc(23.5 * var(--u)), 31px);
+    line-height: 1.15;
+  }
+  .silver-solutions-card-desc {
+    margin-top: max(8px, calc(10 * var(--u)));
+    max-width: calc(236 * var(--u));
+    font-size: max(12px, calc(13.2 * var(--u)));
+    line-height: 1.54;
+  }
+  .silver-solutions-cta.btn-sm {
+    height: max(38px, calc(42 * var(--u)));
+    padding: 0 max(14px, calc(17 * var(--u)));
+    gap: max(7px, calc(9 * var(--u)));
+    font-size: max(12px, calc(13.2 * var(--u)));
+  }
+  .silver-solutions-media-personal {
+    width: 54%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 32%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 32%);
+  }
+  .silver-solutions-img-personal {
+    object-position: 30% center;
+  }
+  .silver-solutions-media-business {
+    width: 58%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 36%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 36%);
+  }
+  .silver-solutions-img-business {
+    object-position: 65% center;
+  }
+}
+
 /* ============= Buy Gold — Choose How Much Gold to Own ============= */
 
 .choose-gold-section {
@@ -7228,6 +7735,245 @@ body.menu-open {
     font-size: max(13.5px, calc(15 * var(--u)));
   }
   .choose-gold-feature-desc {
+    font-size: max(12px, calc(13.2 * var(--u)));
+  }
+}
+
+/* ============= Buy Silver — What You Can Buy ============= */
+
+.choose-silver-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--beige);
+  color: #14110e;
+  padding: 52px 20px;
+}
+
+.choose-silver-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.choose-silver-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0a07;
+}
+
+.choose-silver-img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+}
+
+.secure-silver-section {
+  border-bottom: 1px solid rgb(20 17 14 / 0.1);
+}
+
+.secure-silver-img {
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.choose-silver-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.choose-silver-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b57917;
+}
+
+.choose-silver-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.2vw, 40px);
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  color: #110c07;
+}
+
+.choose-silver-desc {
+  margin: 12px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgb(20 17 14 / 0.86);
+}
+
+.choose-silver-features {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.choose-silver-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.choose-silver-feature:not(:first-child) {
+  padding-top: 16px;
+  border-top: 1px solid rgb(20 17 14 / 0.12);
+}
+
+.choose-silver-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c89a36;
+  flex-shrink: 0;
+}
+
+.choose-silver-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.choose-silver-feature-copy {
+  min-width: 0;
+}
+
+.choose-silver-feature-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.32;
+  color: #110c07;
+}
+
+.choose-silver-feature-desc {
+  margin: 3px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.46;
+  color: rgb(20 17 14 / 0.78);
+}
+
+@media (min-width: 640px) {
+  .choose-silver-section {
+    padding: 64px 36px;
+  }
+  .choose-silver-inner {
+    max-width: 760px;
+    gap: 32px;
+  }
+  .choose-silver-eyebrow {
+    font-size: 12px;
+  }
+  .choose-silver-heading {
+    font-size: 42px;
+  }
+  .choose-silver-desc {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 768px) {
+  .choose-silver-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: stretch;
+  }
+  .choose-silver-feature {
+    padding: 4px 18px;
+  }
+  .choose-silver-feature:first-child {
+    padding-inline-start: 0;
+  }
+  .choose-silver-feature:last-child {
+    padding-inline-end: 0;
+  }
+  .choose-silver-feature:not(:first-child) {
+    padding-top: 4px;
+    border-top: 0;
+  }
+  .choose-silver-feature:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: rgb(20 17 14 / 0.14);
+  }
+}
+
+@media (min-width: 1024px) {
+  .choose-silver-section {
+    padding: clamp(54px, calc(66 * var(--u)), 92px) clamp(40px, 5.2vw, 100px);
+  }
+  .choose-silver-inner {
+    max-width: 1920px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(28px, calc(44 * var(--u)), 64px);
+    row-gap: 0;
+  }
+  .choose-silver-media {
+    border-radius: max(12px, calc(16 * var(--u)));
+  }
+  .choose-silver-eyebrow {
+    font-size: max(11px, calc(12.5 * var(--u)));
+  }
+  .choose-silver-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    font-size: clamp(32px, calc(42 * var(--u)), 56px);
+    line-height: 1.09;
+  }
+  .choose-silver-desc {
+    margin-top: max(10px, calc(14 * var(--u)));
+    max-width: calc(640 * var(--u));
+    font-size: max(13.5px, calc(14.8 * var(--u)));
+    line-height: 1.58;
+  }
+  .choose-silver-features {
+    margin-top: max(22px, calc(28 * var(--u)));
+  }
+  .choose-silver-feature {
+    padding: 4px clamp(14px, calc(24 * var(--u)), 32px);
+    gap: max(12px, calc(15 * var(--u)));
+  }
+  .choose-silver-feature:first-child {
+    padding-inline-start: 0;
+  }
+  .choose-silver-feature:last-child {
+    padding-inline-end: 0;
+  }
+  .choose-silver-icon svg {
+    width: max(32px, calc(38 * var(--u)));
+    height: max(32px, calc(38 * var(--u)));
+  }
+  .choose-silver-feature-title {
+    font-size: max(13.5px, calc(15 * var(--u)));
+  }
+  .choose-silver-feature-desc {
     font-size: max(12px, calc(13.2 * var(--u)));
   }
 }
@@ -7940,7 +8686,14 @@ body.menu-open {
 :root[lang="ar"] .gold-quality-heading,
 :root[lang="ar"] .gold-faq-heading,
 :root[lang="ar"] .silver-hero-eyebrow,
-:root[lang="ar"] .silver-hero-heading {
+:root[lang="ar"] .silver-hero-heading,
+:root[lang="ar"] .why-silver-eyebrow,
+:root[lang="ar"] .why-silver-heading,
+:root[lang="ar"] .silver-solutions-eyebrow,
+:root[lang="ar"] .silver-solutions-heading,
+:root[lang="ar"] .silver-solutions-card-heading,
+:root[lang="ar"] .choose-silver-eyebrow,
+:root[lang="ar"] .choose-silver-heading {
   letter-spacing: 0 !important;
 }
 
@@ -7968,7 +8721,11 @@ body.menu-open {
 :root[lang="ar"] .secure-storage-heading,
 :root[lang="ar"] .gold-quality-heading,
 :root[lang="ar"] .gold-faq-heading,
-:root[lang="ar"] .silver-hero-heading {
+:root[lang="ar"] .silver-hero-heading,
+:root[lang="ar"] .why-silver-heading,
+:root[lang="ar"] .silver-solutions-heading,
+:root[lang="ar"] .silver-solutions-card-heading,
+:root[lang="ar"] .choose-silver-heading {
   line-height: 1.28;
 }
 
@@ -8033,6 +8790,27 @@ body.menu-open {
   [dir="rtl"] .gold-solutions-card-body {
     direction: rtl;
     text-align: right;
+  }
+  [dir="rtl"] .silver-solutions-card {
+    direction: rtl;
+  }
+  [dir="rtl"] .silver-solutions-card-body {
+    direction: rtl;
+    text-align: right;
+  }
+  [dir="rtl"] .silver-solutions-media {
+    right: auto;
+    left: 0;
+  }
+  [dir="rtl"] .silver-solutions-media-personal {
+    width: 48%;
+    -webkit-mask-image: linear-gradient(270deg, transparent 0%, transparent 16%, #000000 56%);
+    mask-image: linear-gradient(270deg, transparent 0%, transparent 16%, #000000 56%);
+  }
+  [dir="rtl"] .silver-solutions-media-business {
+    width: 50%;
+    -webkit-mask-image: linear-gradient(270deg, transparent 0%, transparent 18%, #000000 58%);
+    mask-image: linear-gradient(270deg, transparent 0%, transparent 18%, #000000 58%);
   }
 }
 

@@ -463,5 +463,60 @@ export interface Translations {
       primaryCta: string;
       secondaryCta: string;
     };
+    whySilver: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      benefitsAria: string;
+      benefits: {
+        storeOfValue: { title: string; description: string };
+        growingDemand: { title: string; description: string };
+        portfolioAddition: { title: string; description: string };
+      };
+    };
+    solutions: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      personal: {
+        eyebrow: string;
+        heading: string;
+        description: string;
+        cta: string;
+      };
+      business: {
+        eyebrow: string;
+        heading: string;
+        description: string;
+        cta: string;
+      };
+    };
+    chooseSilver: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      featuresAria: string;
+      features: {
+        silverBars: { title: string; description: string };
+        silverCoins: { title: string; description: string };
+        lbmaQuality: { title: string; description: string };
+      };
+    };
+    howItWorks: Translations["howItWorks"];
+    secureStorage: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      benefitsAria: string;
+      benefits: {
+        secureStorage: { title: string; description: string };
+        insuranceCover: { title: string; description: string };
+        transparentRecords: { title: string; description: string };
+      };
+    };
+    faq: Translations["buyGold"]["faq"];
   };
 }
