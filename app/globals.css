@@ -440,7 +440,7 @@ body.menu-open {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--nav-pad-r) 0 var(--nav-pad-l);
+  padding-inline: var(--nav-pad-l) var(--nav-pad-r);
 }
 
 .logo {
@@ -596,7 +596,7 @@ body.menu-open {
   font-family: var(--font-ui);
   font-size: 13px;
   line-height: 1.2;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     background-color 0.2s var(--ease),
@@ -823,10 +823,10 @@ body.menu-open {
 .burger {
   position: relative;
   z-index: 2;
-  margin-left: auto;
+  margin-inline-start: auto;
   width: 44px;
   height: 44px;
-  margin-right: -10px;
+  margin-inline-end: -10px;
   display: grid;
   place-items: center;
   background: none;
@@ -1486,6 +1486,196 @@ body.menu-open {
   .biz-hero .hero-media {
     width: min(100%, calc(650 * var(--u)));
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* =========================== Buy Gold Hero =========================== */
+
+.gold-hero {
+  position: relative;
+  margin-top: var(--hdr-h);
+  scroll-margin-top: var(--hdr-h);
+  width: 100%;
+  background: var(--bar);
+  color: var(--white);
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.gold-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-top: 12px;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+}
+
+.gold-hero-bg {
+  object-fit: cover;
+  object-position: 90% center;
+}
+
+.gold-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 22px 20px 44px;
+}
+
+.gold-hero-copy {
+  width: 100%;
+  max-width: 560px;
+}
+
+.gold-hero-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.gold-hero-heading {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 8.6vw, 40px);
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.gold-hero-desc {
+  margin: 14px 0 0;
+  max-width: 390px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.gold-hero-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.gold-hero-cta-primary,
+.gold-hero-cta-secondary {
+  height: 46px;
+  padding: 0 22px;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1;
+}
+
+.gold-hero-cta-primary {
+  border: 0;
+}
+
+.gold-hero-arrow {
+  flex-shrink: 0;
+}
+
+@media (min-width: 540px) {
+  .gold-hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 640px) {
+  .gold-hero-inner {
+    padding: 28px 36px 52px;
+  }
+  .gold-hero-eyebrow {
+    font-size: 12.5px;
+  }
+  .gold-hero-heading {
+    max-width: 580px;
+    font-size: 44px;
+    line-height: 1.08;
+  }
+  .gold-hero-desc {
+    max-width: 520px;
+    font-size: 15.5px;
+  }
+  .gold-hero-media {
+    aspect-ratio: 2.15 / 1;
+    max-height: 390px;
+    margin-top: 10px;
+  }
+  .gold-hero-bg {
+    object-position: 86% center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gold-hero {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: clamp(500px, 39vw, 740px);
+    padding: clamp(56px, calc(72 * var(--u)), 96px) clamp(40px, 5.2vw, 100px);
+  }
+  .gold-hero-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    margin-top: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 8%, #000000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000000 8%, #000000 90%, transparent 100%);
+  }
+  .gold-hero-bg {
+    object-fit: contain;
+    object-position: right center;
+  }
+  .gold-hero-inner {
+    padding: 0;
+  }
+  .gold-hero-copy {
+    max-width: calc(680 * var(--u));
+  }
+  .gold-hero-eyebrow {
+    font-size: max(11.5px, calc(13 * var(--u)));
+  }
+  .gold-hero-heading {
+    margin-top: max(12px, calc(16 * var(--u)));
+    max-width: calc(640 * var(--u));
+    font-size: clamp(34px, calc(45 * var(--u)), 62px);
+    line-height: 1.08;
+    text-wrap: normal;
+  }
+  .gold-hero-desc {
+    margin-top: max(14px, calc(18 * var(--u)));
+    max-width: calc(560 * var(--u));
+    font-size: max(14.5px, calc(16 * var(--u)));
+    line-height: 1.58;
+  }
+  .gold-hero-actions {
+    margin-top: max(22px, calc(30 * var(--u)));
+    gap: max(12px, calc(16 * var(--u)));
+  }
+  .gold-hero-cta-primary,
+  .gold-hero-cta-secondary {
+    height: max(38px, calc(44 * var(--u)));
+    padding: 0 max(18px, calc(22 * var(--u)));
+    gap: max(8px, calc(10 * var(--u)));
+    font-size: max(13.5px, calc(15 * var(--u)));
   }
 }
 
@@ -3782,7 +3972,7 @@ body.menu-open {
   scroll-margin-top: calc(var(--hdr-h) + 16px);
   background: linear-gradient(180deg, #0b0907 0%, #070707 45%, #050504 100%);
   color: var(--beige);
-  padding: 64px 0 36px;
+  padding: 40px 0 36px;
   border-top: 1px solid rgb(200 154 54 / 0.16);
   overflow: clip;
 }
@@ -3855,6 +4045,31 @@ body.menu-open {
 .ftr-section[data-entered="true"] .ftr-inner {
   opacity: 1;
   transform: translateY(0);
+}
+
+.ftr-disclaimer {
+  width: 100%;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgb(245 238 223 / 0.1);
+  text-align: left;
+}
+
+.ftr-disclaimer-text {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: rgb(245 238 223 / 0.66);
+  text-align: left;
+}
+
+.ftr-disclaimer-lead {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(245 238 223 / 0.9);
 }
 
 .ftr-grid {
@@ -4171,7 +4386,14 @@ body.menu-open {
 
 @media (min-width: 640px) {
   .ftr-section {
-    padding: 76px 0 40px;
+    padding: 44px 0 40px;
+  }
+  .ftr-disclaimer {
+    padding-bottom: 28px;
+    margin-bottom: 34px;
+  }
+  .ftr-disclaimer-text {
+    font-size: 13px;
   }
   .ftr-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4225,7 +4447,14 @@ body.menu-open {
 
 @media (min-width: 1024px) {
   .ftr-section {
-    padding: calc(88 * var(--u)) 0 calc(42 * var(--u));
+    padding: calc(44 * var(--u)) 0 calc(42 * var(--u));
+  }
+  .ftr-disclaimer {
+    padding-bottom: calc(28 * var(--u));
+    margin-bottom: calc(40 * var(--u));
+  }
+  .ftr-disclaimer-text {
+    font-size: max(12.5px, calc(13 * var(--u)));
   }
   .ftr-grid {
     grid-template-columns: minmax(250px, 1.42fr) repeat(4, minmax(0, 1fr));
@@ -5968,7 +6197,7 @@ body.menu-open {
     border-bottom: 1px solid rgb(168 128 68 / 0.28);
   }
   .ownership-benefit:nth-child(odd) {
-    border-right: 1px solid rgb(168 128 68 / 0.28);
+    border-inline-end: 1px solid rgb(168 128 68 / 0.28);
   }
   .ownership-benefit:nth-child(n + 3) {
     border-bottom: 0;
@@ -6019,12 +6248,12 @@ body.menu-open {
     position: relative;
     padding: clamp(8px, calc(12 * var(--u)), 16px) clamp(12px, calc(18 * var(--u)), 28px);
     border-bottom: 0;
-    border-right: 0;
+    border-inline-end: 0;
   }
   .ownership-benefit::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 8%;
     bottom: 8%;
     width: 1px;
@@ -6057,5 +6286,1114 @@ body.menu-open {
   }
   .ownership-card [data-scroll-reveal="visible"] {
     transition: none;
+  }
+}
+
+/* ==================== Buy Gold — Why Own Gold ===================== */
+
+.why-own-gold-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--beige);
+  color: #14110e;
+  padding: 52px 20px;
+}
+
+.why-own-gold-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.why-own-gold-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1098 / 626;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14110e;
+}
+
+.why-own-gold-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.why-own-gold-copy {
+  width: 100%;
+}
+
+.why-own-gold-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9b6612;
+}
+
+.why-own-gold-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.2vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #110c07;
+}
+
+.why-own-gold-desc {
+  margin: 14px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: rgb(20 17 14 / 0.86);
+}
+
+.why-own-gold-divider {
+  width: 100%;
+  height: 1px;
+  background: rgb(200 154 54 / 0.55);
+}
+
+.why-own-gold-benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.why-own-gold-benefit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.why-own-gold-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c89a36;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.why-own-gold-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.why-own-gold-benefit-copy {
+  min-width: 0;
+}
+
+.why-own-gold-benefit-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.32;
+  color: #110c07;
+}
+
+.why-own-gold-benefit-desc {
+  margin: 3px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: rgb(20 17 14 / 0.78);
+}
+
+@media (min-width: 640px) {
+  .why-own-gold-section {
+    padding: 64px 36px;
+  }
+  .why-own-gold-inner {
+    max-width: 720px;
+    gap: 32px;
+  }
+  .why-own-gold-eyebrow {
+    font-size: 12px;
+  }
+  .why-own-gold-heading {
+    font-size: 42px;
+  }
+  .why-own-gold-desc {
+    font-size: 15.5px;
+  }
+  .why-own-gold-benefit-title {
+    font-size: 15.5px;
+  }
+  .why-own-gold-benefit-desc {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-own-gold-section {
+    padding: clamp(54px, calc(66 * var(--u)), 92px) clamp(40px, 5.2vw, 100px);
+  }
+  .why-own-gold-inner {
+    max-width: 1920px;
+    display: grid;
+    grid-template-columns:
+      minmax(0, 0.96fr)
+      minmax(0, 1.52fr)
+      1px
+      minmax(0, 1.02fr);
+    align-items: center;
+    column-gap: clamp(24px, calc(38 * var(--u)), 54px);
+    row-gap: 0;
+  }
+  .why-own-gold-media {
+    border-radius: max(12px, calc(16 * var(--u)));
+  }
+  .why-own-gold-eyebrow {
+    font-size: max(11px, calc(12.5 * var(--u)));
+  }
+  .why-own-gold-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    font-size: clamp(29px, calc(37 * var(--u)), 50px);
+    line-height: 1.08;
+  }
+  .why-own-gold-desc {
+    margin-top: max(12px, calc(16 * var(--u)));
+    max-width: calc(560 * var(--u));
+    font-size: max(13.5px, calc(14.8 * var(--u)));
+    line-height: 1.62;
+  }
+  .why-own-gold-divider {
+    width: 1px;
+    height: 86%;
+    min-height: 160px;
+    align-self: center;
+  }
+  .why-own-gold-benefits {
+    gap: max(16px, calc(20 * var(--u)));
+  }
+  .why-own-gold-benefit {
+    gap: max(12px, calc(16 * var(--u)));
+  }
+  .why-own-gold-icon svg {
+    width: max(26px, calc(28 * var(--u)));
+    height: max(26px, calc(28 * var(--u)));
+  }
+  .why-own-gold-benefit-title {
+    font-size: max(14px, calc(15.5 * var(--u)));
+  }
+  .why-own-gold-benefit-desc {
+    font-size: max(12.5px, calc(13.8 * var(--u)));
+  }
+}
+
+/* ============= Buy Gold — Personal & Business Solutions ============= */
+
+.gold-solutions-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  padding: 56px 20px 64px;
+}
+
+.gold-solutions-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.gold-solutions-intro {
+  width: 100%;
+  max-width: 540px;
+  margin-bottom: 4px;
+}
+
+.gold-solutions-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.gold-solutions-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.4vw, 40px);
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.gold-solutions-desc {
+  margin: 14px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgb(245 238 223 / 0.82);
+}
+
+.gold-solutions-card {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgb(217 164 65 / 0.42);
+  background:
+    radial-gradient(circle at 78% 58%, rgb(217 164 65 / 0.14) 0%, transparent 56%),
+    linear-gradient(135deg, #171109 0%, #0d0905 56%, #070503 100%);
+}
+
+.gold-solutions-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 20px 26px;
+}
+
+.gold-solutions-card-top {
+  min-width: 0;
+}
+
+.gold-solutions-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gold-solutions-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.gold-solutions-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.gold-solutions-card-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--gold);
+}
+
+.gold-solutions-card-heading {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.gold-solutions-card-desc {
+  margin: 10px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.56;
+  color: rgb(245 238 223 / 0.8);
+}
+
+.gold-solutions-card-action {
+  display: flex;
+  align-items: flex-start;
+}
+
+.gold-solutions-cta.btn-sm {
+  width: auto;
+  height: 44px;
+  padding: 0 20px;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1;
+  border: 0;
+}
+
+.gold-solutions-arrow {
+  flex-shrink: 0;
+}
+
+.gold-solutions-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 18%, #000000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000000 18%, #000000 100%);
+}
+
+.gold-solutions-img {
+  object-fit: cover;
+}
+
+.gold-solutions-img-personal {
+  object-position: 50% 54%;
+}
+
+.gold-solutions-img-business {
+  object-position: right bottom;
+}
+
+@media (min-width: 640px) {
+  .gold-solutions-section {
+    padding: 64px 36px 72px;
+  }
+  .gold-solutions-inner {
+    gap: 24px;
+  }
+  .gold-solutions-eyebrow {
+    font-size: 12px;
+  }
+  .gold-solutions-heading {
+    font-size: 40px;
+  }
+  .gold-solutions-desc {
+    font-size: 15px;
+  }
+  .gold-solutions-card {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 268px;
+  }
+  .gold-solutions-card-body {
+    width: 60%;
+    padding: 28px 24px 28px 28px;
+  }
+  .gold-solutions-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    aspect-ratio: auto;
+  }
+  .gold-solutions-media-personal {
+    width: 48%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 22%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 22%);
+  }
+  .gold-solutions-img-personal {
+    object-position: 50% center;
+  }
+  .gold-solutions-media-business {
+    width: 64%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 36%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 36%);
+  }
+  .gold-solutions-img-business {
+    object-position: right center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gold-solutions-section {
+    padding: clamp(56px, calc(72 * var(--u)), 96px) clamp(40px, 5.2vw, 100px);
+  }
+  .gold-solutions-inner {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.09fr) minmax(0, 1.09fr);
+    align-items: stretch;
+    gap: clamp(18px, calc(24 * var(--u)), 34px);
+  }
+  .gold-solutions-intro {
+    align-self: center;
+    margin-bottom: 0;
+    padding-right: clamp(4px, calc(12 * var(--u)), 20px);
+  }
+  .gold-solutions-eyebrow {
+    font-size: max(10.5px, calc(11.5 * var(--u)));
+    letter-spacing: 0.1em;
+  }
+  .gold-solutions-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    font-size: clamp(28px, calc(36 * var(--u)), 48px);
+    line-height: 1.08;
+  }
+  .gold-solutions-desc {
+    margin-top: max(12px, calc(16 * var(--u)));
+    font-size: max(12.5px, calc(13.8 * var(--u)));
+    line-height: 1.56;
+  }
+  .gold-solutions-card {
+    border-radius: max(12px, calc(16 * var(--u)));
+    min-height: clamp(238px, calc(258 * var(--u)), 344px);
+  }
+  .gold-solutions-card-body {
+    width: 62%;
+    padding: clamp(20px, calc(24 * var(--u)), 32px) clamp(12px, calc(16 * var(--u)), 22px) clamp(20px, calc(24 * var(--u)), 32px) clamp(18px, calc(24 * var(--u)), 32px);
+    gap: clamp(16px, calc(22 * var(--u)), 28px);
+  }
+  .gold-solutions-card-business .gold-solutions-card-body {
+    width: 66%;
+  }
+  .gold-solutions-card-icon svg {
+    width: max(20px, calc(23 * var(--u)));
+    height: max(20px, calc(23 * var(--u)));
+  }
+  .gold-solutions-card-eyebrow {
+    font-size: max(12.5px, calc(14 * var(--u)));
+  }
+  .gold-solutions-card-heading {
+    margin-top: max(10px, calc(14 * var(--u)));
+    font-size: clamp(20px, calc(23.5 * var(--u)), 31px);
+    line-height: 1.15;
+  }
+  .gold-solutions-card-desc {
+    margin-top: max(8px, calc(10 * var(--u)));
+    max-width: calc(245 * var(--u));
+    font-size: max(12px, calc(13.2 * var(--u)));
+    line-height: 1.54;
+  }
+  .gold-solutions-cta.btn-sm {
+    height: max(38px, calc(42 * var(--u)));
+    padding: 0 max(14px, calc(17 * var(--u)));
+    gap: max(7px, calc(9 * var(--u)));
+    font-size: max(12px, calc(13.2 * var(--u)));
+  }
+  .gold-solutions-media-personal {
+    width: 48%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 24%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 24%);
+  }
+  .gold-solutions-img-personal {
+    object-position: 56% center;
+  }
+  .gold-solutions-media-business {
+    width: 66%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 38%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 38%);
+  }
+}
+
+/* ============= Buy Gold — Choose How Much Gold to Own ============= */
+
+.choose-gold-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--beige);
+  color: #14110e;
+  padding: 52px 20px;
+}
+
+.choose-gold-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.choose-gold-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.8;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0a07;
+}
+
+.choose-gold-img {
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.choose-gold-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.choose-gold-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9b6612;
+}
+
+.choose-gold-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.2vw, 40px);
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  color: #110c07;
+}
+
+.choose-gold-desc {
+  margin: 12px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgb(20 17 14 / 0.86);
+}
+
+.choose-gold-features {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.choose-gold-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.choose-gold-feature:not(:first-child) {
+  padding-top: 16px;
+  border-top: 1px solid rgb(168 128 68 / 0.28);
+}
+
+.choose-gold-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c89a36;
+  flex-shrink: 0;
+}
+
+.choose-gold-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.choose-gold-feature-copy {
+  min-width: 0;
+}
+
+.choose-gold-feature-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.32;
+  color: #110c07;
+}
+
+.choose-gold-feature-desc {
+  margin: 3px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.46;
+  color: rgb(20 17 14 / 0.78);
+}
+
+@media (min-width: 640px) {
+  .choose-gold-section {
+    padding: 64px 36px;
+  }
+  .choose-gold-inner {
+    max-width: 760px;
+    gap: 32px;
+  }
+  .choose-gold-eyebrow {
+    font-size: 12px;
+  }
+  .choose-gold-heading {
+    font-size: 42px;
+  }
+  .choose-gold-desc {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 768px) {
+  .choose-gold-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: stretch;
+  }
+  .choose-gold-feature {
+    padding: 4px 18px;
+  }
+  .choose-gold-feature:first-child {
+    padding-left: 0;
+  }
+  .choose-gold-feature:last-child {
+    padding-right: 0;
+  }
+  .choose-gold-feature:not(:first-child) {
+    padding-top: 4px;
+    border-top: 0;
+  }
+  .choose-gold-feature:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: rgb(168 128 68 / 0.34);
+  }
+}
+
+@media (min-width: 1024px) {
+  .choose-gold-section {
+    padding: clamp(54px, calc(68 * var(--u)), 94px) clamp(40px, 5.2vw, 100px);
+  }
+  .choose-gold-inner {
+    max-width: 1920px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(28px, calc(44 * var(--u)), 64px);
+    row-gap: 0;
+  }
+  .choose-gold-media {
+    border-radius: max(12px, calc(16 * var(--u)));
+  }
+  .choose-gold-eyebrow {
+    font-size: max(11px, calc(12.5 * var(--u)));
+  }
+  .choose-gold-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    font-size: clamp(32px, calc(42 * var(--u)), 56px);
+    line-height: 1.09;
+  }
+  .choose-gold-desc {
+    margin-top: max(10px, calc(14 * var(--u)));
+    max-width: calc(740 * var(--u));
+    font-size: max(13.5px, calc(14.8 * var(--u)));
+    line-height: 1.58;
+  }
+  .choose-gold-features {
+    margin-top: max(22px, calc(28 * var(--u)));
+  }
+  .choose-gold-feature {
+    padding: 4px clamp(14px, calc(24 * var(--u)), 32px);
+    gap: max(12px, calc(15 * var(--u)));
+  }
+  .choose-gold-feature:first-child {
+    padding-left: 0;
+  }
+  .choose-gold-feature:last-child {
+    padding-right: 0;
+  }
+  .choose-gold-icon svg {
+    width: max(32px, calc(38 * var(--u)));
+    height: max(32px, calc(38 * var(--u)));
+  }
+  .choose-gold-feature-title {
+    font-size: max(13.5px, calc(15 * var(--u)));
+  }
+  .choose-gold-feature-desc {
+    font-size: max(12px, calc(13.2 * var(--u)));
+  }
+}
+
+/* ================= Buy Gold — Secure Gold Storage ================= */
+
+.secure-storage-section {
+  position: relative;
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+  width: 100%;
+  background: var(--bar);
+  color: var(--white);
+  padding: 52px 20px;
+}
+
+.secure-storage-inner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.secure-storage-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0a07;
+}
+
+.secure-storage-img {
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.secure-storage-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.secure-storage-eyebrow {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.secure-storage-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 8.2vw, 40px);
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.secure-storage-desc {
+  margin: 12px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgb(245 238 223 / 0.84);
+}
+
+.secure-storage-benefits {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.secure-storage-benefit {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.secure-storage-benefit:not(:first-child) {
+  padding-top: 16px;
+  border-top: 1px solid rgb(245 238 223 / 0.16);
+}
+
+.secure-storage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.secure-storage-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.secure-storage-benefit-copy {
+  min-width: 0;
+}
+
+.secure-storage-benefit-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--white);
+}
+
+.secure-storage-benefit-desc {
+  margin: 3px 0 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.46;
+  color: rgb(245 238 223 / 0.74);
+}
+
+@media (min-width: 640px) {
+  .secure-storage-section {
+    padding: 64px 36px;
+  }
+  .secure-storage-inner {
+    max-width: 760px;
+    gap: 32px;
+  }
+  .secure-storage-eyebrow {
+    font-size: 12px;
+  }
+  .secure-storage-heading {
+    font-size: 42px;
+  }
+  .secure-storage-desc {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 768px) {
+  .secure-storage-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: stretch;
+  }
+  .secure-storage-benefit {
+    padding: 4px 18px;
+  }
+  .secure-storage-benefit:first-child {
+    padding-left: 0;
+  }
+  .secure-storage-benefit:last-child {
+    padding-right: 0;
+  }
+  .secure-storage-benefit:not(:first-child) {
+    padding-top: 4px;
+    border-top: 0;
+  }
+  .secure-storage-benefit:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: rgb(245 238 223 / 0.16);
+  }
+}
+
+@media (min-width: 1024px) {
+  .secure-storage-section {
+    padding: clamp(54px, calc(68 * var(--u)), 94px) clamp(40px, 5.2vw, 100px);
+  }
+  .secure-storage-inner {
+    max-width: 1920px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(28px, calc(44 * var(--u)), 64px);
+    row-gap: 0;
+  }
+  .secure-storage-media {
+    border-radius: max(12px, calc(16 * var(--u)));
+  }
+  .secure-storage-eyebrow {
+    font-size: max(11px, calc(12.5 * var(--u)));
+  }
+  .secure-storage-heading {
+    margin-top: max(8px, calc(10 * var(--u)));
+    font-size: clamp(32px, calc(42 * var(--u)), 56px);
+    line-height: 1.09;
+  }
+  .secure-storage-desc {
+    margin-top: max(10px, calc(14 * var(--u)));
+    max-width: calc(760 * var(--u));
+    font-size: max(13.5px, calc(14.8 * var(--u)));
+    line-height: 1.58;
+  }
+  .secure-storage-benefits {
+    margin-top: max(22px, calc(28 * var(--u)));
+  }
+  .secure-storage-benefit {
+    padding: 4px clamp(14px, calc(24 * var(--u)), 32px);
+    gap: max(12px, calc(15 * var(--u)));
+  }
+  .secure-storage-benefit:first-child {
+    padding-left: 0;
+  }
+  .secure-storage-benefit:last-child {
+    padding-right: 0;
+  }
+  .secure-storage-icon svg {
+    width: max(30px, calc(34 * var(--u)));
+    height: max(30px, calc(34 * var(--u)));
+  }
+  .secure-storage-benefit-title {
+    font-size: max(13.5px, calc(15 * var(--u)));
+  }
+  .secure-storage-benefit-desc {
+    font-size: max(12px, calc(13.2 * var(--u)));
+  }
+}
+
+
+/* ============================== Internationalization & Arabic RTL Support ============================== */
+
+:root[lang="ar"] {
+  --font-display: var(--font-arabic-display), "Amiri", "Geeza Pro", "Tahoma", serif;
+  --font-ui: var(--font-arabic-ui), "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", sans-serif;
+}
+
+/* Remove wide Latin tracking from Arabic cursive letter connections */
+:root[lang="ar"] .hero-eyebrow,
+:root[lang="ar"] .why-eyebrow,
+:root[lang="ar"] .cmp-eyebrow,
+:root[lang="ar"] .how-eyebrow,
+:root[lang="ar"] .how-step-badge,
+:root[lang="ar"] .save-eyebrow,
+:root[lang="ar"] .ownership-eyebrow,
+:root[lang="ar"] .treasury-eyebrow,
+:root[lang="ar"] .advantage-eyebrow,
+:root[lang="ar"] .biz-how-eyebrow,
+:root[lang="ar"] .global-markets-eyebrow,
+:root[lang="ar"] .why-gauge-label,
+:root[lang="ar"] .why-gauge-pill,
+:root[lang="ar"] .why-chart-eyebrow,
+:root[lang="ar"] .cmp-summary-label,
+:root[lang="ar"] .cmp-summary-ticker,
+:root[lang="ar"] .ftr-col-heading,
+:root[lang="ar"] .ftr-policy-link,
+:root[lang="ar"] .ftr-copyright,
+:root[lang="ar"] .ticker-status,
+:root[lang="ar"] .nav-link,
+:root[lang="ar"] .hero-title,
+:root[lang="ar"] .metals-heading,
+:root[lang="ar"] .why-heading,
+:root[lang="ar"] .cmp-heading,
+:root[lang="ar"] .how-heading,
+:root[lang="ar"] .save-heading,
+:root[lang="ar"] .ownership-heading,
+:root[lang="ar"] .treasury-heading,
+:root[lang="ar"] .advantage-heading,
+:root[lang="ar"] .biz-how-heading,
+:root[lang="ar"] .global-markets-heading,
+:root[lang="ar"] .value-banner-heading,
+:root[lang="ar"] .invest-heading,
+:root[lang="ar"] .acct-heading {
+  letter-spacing: 0 !important;
+}
+
+:root[lang="ar"] body {
+  line-height: 1.6;
+}
+
+:root[lang="ar"] .hero-title,
+:root[lang="ar"] .save-heading,
+:root[lang="ar"] .ownership-heading,
+:root[lang="ar"] .treasury-heading,
+:root[lang="ar"] .biz-how-heading,
+:root[lang="ar"] .global-markets-heading,
+:root[lang="ar"] .value-banner-heading,
+:root[lang="ar"] .metals-heading,
+:root[lang="ar"] .why-heading,
+:root[lang="ar"] .cmp-heading,
+:root[lang="ar"] .invest-heading,
+:root[lang="ar"] .acct-heading {
+  line-height: 1.28;
+}
+
+/* Keep dropdown menus anchored neatly inside viewport under RTL */
+[dir="rtl"] .lang-menu,
+[dir="rtl"] .hdr-acct-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .hdr-acct-option,
+[dir="rtl"] .drawer-acct-option {
+  text-align: start;
+}
+
+[dir="rtl"] .nav-link::after,
+[dir="rtl"] .nav-login::after {
+  transform-origin: right center;
+}
+
+/* Mirror directional arrows & chevrons horizontally in RTL (exclude vertical chevrons) */
+[dir="rtl"] .btn-arrow:not(.hdr-acct-chevron):not(.drawer-acct-chevron),
+[dir="rtl"] .invest-arrow,
+[dir="rtl"] .ftr-link-arrow,
+[dir="rtl"] .biz-how-arrow-horiz {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .btn:hover .btn-arrow:not(.hdr-acct-chevron):not(.drawer-acct-chevron) {
+    transform: scaleX(-1) translateX(3px);
+  }
+  [dir="rtl"] .invest-card:hover .invest-arrow {
+    transform: scaleX(-1) translateX(3px);
+  }
+  [dir="rtl"] .ftr-link:hover .ftr-link-arrow {
+    transform: scaleX(-1) translateX(3px);
+  }
+}
+
+/* Keep SVG time-series plots left-to-right chronologically while keeping labels RTL-friendly */
+[dir="rtl"] .cmp-chart-wrap,
+[dir="rtl"] .why-chart-plot {
+  direction: ltr;
+}
+
+[dir="rtl"] .cmp-tooltip {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .why-chart-axis,
+[dir="rtl"] .why-chart-price-row {
+  direction: rtl;
+}
+
+/* Preserve natural artwork split on desktop Business photography sections in RTL */
+@media (min-width: 1024px) {
+  [dir="rtl"] .treasury-inner,
+  [dir="rtl"] .value-banner-inner {
+    direction: ltr;
+  }
+  [dir="rtl"] .treasury-copy,
+  [dir="rtl"] .value-banner-copy {
+    direction: rtl;
+    text-align: right;
+  }
+}
+
+/* Allow nav items and labels to accommodate slightly longer German/French/Dutch strings cleanly */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hdr-left {
+    gap: clamp(14px, 1.8vw, 28px);
+  }
+  .hdr-nav {
+    gap: clamp(12px, 1.5vw, 22px);
+  }
+  .hdr-right {
+    gap: clamp(10px, 1.4vw, 20px);
   }
 }

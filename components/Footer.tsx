@@ -3,94 +3,97 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { Translations } from "@/lib/i18n/types";
+
+type BuyingLinkId = keyof Translations["footer"]["groups"]["buying"]["links"];
+type SellingLinkId = keyof Translations["footer"]["groups"]["selling"]["links"];
+type AboutLinkId = keyof Translations["footer"]["groups"]["about"]["links"];
+type CareLinkId = keyof Translations["footer"]["groups"]["customer-care"]["links"];
+type FooterLinkId = BuyingLinkId | SellingLinkId | AboutLinkId | CareLinkId;
+type PolicyId = keyof Translations["footer"]["policies"];
 
 interface FooterLinkItem {
-  label: string;
+  id: FooterLinkId;
   href: string;
 }
 
-const BUSINESS_FOOTER_LINK_OVERRIDES: Readonly<Record<string, string>> = {
-  "Buy Gold": "#business-treasury",
-  "Buy Silver": "#business-treasury",
-  "Buy Platinum": "#business-treasury",
-  "How to Buy": "#business-how-it-works",
-  "Pricing & Live Rates": "/#market-comparison",
-  "Sell Gold": "#business-how-it-works",
-  "Sell Silver": "#business-how-it-works",
-  "Sell Platinum": "#business-how-it-works",
-  "How to Sell": "#business-how-it-works",
-  "Request a Valuation": "#business-value-banner",
-  "Our Story": "/#why-invest",
-  "Why GoldCitizens": "#strategic-advantage",
-  "Security & Storage": "#strategic-advantage",
-  "News & Insights": "/#market-comparison",
-  "Help Centre": "#business-how-it-works",
-  FAQs: "/#why-invest",
-  "Account Support": "#business-value-banner",
-  "Delivery & Collection": "/#how-it-works",
-  Disclaimer: "/#market-comparison",
+const BUSINESS_FOOTER_LINK_OVERRIDES: Readonly<Partial<Record<FooterLinkId | PolicyId, string>>> = {
+  "buy-silver": "#business-treasury",
+  "buy-platinum": "#business-treasury",
+  "how-to-buy": "#business-how-it-works",
+  "pricing-rates": "/#market-comparison",
+  "sell-gold": "#business-how-it-works",
+  "sell-silver": "#business-how-it-works",
+  "sell-platinum": "#business-how-it-works",
+  "how-to-sell": "#business-how-it-works",
+  "request-valuation": "#business-value-banner",
+  "our-story": "/#why-invest",
+  "why-goldcitizens": "#strategic-advantage",
+  "security-storage": "#strategic-advantage",
+  "news-insights": "/#market-comparison",
+  "help-centre": "#business-how-it-works",
+  faqs: "/#why-invest",
+  "account-support": "#business-value-banner",
+  "delivery-collection": "/#how-it-works",
+  disclaimer: "/#market-comparison",
 };
 
-interface FooterGroup {
-  id: string;
-  heading: string;
-  links: ReadonlyArray<FooterLinkItem>;
-}
+type FooterGroupId = keyof Translations["footer"]["groups"];
 
-const FOOTER_GROUPS: ReadonlyArray<FooterGroup> = [
+const FOOTER_GROUPS: ReadonlyArray<{
+  id: FooterGroupId;
+  links: ReadonlyArray<FooterLinkItem>;
+}> = [
   {
     id: "buying",
-    heading: "Buying",
     links: [
-      { label: "Buy Gold", href: "#explore-precious-metals" },
-      { label: "Buy Silver", href: "#explore-precious-metals" },
-      { label: "Buy Platinum", href: "#explore-precious-metals" },
-      { label: "How to Buy", href: "#how-it-works" },
-      { label: "Pricing & Live Rates", href: "#market-comparison" },
+      { id: "buy-gold", href: "/gold" },
+      { id: "buy-silver", href: "#explore-precious-metals" },
+      { id: "buy-platinum", href: "#explore-precious-metals" },
+      { id: "how-to-buy", href: "#how-it-works" },
+      { id: "pricing-rates", href: "#market-comparison" },
     ],
   },
   {
     id: "selling",
-    heading: "Selling",
     links: [
-      { label: "Sell Gold", href: "#how-it-works" },
-      { label: "Sell Silver", href: "#how-it-works" },
-      { label: "Sell Platinum", href: "#how-it-works" },
-      { label: "How to Sell", href: "#how-it-works" },
-      { label: "Request a Valuation", href: "#open-account" },
+      { id: "sell-gold", href: "#how-it-works" },
+      { id: "sell-silver", href: "#how-it-works" },
+      { id: "sell-platinum", href: "#how-it-works" },
+      { id: "how-to-sell", href: "#how-it-works" },
+      { id: "request-valuation", href: "#open-account" },
     ],
   },
   {
     id: "about",
-    heading: "About",
     links: [
-      { label: "Our Story", href: "#why-invest" },
-      { label: "Why GoldCitizens", href: "#why-gold-citizens" },
-      { label: "Security & Storage", href: "#how-it-works" },
-      { label: "News & Insights", href: "#market-comparison" },
-      { label: "Contact", href: "#site-footer" },
+      { id: "our-story", href: "#why-invest" },
+      { id: "why-goldcitizens", href: "#why-gold-citizens" },
+      { id: "security-storage", href: "#how-it-works" },
+      { id: "news-insights", href: "#market-comparison" },
+      { id: "contact", href: "#site-footer" },
     ],
   },
   {
     id: "customer-care",
-    heading: "Customer Care",
     links: [
-      { label: "Contact Us", href: "#site-footer" },
-      { label: "Help Centre", href: "#how-it-works" },
-      { label: "FAQs", href: "#why-invest" },
-      { label: "Account Support", href: "#open-account" },
-      { label: "Delivery & Collection", href: "#how-it-works" },
+      { id: "contact-us", href: "#site-footer" },
+      { id: "help-centre", href: "#how-it-works" },
+      { id: "faqs", href: "#why-invest" },
+      { id: "account-support", href: "#open-account" },
+      { id: "delivery-collection", href: "#how-it-works" },
     ],
   },
 ];
 
-const POLICY_LINKS: ReadonlyArray<FooterLinkItem> = [
-  { label: "Privacy Policy", href: "#site-footer" },
-  { label: "Terms & Conditions", href: "#site-footer" },
-  { label: "Cookie Policy", href: "#site-footer" },
-  { label: "Environmental Policy", href: "#site-footer" },
-  { label: "Modern Slavery Statement", href: "#site-footer" },
-  { label: "Disclaimer", href: "#market-comparison" },
+const POLICY_LINKS: ReadonlyArray<{ id: PolicyId; href: string }> = [
+  { id: "privacy", href: "#site-footer" },
+  { id: "terms", href: "#site-footer" },
+  { id: "cookies", href: "#site-footer" },
+  { id: "environmental", href: "#site-footer" },
+  { id: "slavery", href: "#site-footer" },
+  { id: "disclaimer", href: "#market-comparison" },
 ];
 
 type SocialId = "facebook" | "instagram" | "linkedin" | "youtube" | "x";
@@ -228,14 +231,16 @@ function SocialIcon({ id }: { id: SocialId }) {
 
 export default function Footer() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const isBusinessPage = Boolean(pathname?.startsWith("/business"));
   const footerRef = useRef<HTMLElement>(null);
   const [entered, setEntered] = useState(false);
 
-  const resolveFooterHref = (link: FooterLinkItem) => {
-    if (!isBusinessPage) return link.href;
-    return BUSINESS_FOOTER_LINK_OVERRIDES[link.label] ?? link.href;
+  const resolveFooterHref = (id: FooterLinkId | PolicyId, defaultHref: string) => {
+    if (!isBusinessPage) return defaultHref;
+    return BUSINESS_FOOTER_LINK_OVERRIDES[id] ?? defaultHref;
   };
+
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     buying: true,
     selling: false,
@@ -279,7 +284,7 @@ export default function Footer() {
       id="site-footer"
       className="ftr-section"
       data-entered={entered}
-      aria-label="Site Footer"
+      aria-label={t.footer.ariaLabel}
     >
       {/* Subtle luxury gold ambient & flowing light accents */}
       <div className="ftr-glow-top" aria-hidden="true" />
@@ -328,17 +333,26 @@ export default function Footer() {
       </svg>
 
       <div className="ftr-inner">
+        <div className="ftr-disclaimer" role="note">
+          <p className="ftr-disclaimer-text">
+            <strong className="ftr-disclaimer-lead">PLEASE NOTE:</strong> Precious
+            metal prices may rise or fall, and the future will differ from the
+            past. Physical bullion is regulated by Sale of Goods and Property
+            law, not financial services rules. Nothing on GoldCitizens websites
+            nor in any of its communications constitutes investment or tax
+            advice. Seek professional guidance.
+          </p>
+        </div>
+
         <div className="ftr-grid">
           {/* Column 1 — Brand & Contact */}
           <div className="ftr-brand-col">
             <Link href="/" prefetch={false} className="ftr-logo">
               GoldCitizens
             </Link>
-            <p className="ftr-brand-desc">
-              A trusted destination to buy, sell and manage physical gold, silver and platinum.
-            </p>
+            <p className="ftr-brand-desc">{t.footer.brandDesc}</p>
 
-            <div className="ftr-contacts" aria-label="Contact details">
+            <div className="ftr-contacts" aria-label={t.footer.contactsAria}>
               <a
                 href="mailto:hello@goldcitizens.com"
                 className="ftr-contact-row ftr-contact-link"
@@ -346,7 +360,9 @@ export default function Footer() {
                 <span className="ftr-contact-icon" aria-hidden="true">
                   <MailIcon />
                 </span>
-                <span className="ftr-contact-text">hello@goldcitizens.com</span>
+                <span className="ftr-contact-text" dir="ltr">
+                  hello@goldcitizens.com
+                </span>
               </a>
               <a
                 href="tel:04402224849367"
@@ -355,17 +371,19 @@ export default function Footer() {
                 <span className="ftr-contact-icon" aria-hidden="true">
                   <PhoneIcon />
                 </span>
-                <span className="ftr-contact-text">044 - 022- CITIZENS</span>
+                <span className="ftr-contact-text" dir="ltr">
+                  {t.footer.phoneText}
+                </span>
               </a>
             </div>
 
-            <ul className="ftr-socials" aria-label="Social media links">
+            <ul className="ftr-socials" aria-label={t.footer.socialsAria}>
               {SOCIAL_LINKS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
                     className="ftr-social-link"
-                    aria-label={`GoldCitizens on ${item.label}`}
+                    aria-label={`${t.footer.socialOnPrefix} ${item.label}`}
                   >
                     <SocialIcon id={item.id} />
                   </a>
@@ -378,10 +396,11 @@ export default function Footer() {
           {FOOTER_GROUPS.map((group) => {
             const isOpen = Boolean(openGroups[group.id]);
             const listId = `ftr-group-${group.id}`;
+            const groupTranslation = t.footer.groups[group.id];
             return (
               <div key={group.id} className="ftr-nav-col" data-open={isOpen}>
                 <div className="ftr-col-head">
-                  <h3 className="ftr-col-heading">{group.heading}</h3>
+                  <h3 className="ftr-col-heading">{groupTranslation.heading}</h3>
                   <button
                     type="button"
                     className="ftr-col-toggle"
@@ -389,7 +408,7 @@ export default function Footer() {
                     aria-controls={listId}
                     onClick={() => toggleGroup(group.id)}
                   >
-                    <span>{group.heading}</span>
+                    <span>{groupTranslation.heading}</span>
                     <AccordionPlus open={isOpen} />
                   </button>
                   <span className="ftr-col-rule" aria-hidden="true" />
@@ -398,17 +417,22 @@ export default function Footer() {
                 <div id={listId} className="ftr-col-collapse">
                   <ul className="ftr-link-list">
                     {group.links.map((link) => {
-                      const resolvedHref = resolveFooterHref(link);
+                      const resolvedHref = resolveFooterHref(link.id, link.href);
+                      const label = (groupTranslation.links as Record<string, string>)[link.id];
                       return (
-                        <li key={link.label}>
-                          {resolvedHref.startsWith("/#") ? (
-                            <Link href={resolvedHref} prefetch={false} className="ftr-link">
-                              <span>{link.label}</span>
+                        <li key={link.id}>
+                          {resolvedHref.startsWith("/") ? (
+                            <Link
+                              href={resolvedHref}
+                              prefetch={resolvedHref === "/gold" ? undefined : false}
+                              className="ftr-link"
+                            >
+                              <span>{label}</span>
                               <ChevronRight />
                             </Link>
                           ) : (
                             <a href={resolvedHref} className="ftr-link">
-                              <span>{link.label}</span>
+                              <span>{label}</span>
                               <ChevronRight />
                             </a>
                           )}
@@ -424,21 +448,22 @@ export default function Footer() {
 
         {/* Policy Navigation */}
         <div className="ftr-policy-bar">
-          <nav aria-label="Legal and policies" className="ftr-policy-nav">
+          <nav aria-label={t.footer.legalAria} className="ftr-policy-nav">
             {POLICY_LINKS.map((item) => {
-              const resolvedHref = resolveFooterHref(item);
+              const resolvedHref = resolveFooterHref(item.id, item.href);
+              const label = t.footer.policies[item.id];
               return resolvedHref.startsWith("/#") ? (
                 <Link
-                  key={item.label}
+                  key={item.id}
                   href={resolvedHref}
                   prefetch={false}
                   className="ftr-policy-link"
                 >
-                  {item.label}
+                  {label}
                 </Link>
               ) : (
-                <a key={item.label} href={resolvedHref} className="ftr-policy-link">
-                  {item.label}
+                <a key={item.id} href={resolvedHref} className="ftr-policy-link">
+                  {label}
                 </a>
               );
             })}
@@ -447,14 +472,12 @@ export default function Footer() {
 
         {/* Copyright + Back to Top */}
         <div className="ftr-bottom-bar">
-          <p className="ftr-copyright">
-            Copyright © 2026 GoldCitizens. All rights reserved.
-          </p>
+          <p className="ftr-copyright">{t.footer.copyright}</p>
 
           <button
             type="button"
             className="ftr-top-btn"
-            aria-label="Back to top"
+            aria-label={t.footer.backToTopAria}
             onClick={scrollToTop}
           >
             <svg viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true">

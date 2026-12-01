@@ -1,7 +1,12 @@
+import { SUPPORTED_LANGUAGES } from "./i18n/config";
+import type { LanguageConfig } from "./i18n/types";
+
 export type NavGroup = "metals" | "company";
 
+export type NavItemId = "gold" | "silver" | "about" | "news";
+
 export type NavItem = {
-  id: string;
+  id: NavItemId;
   label: string;
   href: string;
   group: NavGroup;
@@ -15,16 +20,12 @@ export type AccountMenuOption = {
   href: string;
 };
 
-export type LanguageOption = {
-  code: "EN" | "DE" | "FR" | "NL";
-  label: string;
-  htmlLang: string;
-};
+export type LanguageOption = LanguageConfig;
 
 export const BRAND_NAV_WORDMARK = "GoldCitizens";
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
-  { id: "gold", label: "Buy Gold", href: "/gold", group: "metals", implemented: false },
+  { id: "gold", label: "Buy Gold", href: "/gold", group: "metals", implemented: true },
   { id: "silver", label: "Buy Silver", href: "/silver", group: "metals", implemented: false },
   { id: "about", label: "About Us", href: "/about", group: "company", implemented: false },
   { id: "news", label: "News", href: "/news", group: "company", implemented: false },
@@ -41,15 +42,15 @@ export const AUTH_NAV_ITEMS = {
     label: "Log In",
     href: "/login",
     group: "company",
-    implemented: false,
-  } satisfies NavItem,
+    implemented: true,
+  },
   openAccount: {
     id: "open-account",
     label: "Open an Account",
     href: "/open-account",
     group: "company",
-    implemented: false,
-  } satisfies NavItem,
+    implemented: true,
+  },
 };
 
 /**
@@ -60,9 +61,4 @@ export const ACCOUNT_REGISTRATION_HREFS = {
   business: `${AUTH_NAV_ITEMS.openAccount.href}?type=business`,
 } as const;
 
-export const LANGUAGE_OPTIONS: LanguageOption[] = [
-  { code: "EN", label: "English", htmlLang: "en" },
-  { code: "DE", label: "Deutsch", htmlLang: "de" },
-  { code: "FR", label: "Français", htmlLang: "fr" },
-  { code: "NL", label: "Nederlands", htmlLang: "nl" },
-];
+export const LANGUAGE_OPTIONS: ReadonlyArray<LanguageOption> = SUPPORTED_LANGUAGES;

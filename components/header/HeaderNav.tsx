@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { LanguageConfig } from "@/lib/i18n/types";
 import {
   ACCOUNT_DROPDOWN_ITEMS,
   AUTH_NAV_ITEMS,
   BRAND_NAV_WORDMARK,
-  LANGUAGE_OPTIONS,
   PRIMARY_NAV_ITEMS,
-  type LanguageOption,
   type NavItem,
 } from "@/lib/navigation";
 
@@ -43,11 +43,11 @@ function CheckMark() {
 
 export default function HeaderNav() {
   const pathname = usePathname();
+  const { language, languages, setLocale, t } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [acctOpen, setAcctOpen] = useState(false);
   const [drawerAcctOpen, setDrawerAcctOpen] = useState(false);
-  const [language, setLanguage] = useState<LanguageOption>(LANGUAGE_OPTIONS[0]);
 
   const langWrapRef = useRef<HTMLDivElement>(null);
   const langBtnRef = useRef<HTMLButtonElement>(null);
@@ -130,13 +130,48 @@ export default function HeaderNav() {
     };
   }, [acctOpen]);
 
-  useEffect(() => {
-    document.documentElement.lang = language.htmlLang;
-  }, [language]);
-
-  const selectLanguage = (option: LanguageOption) => {
-    setLanguage(option);
+  const selectLanguage = (option: LanguageConfig) => {
+    setLocale(option.locale);
     setLangOpen(false);
+  };
+
+  const handleLangTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setLangOpen(true);
+      window.requestAnimationFrame(() => {
+        const menu = document.getElementById(langMenuId);
+        const options = menu?.querySelectorAll<HTMLButtonElement>(".lang-option");
+        if (!options || options.length === 0) return;
+        if (e.key === "ArrowUp") {
+          options[options.length - 1].focus();
+        } else {
+          options[0].focus();
+        }
+      });
+    }
+  };
+
+  const handleLangMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const options = Array.from(
+      e.currentTarget.querySelectorAll<HTMLButtonElement>(".lang-option"),
+    );
+    if (options.length === 0) return;
+    const currentIdx = options.indexOf(document.activeElement as HTMLButtonElement);
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      options[(currentIdx + 1) % options.length].focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      options[(currentIdx - 1 + options.length) % options.length].focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      options[0].focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      options[options.length - 1].focus();
+    }
   };
 
   const closeDrawer = () => {
@@ -146,7 +181,7 @@ export default function HeaderNav() {
 
   const getItemHref = (item: NavItem): string => {
     if (!isBusinessPage) return item.href;
-    if (item.id === "gold" || item.id === "silver") {
+    if (item.id === "silver") {
       return "#business-treasury";
     }
     if (item.id === "about") return "#strategic-advantage";
@@ -167,11 +202,12 @@ export default function HeaderNav() {
             {BRAND_NAV_WORDMARK}
           </Link>
 
-          <nav className="hdr-nav" aria-label="Primary">
+          <nav className="hdr-nav" aria-label={t.nav.primaryAria}>
             {PRIMARY_NAV_ITEMS.map((item) => {
               const resolvedHref = getItemHref(item);
               const isSectionAnchor = resolvedHref.startsWith("#");
               const active = !isSectionAnchor && isRouteActive(resolvedHref);
+              const label = t.nav.items[item.id];
 
               if (isSectionAnchor) {
                 return (
@@ -182,7 +218,7 @@ export default function HeaderNav() {
                     data-group={item.group}
                     data-active="false"
                   >
-                    {item.label}
+                    {label}
                   </a>
                 );
               }
@@ -197,7 +233,7 @@ export default function HeaderNav() {
                   data-group={item.group}
                   data-active={active}
                 >
-                  {item.label}
+                  {label}
                 </Link>
               );
             })}
@@ -213,11 +249,12 @@ export default function HeaderNav() {
               aria-haspopup="listbox"
               aria-expanded={langOpen}
               aria-controls={langMenuId}
-              aria-label={`Language: ${language.label}`}
+              aria-label={`${t.nav.languageAriaPrefix}: ${language.label}`}
               onClick={() => {
                 setLangOpen((v) => !v);
                 setAcctOpen(false);
               }}
+              onKeyDown={handleLangTriggerKeyDown}
             >
               <span>{language.code}</span>
               <Chevron />
@@ -227,11 +264,12 @@ export default function HeaderNav() {
               id={langMenuId}
               className="lang-menu"
               role="listbox"
-              aria-label="Select language"
+              aria-label={t.nav.selectLanguageAria}
               data-open={langOpen}
               hidden={!langOpen}
+              onKeyDown={handleLangMenuKeyDown}
             >
-              {LANGUAGE_OPTIONS.map((option) => {
+              {languages.map((option) => {
                 const selected = option.code === language.code;
                 return (
                   <button
@@ -241,7 +279,10 @@ export default function HeaderNav() {
                     aria-selected={selected}
                     className="lang-option"
                     data-selected={selected}
-                    onClick={() => selectLanguage(option)}
+                    onClick={() => {
+                      selectLanguage(option);
+                      langBtnRef.current?.focus();
+                    }}
                   >
                     <span className="lang-option-code">{option.code}</span>
                     <span className="lang-option-label">{option.label}</span>
@@ -258,7 +299,7 @@ export default function HeaderNav() {
             prefetch={AUTH_NAV_ITEMS.login.implemented ? undefined : false}
             aria-current={isRouteActive(AUTH_NAV_ITEMS.login.href) ? "page" : undefined}
           >
-            {AUTH_NAV_ITEMS.login.label}
+            {t.nav.login}
           </Link>
 
           <div className="acct-wrap" ref={acctWrapRef}>
@@ -274,7 +315,7 @@ export default function HeaderNav() {
                 setLangOpen(false);
               }}
             >
-              <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
+              <span className="btn-label">{t.nav.openAccount}</span>
               <span className="btn-arrow hdr-acct-chevron" aria-hidden="true">
                 <Chevron />
               </span>
@@ -284,7 +325,7 @@ export default function HeaderNav() {
               id={acctMenuId}
               className="hdr-acct-menu"
               role="menu"
-              aria-label="Account types"
+              aria-label={t.nav.accountTypesAria}
               data-open={acctOpen}
               hidden={!acctOpen}
             >
@@ -303,7 +344,9 @@ export default function HeaderNav() {
                     <span className="hdr-acct-check" aria-hidden="true">
                       {selected ? <CheckMark /> : null}
                     </span>
-                    <span className="hdr-acct-label">{option.label}</span>
+                    <span className="hdr-acct-label">
+                      {t.nav.accountOptions[option.id]}
+                    </span>
                   </Link>
                 );
               })}
@@ -316,7 +359,7 @@ export default function HeaderNav() {
           className="burger"
           aria-expanded={drawerOpen}
           aria-controls="mobile-drawer"
-          aria-label={drawerOpen ? "Close menu" : "Open menu"}
+          aria-label={drawerOpen ? t.nav.closeMenuAria : t.nav.openMenuAria}
           onClick={() => setDrawerOpen((v) => !v)}
         >
           <span />
@@ -326,12 +369,13 @@ export default function HeaderNav() {
       </div>
 
       <div id="mobile-drawer" className="drawer" data-open={drawerOpen} inert={!drawerOpen}>
-        <nav aria-label="Mobile" className="drawer-nav">
+        <nav aria-label={t.nav.mobileAria} className="drawer-nav">
           <div className="drawer-links">
             {PRIMARY_NAV_ITEMS.map((item, i) => {
               const resolvedHref = getItemHref(item);
               const isSectionAnchor = resolvedHref.startsWith("#");
               const active = !isSectionAnchor && isRouteActive(resolvedHref);
+              const label = t.nav.items[item.id];
               return (
                 <div
                   key={item.id}
@@ -340,7 +384,7 @@ export default function HeaderNav() {
                 >
                   {isSectionAnchor ? (
                     <a className="drawer-link" href={resolvedHref} onClick={closeDrawer}>
-                      {item.label}
+                      {label}
                     </a>
                   ) : (
                     <Link
@@ -350,7 +394,7 @@ export default function HeaderNav() {
                       aria-current={active ? "page" : undefined}
                       onClick={closeDrawer}
                     >
-                      {item.label}
+                      {label}
                     </Link>
                   )}
                 </div>
@@ -364,14 +408,15 @@ export default function HeaderNav() {
             className="drawer-item drawer-lang-row"
             style={{ "--i": PRIMARY_NAV_ITEMS.length } as React.CSSProperties}
           >
-            <span className="drawer-lang-label">Language</span>
-            <div className="drawer-lang-group" role="group" aria-label="Choose language">
-              {LANGUAGE_OPTIONS.map((option) => (
+            <span className="drawer-lang-label">{t.nav.languageLabel}</span>
+            <div className="drawer-lang-group" role="group" aria-label={t.nav.chooseLanguageAria}>
+              {languages.map((option) => (
                 <button
                   key={option.code}
                   type="button"
                   className="drawer-lang-btn"
                   aria-pressed={option.code === language.code}
+                  aria-label={`${option.code} — ${option.label}`}
                   onClick={() => selectLanguage(option)}
                 >
                   {option.code}
@@ -390,7 +435,7 @@ export default function HeaderNav() {
               prefetch={AUTH_NAV_ITEMS.login.implemented ? undefined : false}
               onClick={closeDrawer}
             >
-              {AUTH_NAV_ITEMS.login.label}
+              {t.nav.login}
             </Link>
 
             <div className="drawer-acct-wrap">
@@ -401,7 +446,7 @@ export default function HeaderNav() {
                 aria-controls={drawerAcctPanelId}
                 onClick={() => setDrawerAcctOpen((v) => !v)}
               >
-                <span className="btn-label">{AUTH_NAV_ITEMS.openAccount.label}</span>
+                <span className="btn-label">{t.nav.openAccount}</span>
                 <span className="btn-arrow drawer-acct-chevron" aria-hidden="true">
                   <Chevron />
                 </span>
@@ -427,7 +472,7 @@ export default function HeaderNav() {
                       <span className="drawer-acct-check" aria-hidden="true">
                         {selected ? <CheckMark /> : null}
                       </span>
-                      <span>{option.label}</span>
+                      <span>{t.nav.accountOptions[option.id]}</span>
                     </Link>
                   );
                 })}
