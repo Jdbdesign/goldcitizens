@@ -14,6 +14,9 @@ export const de: Translations = {
     silverTitle: "Physisches Silber kaufen | GoldCitizens",
     silverDescription:
       "Besitzen Sie hochreines Silberbullion für privates Vermögen oder geschäftliche Rücklagen. Sicher, transparent und gestützt auf vertrauenswürdige globale Standards.",
+    aboutTitle: "Über uns | GoldCitizens",
+    aboutDescription:
+      "Wir schaffen ein modernes Erlebnis für Privatpersonen und Unternehmen, um physisches Gold und Silber souverän zu entdecken, zu kaufen und zu besitzen.",
   },
   nav: {
     primaryAria: "Hauptnavigation",
@@ -879,6 +882,97 @@ export const de: Translations = {
             "Alle anfallenden Preis-, Produkt- oder Lagergebühren werden klar angezeigt, bevor Sie einen Kauf abschließen oder Ihre Bestände in Ihrem GoldCitizens-Konto verwalten.",
         },
       ],
+    },
+  },
+  about: {
+    hero: {
+      eyebrow: "ÜBER GOLDCITIZENS",
+      heading: "Ein einfacherer, leichterer Zugang zu physischen Edelmetallen.",
+      description:
+        "Wir schaffen ein modernes Erlebnis für Privatpersonen und Unternehmen, um physisches Gold und Silber souverän zu entdecken, zu kaufen und zu besitzen.",
+      panelAria: "Wesentliche Edelmetalle",
+      metals: {
+        gold: {
+          title: "Gold",
+          description: "Ein zeitloser Wertspeicher",
+        },
+        silver: {
+          title: "Silber",
+          description: "Vielseitig und weit verbreitet",
+        },
+      },
+    },
+    whyExist: {
+      imageAlt: "Gestapelte 1000g Feinsilberbarren mit 999,9 Feinheit in warmer Studiobeleuchtung",
+      eyebrow: "WARUM ES UNS GIBT",
+      heading: "Edelmetalle näher zu Ihnen bringen.",
+      paragraph1:
+        "Edelmetalle sind seit Langem eine bewährte Möglichkeit, Werte zu bewahren, Resilienz aufzubauen und für die Zukunft vorzusorgen. Doch für viele wirkt der Zugang komplex und schwer erreichbar.",
+      leadBold: "GoldCitizens möchte genau das ändern",
+      bodyTail:
+        " — mit einem klareren, transparenteren und zugänglicheren Weg, physisches Gold und Silber souverän zu besitzen.",
+    },
+    principles: {
+      eyebrow: "WAS UNS LEITET",
+      heading: "Unsere Prinzipien",
+      listAria: "Unsere Leitprinzipien",
+      items: {
+        transparency: {
+          title: "Transparenz",
+          description: "Klare Informationen und nachvollziehbare Entscheidungen.",
+        },
+        accessibility: {
+          title: "Zugänglichkeit",
+          description: "Ein einfaches, modernes Erlebnis für Privatpersonen und Unternehmen.",
+        },
+        responsibility: {
+          title: "Verantwortung",
+          description: "Ein vertrauensvoller und durchdachter Umgang mit Edelmetallen.",
+        },
+      },
+    },
+    whatWeOffer: {
+      imageAlt:
+        "Feingold- und Feinsilberbarren à 1000 g auf einem dunklen Steinsockel",
+      eyebrow: "WAS WIR BIETEN",
+      heading: "Eine Plattform. Drei Edelmetalle.",
+      description:
+        "Entdecken Sie Gold, Silber und Platin an einem Ort. Ob für privates Eigentum oder eine umfassendere Unternehmensstrategie — GoldCitizens bietet Ihnen die passenden Optionen und verständliche Informationen.",
+      cta: "Unsere Edelmetalle entdecken",
+    },
+    whoServe: {
+      eyebrow: "FÜR WEN WIR DA SIND",
+      heading: "Unterschiedliche Ziele. Eine Adresse für Edelmetalle.",
+      cardsAria: "Kundenerlebnisse",
+      individuals: {
+        heading: "Für Privatpersonen",
+        description:
+          "Entdecken Sie Edelmetalle in Ihrem eigenen Tempo. Informieren Sie sich über Gold und Silber und finden Sie passende Optionen für Ihre persönlichen Ziele.",
+        cta: "Privatbereich entdecken",
+      },
+      businesses: {
+        heading: "Für Unternehmen",
+        description:
+          "Erfahren Sie, wie sich Edelmetalle in eine umfassendere Unternehmens- oder Treasury-Strategie einfügen – mit einem speziell auf Unternehmen zugeschnittenen Angebot.",
+        cta: "Geschäftsbereich entdecken",
+      },
+    },
+    ourDirection: {
+      imageAlt:
+        "Nahaufnahme eines 999,9 Feingoldbarrens mit eingravierter Reinheitsprägung und gegossener Oberflächenstruktur",
+      eyebrow: "UNSERE AUSRICHTUNG",
+      heading: "Eine zugänglichere Zukunft für Edelmetalle gestalten.",
+      paragraph1:
+        "Wir stellen uns eine Zukunft vor, in der das Entdecken, Verstehen und Besitzen von Edelmetallen deutlich unkomplizierter ist.",
+      paragraph2:
+        "Unser Anspruch ist es, ein Erlebnis weiterzuentwickeln, das Zugänglichkeit, fundierte Informationen und durchdachte Technologie verbindet — und Privatpersonen sowie Unternehmen mehr Möglichkeiten eröffnet, mit Edelmetallen zu arbeiten.",
+    },
+    finalCta: {
+      heading: "Ihre Reise mit Edelmetallen beginnt hier.",
+      description: "Entdecken Sie Gold, Silber und Platin mit GoldCitizens.",
+      actionsAria: "Aktionen für Edelmetalle und Konto",
+      primaryCta: "Edelmetalle entdecken",
+      secondaryCta: "Konto erstellen",
     },
   },
 };

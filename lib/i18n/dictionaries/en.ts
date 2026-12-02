@@ -14,6 +14,9 @@ export const en: Translations = {
     silverTitle: "Buy Physical Silver | GoldCitizens",
     silverDescription:
       "Own high-purity silver bullion for personal wealth or business investment. Secure, transparent and backed by trusted global standards.",
+    aboutTitle: "About Us | GoldCitizens",
+    aboutDescription:
+      "We’re building a modern experience for individuals and businesses to explore, buy and own physical gold and silver with confidence.",
   },
   nav: {
     primaryAria: "Primary",
@@ -883,6 +886,97 @@ export const en: Translations = {
             "Any applicable pricing, product or storage fees are clearly shown before you complete a purchase or manage your holdings in your GoldCitizens account.",
         },
       ],
+    },
+  },
+  about: {
+    hero: {
+      eyebrow: "ABOUT GOLDCITIZENS",
+      heading: "A Simpler, More Accessible Way to Own Precious Metals.",
+      description:
+        "We’re building a modern experience for individuals and businesses to explore, buy and own physical gold and silver with confidence.",
+      panelAria: "Core precious metals",
+      metals: {
+        gold: {
+          title: "Gold",
+          description: "A timeless store of value",
+        },
+        silver: {
+          title: "Silver",
+          description: "Versatile and widely used",
+        },
+      },
+    },
+    whyExist: {
+      imageAlt: "Stacked 1000g 999.9 fine silver bullion bars in warm studio lighting",
+      eyebrow: "WHY WE EXIST",
+      heading: "Bringing Precious Metals Closer to You.",
+      paragraph1:
+        "Precious metals have long been a trusted way to hold value, build resilience and plan for the future. But for many, the process can feel complex and out of reach.",
+      leadBold: "GoldCitizens exists to change that",
+      bodyTail:
+        " — by creating a clearer, more transparent and more accessible way to own physical gold and silver with confidence.",
+    },
+    principles: {
+      eyebrow: "WHAT GUIDES US",
+      heading: "Our Principles",
+      listAria: "Our guiding principles",
+      items: {
+        transparency: {
+          title: "Transparency",
+          description: "Clear information and straightforward choices.",
+        },
+        accessibility: {
+          title: "Accessibility",
+          description: "A simple, modern experience for individuals and businesses.",
+        },
+        responsibility: {
+          title: "Responsibility",
+          description: "A trusted and thoughtful approach to precious metals.",
+        },
+      },
+    },
+    whatWeOffer: {
+      imageAlt:
+        "Fine gold and silver 1000g bullion bars displayed on a carved dark stone pedestal",
+      eyebrow: "WHAT WE OFFER",
+      heading: "One Platform. Three Precious Metals.",
+      description:
+        "Explore gold, silver and platinum in one place. Whether for personal ownership or a broader business strategy, GoldCitizens brings the options and information you need, in a way that’s easy to understand.",
+      cta: "Explore Our Metals",
+    },
+    whoServe: {
+      eyebrow: "WHO WE SERVE",
+      heading: "Different Goals. One Precious-Metals Destination.",
+      cardsAria: "Client experiences",
+      individuals: {
+        heading: "For Individuals",
+        description:
+          "Explore precious metals at your own pace. Discover gold and silver and find options that align with your personal goals.",
+        cta: "Explore Personal",
+      },
+      businesses: {
+        heading: "For Businesses",
+        description:
+          "Explore how precious metals can fit into a broader business or treasury strategy, with a dedicated experience designed around business needs.",
+        cta: "Explore Business",
+      },
+    },
+    ourDirection: {
+      imageAlt:
+        "Close-up of a 999.9 fine gold bullion bar highlighting its engraved purity marking and cast surface texture",
+      eyebrow: "OUR DIRECTION",
+      heading: "Building a More Accessible Future for Precious Metals.",
+      paragraph1:
+        "We see a future where exploring, understanding and owning precious metals feels less complicated.",
+      paragraph2:
+        "Our ambition is to continue building an experience that brings together accessibility, useful information and thoughtful technology — creating more ways for individuals and businesses to engage with precious metals.",
+    },
+    finalCta: {
+      heading: "Your Journey with Precious Metals Starts Here.",
+      description: "Discover gold, silver and platinum with GoldCitizens.",
+      actionsAria: "Precious metals and account actions",
+      primaryCta: "Explore Precious Metals",
+      secondaryCta: "Create an Account",
     },
   },
 };

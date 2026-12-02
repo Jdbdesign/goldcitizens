@@ -28,6 +28,8 @@ export interface Translations {
     goldDescription: string;
     silverTitle: string;
     silverDescription: string;
+    aboutTitle: string;
+    aboutDescription: string;
   };
   nav: {
     primaryAria: string;
@@ -518,5 +520,77 @@ export interface Translations {
       };
     };
     faq: Translations["buyGold"]["faq"];
+  };
+  about: {
+    hero: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      panelAria: string;
+      metals: {
+        gold: {
+          title: string;
+          description: string;
+        };
+        silver: {
+          title: string;
+          description: string;
+        };
+      };
+    };
+    whyExist: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      paragraph1: string;
+      leadBold: string;
+      bodyTail: string;
+    };
+    principles: {
+      eyebrow: string;
+      heading: string;
+      listAria: string;
+      items: {
+        transparency: { title: string; description: string };
+        accessibility: { title: string; description: string };
+        responsibility: { title: string; description: string };
+      };
+    };
+    whatWeOffer: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      description: string;
+      cta: string;
+    };
+    whoServe: {
+      eyebrow: string;
+      heading: string;
+      cardsAria: string;
+      individuals: {
+        heading: string;
+        description: string;
+        cta: string;
+      };
+      businesses: {
+        heading: string;
+        description: string;
+        cta: string;
+      };
+    };
+    ourDirection: {
+      imageAlt: string;
+      eyebrow: string;
+      heading: string;
+      paragraph1: string;
+      paragraph2: string;
+    };
+    finalCta: {
+      heading: string;
+      description: string;
+      actionsAria: string;
+      primaryCta: string;
+      secondaryCta: string;
+    };
   };
 }

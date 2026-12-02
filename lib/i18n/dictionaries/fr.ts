@@ -14,6 +14,9 @@ export const fr: Translations = {
     silverTitle: "GoldCitizens — Acheter de l'argent physique",
     silverDescription:
       "Détenez des lingots d'argent d'investissement de haute pureté pour votre patrimoine personnel ou votre entreprise. Sûr, transparent et adossé à des normes mondiales reconnues.",
+    aboutTitle: "À propos | GoldCitizens",
+    aboutDescription:
+      "Nous concevons une expérience moderne permettant aux particuliers et aux entreprises de découvrir, d'acheter et de détenir de l'or et de l'argent physiques en toute confiance.",
   },
   nav: {
     primaryAria: "Navigation principale",
@@ -882,6 +885,97 @@ export const fr: Translations = {
             "Tous les prix, frais de produit ou frais de stockage applicables sont affichés clairement avant toute finalisation d'achat ou gestion de vos avoirs dans votre compte GoldCitizens.",
         },
       ],
+    },
+  },
+  about: {
+    hero: {
+      eyebrow: "À PROPOS DE GOLDCITIZENS",
+      heading: "Une façon plus simple et accessible de détenir des métaux précieux.",
+      description:
+        "Nous concevons une expérience moderne permettant aux particuliers et aux entreprises de découvrir, d'acheter et de détenir de l'or et de l'argent physiques en toute confiance.",
+      panelAria: "Métaux précieux essentiels",
+      metals: {
+        gold: {
+          title: "Or",
+          description: "Une réserve de valeur intemporelle",
+        },
+        silver: {
+          title: "Argent",
+          description: "Polyvalent et largement utilisé",
+        },
+      },
+    },
+    whyExist: {
+      imageAlt: "Lingots empilés d'argent fin 999,9 de 1000 g sous un éclairage chaleureux",
+      eyebrow: "POURQUOI NOUS EXISTONS",
+      heading: "Rendre les métaux précieux plus accessibles.",
+      paragraph1:
+        "Les métaux précieux constituent depuis longtemps un moyen fiable de préserver la valeur, de renforcer la résilience et de préparer l'avenir. Pourtant, pour beaucoup, la démarche peut sembler complexe et hors de portée.",
+      leadBold: "GoldCitizens existe pour changer cela",
+      bodyTail:
+        " — en créant une manière plus claire, plus transparente et plus accessible de détenir de l'or et de l'argent physiques en toute confiance.",
+    },
+    principles: {
+      eyebrow: "CE QUI NOUS GUIDE",
+      heading: "Nos principes",
+      listAria: "Nos principes directeurs",
+      items: {
+        transparency: {
+          title: "Transparence",
+          description: "Des informations claires et des choix directs.",
+        },
+        accessibility: {
+          title: "Accessibilité",
+          description: "Une expérience simple et moderne pour les particuliers et les entreprises.",
+        },
+        responsibility: {
+          title: "Responsabilité",
+          description: "Une approche fiable et réfléchie des métaux précieux.",
+        },
+      },
+    },
+    whatWeOffer: {
+      imageAlt:
+        "Lingots d'or fin et d'argent fin de 1000 g présentés sur un socle en pierre sombre",
+      eyebrow: "CE QUE NOUS PROPOSONS",
+      heading: "Une plateforme. Trois métaux précieux.",
+      description:
+        "Découvrez l'or, l'argent et le platine en un seul endroit. Pour votre patrimoine personnel ou votre stratégie d'entreprise, GoldCitizens réunit les options et informations clés de façon claire.",
+      cta: "Découvrir nos métaux",
+    },
+    whoServe: {
+      eyebrow: "À QUI NOUS NOUS ADRESSONS",
+      heading: "Des objectifs distincts. Une même destination métaux précieux.",
+      cardsAria: "Expériences clients",
+      individuals: {
+        heading: "Pour les particuliers",
+        description:
+          "Explorez les métaux précieux à votre rythme. Découvrez l'or et l'argent et trouvez des solutions adaptées à vos objectifs personnels.",
+        cta: "Découvrir l'offre Particuliers",
+      },
+      businesses: {
+        heading: "Pour les entreprises",
+        description:
+          "Découvrez comment les métaux précieux peuvent s'intégrer dans une stratégie d'entreprise ou de trésorerie, via un espace conçu pour les professionnels.",
+        cta: "Découvrir l'offre Entreprises",
+      },
+    },
+    ourDirection: {
+      imageAlt:
+        "Gros plan sur un lingot d'or fin 999,9 mettant en valeur son poinçon gravé et sa texture métallique coulée",
+      eyebrow: "NOTRE ORIENTATION",
+      heading: "Construire un avenir plus accessible pour les métaux précieux.",
+      paragraph1:
+        "Nous envisageons un avenir où découvrir, comprendre et détenir des métaux précieux devient nettement moins complexe.",
+      paragraph2:
+        "Notre ambition est de continuer à bâtir une expérience réunissant accessibilité, information utile et technologie réfléchie — ouvrant davantage de possibilités aux particuliers comme aux entreprises.",
+    },
+    finalCta: {
+      heading: "Votre parcours avec les métaux précieux commence ici.",
+      description: "Découvrez l'or, l'argent et le platine avec GoldCitizens.",
+      actionsAria: "Actions métaux précieux et compte",
+      primaryCta: "Découvrir les métaux précieux",
+      secondaryCta: "Créer un compte",
     },
   },
 };

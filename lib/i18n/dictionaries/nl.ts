@@ -14,6 +14,9 @@ export const nl: Translations = {
     silverTitle: "GoldCitizens — Fysiek zilver kopen",
     silverDescription:
       "Bezit hoogzuiver beleggingszilver voor persoonlijk vermogen of zakelijke reserves. Veilig, transparant en ondersteund door betrouwbare wereldwijde standaarden.",
+    aboutTitle: "Over ons | GoldCitizens",
+    aboutDescription:
+      "Wij bouwen een moderne ervaring waarmee particulieren en bedrijven fysiek goud en zilver met vertrouwen kunnen ontdekken, kopen en bezitten.",
   },
   nav: {
     primaryAria: "Hoofdnavigatie",
@@ -882,6 +885,97 @@ export const nl: Translations = {
             "Alle toepasselijke prijzen, product- en opslagkosten worden duidelijk weergegeven voordat u een aankoop afrondt of uw bezit beheert in uw GoldCitizens-account.",
         },
       ],
+    },
+  },
+  about: {
+    hero: {
+      eyebrow: "OVER GOLDCITIZENS",
+      heading: "Een eenvoudigere, toegankelijkere manier om edelmetalen te bezitten.",
+      description:
+        "Wij bouwen een moderne ervaring waarmee particulieren en bedrijven fysiek goud en zilver met vertrouwen kunnen ontdekken, kopen en bezitten.",
+      panelAria: "Belangrijkste edelmetalen",
+      metals: {
+        gold: {
+          title: "Goud",
+          description: "Een tijdloze waardeopslag",
+        },
+        silver: {
+          title: "Zilver",
+          description: "Veelzijdig en breed toegepast",
+        },
+      },
+    },
+    whyExist: {
+      imageAlt: "Gestapelde 1000 g baren van 999,9 fijn zilver in warme studiobelichting",
+      eyebrow: "WAAROM WIJ BESTAAN",
+      heading: "Edelmetalen dichter bij u brengen.",
+      paragraph1:
+        "Edelmetalen zijn al lange tijd een vertrouwde manier om waarde te behouden, veerkracht op te bouwen en vooruit te kijken naar de toekomst. Maar voor velen voelt het proces ingewikkeld en moeilijk bereikbaar.",
+      leadBold: "GoldCitizens bestaat om daar verandering in te brengen",
+      bodyTail:
+        " — door een duidelijkere, transparantere en toegankelijkere manier te bieden om fysiek goud en zilver met vertrouwen te bezitten.",
+    },
+    principles: {
+      eyebrow: "WAT ONS LEIDT",
+      heading: "Onze principes",
+      listAria: "Onze leidende principes",
+      items: {
+        transparency: {
+          title: "Transparantie",
+          description: "Duidelijke informatie en heldere keuzes.",
+        },
+        accessibility: {
+          title: "Toegankelijkheid",
+          description: "Een eenvoudige, moderne ervaring voor particulieren en bedrijven.",
+        },
+        responsibility: {
+          title: "Verantwoordelijkheid",
+          description: "Een betrouwbare en doordachte benadering van edelmetalen.",
+        },
+      },
+    },
+    whatWeOffer: {
+      imageAlt:
+        "Fijngouden en fijnzilveren baren van 1000 g op een donkere stenen sokkel",
+      eyebrow: "WAT WIJ BIEDEN",
+      heading: "Eén platform. Drie edelmetalen.",
+      description:
+        "Ontdek goud, zilver en platina op één plek. Voor persoonlijk bezit of een bredere bedrijfsstrategie biedt GoldCitizens u de keuzes en informatie die u nodig heeft op een begrijpelijke manier.",
+      cta: "Ontdek onze edelmetalen",
+    },
+    whoServe: {
+      eyebrow: "WIE WIJ BEDIENEN",
+      heading: "Verschillende doelen. Eén bestemming voor edelmetalen.",
+      cardsAria: "Klantervaringen",
+      individuals: {
+        heading: "Voor particulieren",
+        description:
+          "Ontdek edelmetalen op uw eigen tempo. Verken goud en zilver en vind mogelijkheden die aansluiten bij uw persoonlijke doelen.",
+        cta: "Particulier ontdekken",
+      },
+      businesses: {
+        heading: "Voor bedrijven",
+        description:
+          "Ontdek hoe edelmetalen passen binnen een bredere bedrijfs- of treasurystrategie, met een aparte ervaring gericht op zakelijke behoeften.",
+        cta: "Zakelijk ontdekken",
+      },
+    },
+    ourDirection: {
+      imageAlt:
+        "Close-up van een 999,9 fijngouden baar met gegraveerde zuiverheidsmarkering en gegoten metaaltextuur",
+      eyebrow: "ONZE KOERS",
+      heading: "Bouwen aan een toegankelijkere toekomst voor edelmetalen.",
+      paragraph1:
+        "Wij zien een toekomst waarin het ontdekken, begrijpen en bezitten van edelmetalen minder ingewikkeld aanvoelt.",
+      paragraph2:
+        "Onze ambitie is te blijven bouwen aan een ervaring die toegankelijkheid, nuttige informatie en doordachte technologie samenbrengt — zodat particulieren en bedrijven op meer manieren met edelmetalen kunnen werken.",
+    },
+    finalCta: {
+      heading: "Uw reis met edelmetalen begint hier.",
+      description: "Ontdek goud, zilver en platina met GoldCitizens.",
+      actionsAria: "Acties voor edelmetalen en account",
+      primaryCta: "Edelmetalen ontdekken",
+      secondaryCta: "Account aanmaken",
     },
   },
 };
