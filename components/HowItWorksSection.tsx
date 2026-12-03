@@ -136,7 +136,7 @@ export default function HowItWorksSection({
                 <Link
                   href={AUTH_NAV_ITEMS.openAccount.href}
                   prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
-                  className="btn how-cta"
+                  className="btn btn-sm how-cta"
                 >
                   <span className="btn-label">{sectionCopy.promoCta}</span>
                   <span className="btn-arrow" aria-hidden="true">

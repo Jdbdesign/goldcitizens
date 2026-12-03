@@ -118,7 +118,7 @@ export default function ExplorePreciousMetals() {
                         href={metal.href}
                         prefetch={false}
                         tabIndex={isActive ? 0 : -1}
-                        className="btn metal-card-cta"
+                        className="btn btn-sm metal-card-cta"
                       >
                         <span className="btn-label">{copy.cta}</span>
                       </Link>

@@ -151,9 +151,9 @@ export default function OpenAccountSection() {
             <Link
               href={AUTH_NAV_ITEMS.openAccount.href}
               prefetch={AUTH_NAV_ITEMS.openAccount.implemented ? undefined : false}
-              className="acct-cta"
+              className="btn btn-sm acct-cta"
             >
-              {t.openAccount.cta}
+              <span className="btn-label">{t.openAccount.cta}</span>
             </Link>
           </div>
         </div>
