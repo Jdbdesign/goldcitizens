@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Amiri, IBM_Plex_Sans_Arabic, Poppins } from "next/font/google";
 import { preload } from "react-dom";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 import "./auth.css";
+import "./cookies.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -79,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* Browser extensions add attributes to <body> (e.g. location="localhost") before hydration. */}
       <body suppressHydrationWarning>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>{children}<CookieConsent /></LanguageProvider>
       </body>
     </html>
   );

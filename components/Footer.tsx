@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Translations } from "@/lib/i18n/types";
+import { openCookieSettings } from "@/lib/cookie-consent";
 
 type BuyingLinkId = keyof Translations["footer"]["groups"]["buying"]["links"];
 type SellingLinkId = keyof Translations["footer"]["groups"]["selling"]["links"];
@@ -451,6 +452,11 @@ export default function Footer() {
             {POLICY_LINKS.map((item) => {
               const resolvedHref = resolveFooterHref(item.id, item.href);
               const label = t.footer.policies[item.id];
+              if (item.id === "cookies") return (
+                <button key={item.id} type="button" className="ftr-policy-link" onClick={openCookieSettings}>
+                  {label}
+                </button>
+              );
               return resolvedHref.startsWith("/#") ? (
                 <Link
                   key={item.id}
